@@ -650,3 +650,12 @@ button.mp-b{font-family:inherit;cursor:pointer}
 .dr-cmini,.dr-cknot{font-size:14px;font-weight:700;padding:9px 8px;border-width:1px}
 .dr-cbody>.dr-cknot{display:block;width:100%;margin-top:8px}
 .dr-cnote{font-size:13px;line-height:1.7;color:var(--text-muted);margin-top:10px}
+
+/* হোম: কার্ড নেই; বাটনগুলো সবখানে তিন কলামের লম্বা-সরু টাইল (ওপরে আইকন, নিচে নাম)। লিংক ও কাজ আগের মতোই। */
+#mpHome .mp-sec{background:none;border:0;border-radius:0;box-shadow:none;padding:0;margin:0 0 14px}
+#mpHome .mp-h{padding:6px 4px 8px;font-size:17px}
+#mpHome .mp-g{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px}
+#mpHome .mp-b{min-height:132px;padding:14px 4px 12px;gap:10px;justify-content:center}
+#mpHome .mp-b i{font-size:34px}
+#mpHome .mp-b b,#mpHome #mp-misc .mp-b b{font-size:13px;line-height:1.35}
+#mpHome .mp-b svg{width:36px;height:36px}
