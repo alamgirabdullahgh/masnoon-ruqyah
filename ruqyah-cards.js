@@ -10,9 +10,16 @@ var br=function(s){return esc(s).replace(/\n/g,"<br>")};
 function get(u,k,cb){var v=k==="c"?CARDS:HUB;if(v)return cb(v);
   fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(k==="c")CARDS=j;else HUB=j;cb(j)}).catch(function(){root.innerHTML=shell("","",'<p class="rc-err">লোড করা যায়নি। আবার চেষ্টা করুন।</p>','#ruqcards')})}
 function shell(title,sub,body,back){
-  return '<header class="rc-top"><a class="rc-back" href="'+(back||'#home')+'">← '+(back==="#ruqcards"?"ফিরে যান":"হোম")+'</a>'+(title?'<h1 dir="rtl" lang="ar">'+esc(title)+'</h1>':'')+(sub?'<p>'+sub+'</p>':'')+'</header><main class="rc-wrap">'+body+'</main>'}
+  return '<header class="rc-top"><a class="rc-back" href="'+(back||'#home')+'">← '+(back==="#ruqcards"?"ফিরে যান":"হোম")+'</a>'+(title?'<h1 class="rc-pill" dir="rtl" lang="ar"><span>'+esc(title)+'</span></h1>':'')+(sub?'<p>'+sub+'</p>':'')+'</header><main class="rc-wrap">'+body+'</main>'}
 /* ১৫টি বাটন — অ্যাপের মতো ডান থেকে বামে সাজানো */
 var T=[["e53","#quran"],["e64",null],["e56",null],["e50","#ruqcards/w"],["e51","#ruqcards/audio"],["e52",null],["e57","#ruqcards/prog"],["e58",null],["e59","#ruqcards/info"],["e54","#ruqcards/azsabah"],["e60","#ruqcards/azmasa"],["e61","#ruqcards/hisn"],["e65","theme"],["e63",null],["e68","#ruqcards/privacy"]];
+function fab(getText){
+  var d=document.createElement("div");d.className="rc-fab";
+  d.innerHTML='<button type="button" data-copy aria-label="Copy"><img src="icons/rq/ui-b8.png" alt=""></button><button type="button" data-share aria-label="Share"><img src="icons/rq/ui-b7.png" alt=""></button>';
+  root.appendChild(d);
+  function toast(m){var t=document.createElement("p");t.className="rc-toast";t.textContent=m;root.appendChild(t);setTimeout(function(){t.remove()},1800)}
+  d.querySelector("[data-copy]").onclick=function(){var t=getText();try{navigator.clipboard.writeText(t).then(function(){toast("কপি হয়েছে")},function(){toast("কপি করা যায়নি")})}catch(e){toast("কপি করা যায়নি")}};
+  d.querySelector("[data-share]").onclick=function(){var t=getText();try{if(navigator.share){navigator.share({text:t}).catch(function(){});return}}catch(e){}try{navigator.clipboard.writeText(t).then(function(){toast("কপি হয়েছে")})}catch(e){}}}
 function hub(){
   var h='<div class="rc-banner" dir="rtl" lang="ar">الرقية الشرعية الشاملة</div><a class="rc-back rc-hb" href="#home">← হোম</a><div class="rc-tiles" dir="rtl">';
   T.forEach(function(t){
@@ -23,15 +30,20 @@ function hub(){
   var th=root.querySelector("[data-theme]");if(th)th.onclick=function(){var d=root.getAttribute("data-th")==="dark";root.setAttribute("data-th",d?"light":"dark");try{localStorage.setItem("rcTheme",d?"light":"dark")}catch(e){}};
 }
 /* লিখিত রুকইয়া: ৩ ধাপ, ৩৭ কার্ড */
+var TABN={"প্রথম ধাপ":"المرحلة الأولى","দ্বিতীয় ধাপ":"المرحلة الثانية","তৃতীয় ধাপ":"المرحلة الثالثة"},TABO=["প্রথম ধাপ","দ্বিতীয় ধাপ","তৃতীয় ধাপ"],curLv="প্রথম ধাপ";
 function written(){get("data/ruqyah-cards.json?v=1","c",function(D){
-  var g={},o=[];D.forEach(function(c){if(!g[c.level]){g[c.level]=[];o.push(c.level)}g[c.level].push(c)});
-  var b="";o.forEach(function(l){b+='<h2 class="rc-lv">'+esc(l)+'</h2><div class="rc-grid">';g[l].forEach(function(c){b+='<a class="rc-card" href="#ruqcards/w/'+c.id+'"><span class="rc-n">'+bn(c.id)+'</span><b dir="rtl" lang="ar">'+esc(c.title)+'</b>'+(c.audio?'<i>🎧</i>':'')+'</a>'});b+='</div>'});
-  root.innerHTML=shell("رقى مكتوبة",bn(D.length)+"টি কার্ড",b,"#ruqcards")})}
+  var tabs='<div class="rc-tabs" dir="rtl">';TABO.forEach(function(l){tabs+='<button type="button" class="rc-tab" data-lv="'+l+'" lang="ar"><span>'+TABN[l]+'</span></button>'});tabs+='</div>';
+  root.innerHTML=shell("رقى مكتوبة","",tabs+'<div class="rc-list" id="rcL"></div>',"#ruqcards");
+  function show(l){curLv=l;root.querySelectorAll(".rc-tab").forEach(function(t){t.classList.toggle("on",t.getAttribute("data-lv")===l)});
+    var h="";D.filter(function(c){return c.level===l}).forEach(function(c){h+='<a class="rc-row" dir="rtl" lang="ar" href="#ruqcards/w/'+c.id+'"><span class="rc-n">'+bn(c.id)+'</span>'+esc(c.title)+(c.audio?' <i>🎧</i>':'')+'</a>'});
+    document.getElementById("rcL").innerHTML=h||'<p class="rc-err">কার্ড নেই</p>'}
+  root.querySelectorAll(".rc-tab").forEach(function(t){t.onclick=function(){show(t.getAttribute("data-lv"))}});
+  show(curLv)})}
 function card(id){get("data/ruqyah-cards.json?v=1","c",function(D){
   var c=D.filter(function(x){return String(x.id)===String(id)})[0];if(!c)return go("w");
   var i=D.indexOf(c),pv=D[i-1],nx=D[i+1];
-  var b='<article class="rc-full"><h2 dir="rtl" lang="ar">'+esc(c.title)+'</h2>'+(c.audio?'<div class="rc-audio"><audio controls preload="none" src="'+esc(c.audio)+'"></audio><small>অডিও চালাতে ইন্টারনেট লাগবে</small></div>':'')+(c.info?'<p class="rc-info" dir="rtl" lang="ar">'+esc(c.info)+'</p>':'')+'<div class="rc-text" dir="rtl" lang="ar">'+br(c.text)+'</div></article><nav class="rc-nav">'+(pv?'<a href="#ruqcards/w/'+pv.id+'">→ আগেরটি</a>':'<span></span>')+(nx?'<a href="#ruqcards/w/'+nx.id+'">পরেরটি ←</a>':'<span></span>')+'</nav>';
-  root.innerHTML=shell(c.level+" · কার্ড "+bn(c.id),"",b,"#ruqcards/w")})}
+  var b='<article class="rc-full">'+(c.audio?'<div class="rc-audio"><audio controls preload="none" src="'+esc(c.audio)+'"></audio><small>অডিও চালাতে ইন্টারনেট লাগবে</small></div>':'')+(c.info?'<p class="rc-info" dir="rtl" lang="ar">'+esc(c.info)+'</p>':'')+'<div class="rc-text" dir="rtl" lang="ar">'+br(c.text)+'</div></article><nav class="rc-nav">'+(pv?'<a href="#ruqcards/w/'+pv.id+'">→ আগেরটি</a>':'<span></span>')+(nx?'<a href="#ruqcards/w/'+nx.id+'">পরেরটি ←</a>':'<span></span>')+'</nav>';
+  root.innerHTML=shell(c.title,c.level+" · কার্ড "+bn(c.id),b,"#ruqcards/w");fab(function(){return c.title+"\n\n"+(c.info?c.info+"\n\n":"")+c.text})})}
 /* রুকইয়া অডিও */
 function audio(){get("data/ruqyah-hub.json?v=1","h",function(H){
   var g={},o=[];H.audio.forEach(function(a){if(!g[a.g]){g[a.g]=[];o.push(a.g)}g[a.g].push(a)});
@@ -60,7 +72,7 @@ function gitem(key,i){get("data/ruqyah-hub.json?v=1","h",function(H){var s=SRC[k
   if(m.v)b+='<h3 dir="rtl" lang="ar">المفردات</h3><div class="rc-sub" dir="rtl" lang="ar">'+br(m.v)+'</div>';
   if(m.s)b+='<h3 dir="rtl" lang="ar">الشرح</h3><div class="rc-sub" dir="rtl" lang="ar">'+br(m.s)+'</div>';
   b+='</article><nav class="rc-nav">'+(+i>0?'<a href="#ruqcards/g/'+key+'/'+(+i-1)+'">→ আগেরটি</a>':'<span></span>')+(+i<a.length-1?'<a href="#ruqcards/g/'+key+'/'+(+i+1)+'">পরেরটি ←</a>':'<span></span>')+'</nav>';
-  root.innerHTML=shell(s.t,"",b,"#ruqcards/"+key)})}
+  root.innerHTML=shell(s.t,"",b,"#ruqcards/"+key);fab(function(){return (x.t||m.g)+"\n\n"+(m.x||"")})})}
 function privacy(){root.innerHTML=shell("Privacy Notice","",'<article class="rc-full"><div class="rc-sub">এই অংশে আপনার কোনো ব্যক্তিগত তথ্য সংগ্রহ বা পাঠানো হয় না। লেখাগুলো অ্যাপের ভেতরেই আছে। শুধু অডিও চালানোর সময় আর্কাইভ সার্ভার থেকে ফাইল নামে, তাই তখন ইন্টারনেট লাগে। থিম পছন্দ আপনার ফোনেই সংরক্ষিত থাকে।</div></article>',"#ruqcards")}
 function go(h){location.hash="#ruqcards"+(h?"/"+h:"")}
 window.__mpRuqCards=function(a,b,c){

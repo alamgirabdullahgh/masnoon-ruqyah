@@ -44,3 +44,32 @@ background:var(--bg);color:var(--ink);min-height:100vh;font:17px/1.65 "Hind Sili
 #mpRuqCards .rc-item audio{width:100%}
 #mpRuqCards .rc-full h3{margin:1.2em 0 .3em;color:var(--acc);text-align:right;font:700 18px "Amiri",serif}
 #mpRuqCards .rc-sub{font:400 20px/2.1 "Amiri","Scheherazade New",serif;text-align:right;color:var(--ink)}
+
+/* ── মূল অ্যাপের ধাঁচ: বেগুনি পিল-শিরোনাম, তামাটে ধাপ-বাটন, সোনালি লেখা, ভাসমান কপি/শেয়ার (ব্যাকগ্রাউন্ড মাসনুন পয়েন্টের নিজের) ── */
+#mpRuqCards{--gold:#ffc107}
+#mpRuqCards .rc-top{text-align:center;padding-bottom:4px}
+#mpRuqCards .rc-top .rc-back{display:block;text-align:left}
+#mpRuqCards .rc-pill{margin:8px auto 4px;max-width:92%;width:fit-content;min-width:150px;padding:9px 28px;color:#fff;text-align:center;font:700 clamp(20px,5vw,24px)/1.5 "Amiri","Scheherazade New",serif;background:url(icons/rq/ui-b10.png) center/100% 100% no-repeat,#5a1080;border-radius:999px;text-shadow:0 1px 2px #0006}
+#mpRuqCards .rc-top p{color:#cfe3da;font-size:14px}
+#mpRuqCards .rc-tabs{display:flex;flex-direction:row;justify-content:center;gap:8px;margin:16px 0 14px}
+#mpRuqCards .rc-tab{flex:1 1 0;max-width:150px;min-height:42px;border:0;padding:6px 4px;cursor:pointer;color:#fff;font:700 clamp(15px,4vw,18px)/1.3 "Amiri","Scheherazade New",serif;background:url(icons/rq/ui-b5.png) center/100% 100% no-repeat;opacity:.62;filter:saturate(.7)}
+#mpRuqCards .rc-tab.on{opacity:1;filter:none;transform:translateY(-1px)}
+#mpRuqCards .rc-row{position:relative;display:block;background:rgba(0,0,0,.28);border:1.5px solid rgba(255,255,255,.85);border-radius:16px;color:#fff;text-align:center;padding:10px 40px;font:700 clamp(19px,5vw,22px)/1.7 "Amiri","Scheherazade New",serif}
+#mpRuqCards .rc-row:active{background:rgba(0,0,0,.45)}
+#mpRuqCards .rc-row .rc-n{position:absolute;right:12px;top:50%;transform:translateY(-50%);font:700 13px system-ui;color:var(--gold)}
+#mpRuqCards .rc-list{gap:10px}
+#mpRuqCards .rc-lv{color:var(--gold);text-align:center}
+#mpRuqCards .rc-item{background:rgba(0,0,0,.28);border:1.5px solid rgba(255,255,255,.85)}
+#mpRuqCards .rc-item b{color:#fff;text-align:center}
+#mpRuqCards .rc-item p{color:#d7e6df}
+#mpRuqCards .rc-full{background:transparent;box-shadow:none;padding:6px 4px 90px;border-radius:0}
+#mpRuqCards .rc-full h2{color:var(--gold)}
+#mpRuqCards .rc-info{background:rgba(0,0,0,.25);color:#e6efe9;border:1px solid rgba(255,255,255,.25)}
+#mpRuqCards .rc-text,#mpRuqCards .rc-sub{color:var(--gold)}
+#mpRuqCards .rc-full h3{color:#fff}
+#mpRuqCards .rc-audio small{color:#cfe3da}
+#mpRuqCards .rc-nav a{background:url(icons/rq/ui-b5.png) center/100% 100% no-repeat;color:#fff;border-radius:0;padding:10px 22px;min-width:110px;text-align:center}
+#mpRuqCards .rc-fab{position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;z-index:5}
+#mpRuqCards .rc-fab button{width:54px;height:54px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 3px 5px #0007)}
+#mpRuqCards .rc-fab img{width:100%;height:100%;display:block}
+#mpRuqCards .rc-fab button:active{transform:scale(.93)}
