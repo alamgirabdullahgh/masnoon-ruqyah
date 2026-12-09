@@ -1,7 +1,7 @@
-const V="dr-shell-v169";
+const V="dr-shell-v170";
 // ডেইলি রুকিয়া — অফলাইনে অ্যাপ খোলার জন্য। আয়াতের বড় ডেটা অ্যাপ নিজেই (Cache API "rs-…") জমা রাখে, তাই এখানে শুধু অ্যাপের কাঠামো।
 
-const SHELL=["./","index.html","style.css?v=164","app.js?v=164","selftest.css?v=2","selftest-data.js?v=1","selftest.js?v=1","raqi.js?v=1","raqi-config.js?v=1","alarm.js?v=4","tools.js?v=1","routine.js?v=2","mushaf.js?v=7","fonts/indopak-waqf-lazim.woff2","data/routine.json?v=2","data/patient-guide.json?v=1","data/ads.json?v=1","widget.js?v=10","boot.js?v=5","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","fonts/amiri-arabic-400-normal.woff2","fonts/amiri-arabic-700-normal.woff2","fonts/scheherazade-new-arabic-400-normal.woff2","fonts/scheherazade-new-arabic-700-normal.woff2","data/lame.min.js?v=1","data/hadith-norm.js?v=2","data/hadith.js?v=15"];
+const SHELL=["./","index.html","style.css?v=164","app.js?v=164","selftest.css?v=2","ruqyah-cards.css?v=1","ruqyah-cards.js?v=1","data/ruqyah-cards.json?v=1","selftest-data.js?v=1","selftest.js?v=1","raqi.js?v=1","raqi-config.js?v=1","alarm.js?v=4","tools.js?v=1","routine.js?v=2","mushaf.js?v=7","fonts/indopak-waqf-lazim.woff2","data/routine.json?v=2","data/patient-guide.json?v=1","data/ads.json?v=1","widget.js?v=10","boot.js?v=5","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","fonts/amiri-arabic-400-normal.woff2","fonts/amiri-arabic-700-normal.woff2","fonts/scheherazade-new-arabic-400-normal.woff2","fonts/scheherazade-new-arabic-700-normal.woff2","data/lame.min.js?v=1","data/hadith-norm.js?v=2","data/hadith.js?v=15"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("dr-shell-")&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{
