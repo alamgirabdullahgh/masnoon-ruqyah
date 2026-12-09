@@ -81,3 +81,5 @@ background:var(--bg);color:var(--ink);min-height:100vh;font:17px/1.65 "Hind Sili
 #mpRuqCards .rc-tile,#mpRuqCards .rc-tile img{border-radius:8px}
 @media(max-width:724px){#mpRuqCards{margin-left:-12px;margin-right:-12px}}
 #mpRuqCards{margin-top:-12px}
+
+#mpRuqCards .rc-info p{margin:0}#mpRuqCards .rc-bn{margin:.5em 0 0!important;font:400 15px/1.7 system-ui,"Noto Sans Bengali",sans-serif!important;direction:ltr;text-align:left;border-top:1px dashed rgba(127,127,127,.4);padding-top:.5em}#mpRuqCards .rc-row,#mpRuqCards .rc-lv,#mpRuqCards .rc-item b{font-family:system-ui,"Noto Sans Bengali",sans-serif}

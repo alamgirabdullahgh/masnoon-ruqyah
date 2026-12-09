@@ -30,24 +30,24 @@ function hub(){
   var th=root.querySelector("[data-theme]");if(th)th.onclick=function(){var d=root.getAttribute("data-th")==="dark";root.setAttribute("data-th",d?"light":"dark");try{localStorage.setItem("rcTheme",d?"light":"dark")}catch(e){}};
 }
 /* লিখিত রুকইয়া: ৩ ধাপ, ৩৭ কার্ড */
-var TABN={"প্রথম ধাপ":"المرحلة الأولى","দ্বিতীয় ধাপ":"المرحلة الثانية","তৃতীয় ধাপ":"المرحلة الثالثة"},TABO=["প্রথম ধাপ","দ্বিতীয় ধাপ","তৃতীয় ধাপ"],curLv="প্রথম ধাপ";
-function written(){get("data/ruqyah-cards.json?v=1","c",function(D){
-  var tabs='<div class="rc-tabs" dir="rtl">';TABO.forEach(function(l){tabs+='<button type="button" class="rc-tab" data-lv="'+l+'" lang="ar"><span>'+TABN[l]+'</span></button>'});tabs+='</div>';
+var TABN={"প্রথম ধাপ":"প্রথম ধাপ","দ্বিতীয় ধাপ":"দ্বিতীয় ধাপ","তৃতীয় ধাপ":"তৃতীয় ধাপ"},TABO=["প্রথম ধাপ","দ্বিতীয় ধাপ","তৃতীয় ধাপ"],curLv="প্রথম ধাপ";
+function written(){get("data/ruqyah-cards.json?v=2","c",function(D){
+  var tabs='<div class="rc-tabs" dir="rtl">';TABO.forEach(function(l){tabs+='<button type="button" class="rc-tab" data-lv="'+l+'"><span>'+TABN[l]+'</span></button>'});tabs+='</div>';
   root.innerHTML=shell("رقى مكتوبة","",tabs+'<div class="rc-list" id="rcL"></div>',"#ruqcards");
   function show(l){curLv=l;root.querySelectorAll(".rc-tab").forEach(function(t){t.classList.toggle("on",t.getAttribute("data-lv")===l)});
-    var h="";D.filter(function(c){return c.level===l}).forEach(function(c){h+='<a class="rc-row" dir="rtl" lang="ar" href="#ruqcards/w/'+c.id+'"><span class="rc-n">'+bn(c.id)+'</span>'+esc(c.title)+(c.audio?' <i>🎧</i>':'')+'</a>'});
+    var h="";D.filter(function(c){return c.level===l}).forEach(function(c){h+='<a class="rc-row" href="#ruqcards/w/'+c.id+'"><span class="rc-n">'+bn(c.id)+'</span>'+esc(c.tb||c.title)+(c.audio?' <i>🎧</i>':'')+'</a>'});
     document.getElementById("rcL").innerHTML=h||'<p class="rc-err">কার্ড নেই</p>'}
   root.querySelectorAll(".rc-tab").forEach(function(t){t.onclick=function(){show(t.getAttribute("data-lv"))}});
   show(curLv)})}
-function card(id){get("data/ruqyah-cards.json?v=1","c",function(D){
+function card(id){get("data/ruqyah-cards.json?v=2","c",function(D){
   var c=D.filter(function(x){return String(x.id)===String(id)})[0];if(!c)return go("w");
   var i=D.indexOf(c),pv=D[i-1],nx=D[i+1];
-  var b='<article class="rc-full">'+(c.audio?'<div class="rc-audio"><audio controls preload="none" src="'+esc(c.audio)+'"></audio><small>অডিও চালাতে ইন্টারনেট লাগবে</small></div>':'')+(c.info?'<p class="rc-info" dir="rtl" lang="ar">'+esc(c.info)+'</p>':'')+'<div class="rc-text" dir="rtl" lang="ar">'+br(c.text)+'</div></article><nav class="rc-nav">'+(pv?'<a href="#ruqcards/w/'+pv.id+'">→ আগেরটি</a>':'<span></span>')+(nx?'<a href="#ruqcards/w/'+nx.id+'">পরেরটি ←</a>':'<span></span>')+'</nav>';
-  root.innerHTML=shell(c.title,c.level+" · কার্ড "+bn(c.id),b,"#ruqcards/w");fab(function(){return c.title+"\n\n"+(c.info?c.info+"\n\n":"")+c.text})})}
+  var b='<article class="rc-full">'+(c.audio?'<div class="rc-audio"><audio controls preload="none" src="'+esc(c.audio)+'"></audio><small>অডিও চালাতে ইন্টারনেট লাগবে</small></div>':'')+(c.info?'<div class="rc-info"><p dir="rtl" lang="ar">'+esc(c.info)+'</p>'+(c.ib?'<p class="rc-bn">'+esc(c.ib)+'</p>':'')+'</div>':'')+'<div class="rc-text" dir="rtl" lang="ar">'+br(c.text)+'</div></article><nav class="rc-nav">'+(pv?'<a href="#ruqcards/w/'+pv.id+'">→ আগেরটি</a>':'<span></span>')+(nx?'<a href="#ruqcards/w/'+nx.id+'">পরেরটি ←</a>':'<span></span>')+'</nav>';
+  root.innerHTML=shell(c.tb||c.title,c.level+" · কার্ড "+bn(c.id),b,"#ruqcards/w");fab(function(){return (c.tb||c.title)+"\n\n"+(c.info?c.info+"\n"+(c.ib||"")+"\n\n":"")+c.text})})}
 /* রুকইয়া অডিও */
-function audio(){get("data/ruqyah-hub.json?v=1","h",function(H){
+function audio(){get("data/ruqyah-hub.json?v=2","h",function(H){
   var g={},o=[];H.audio.forEach(function(a){if(!g[a.g]){g[a.g]=[];o.push(a.g)}g[a.g].push(a)});
-  var b="";o.forEach(function(k){b+='<h2 class="rc-lv" dir="rtl" lang="ar">'+esc(k)+'</h2>';g[k].forEach(function(a){b+='<div class="rc-item"><b dir="rtl" lang="ar">'+esc(a.t)+'</b>'+(a.i?'<p dir="rtl" lang="ar">'+esc(a.i)+'</p>':'')+'<audio controls preload="none" src="'+esc(a.u)+'"></audio></div>'})});
+  var b="";o.forEach(function(k){b+='<h2 class="rc-lv">'+esc(g[k][0].gb||k)+'</h2>';g[k].forEach(function(a){b+='<div class="rc-item"><b>'+esc(a.tb||a.t)+'</b>'+(a.i?'<p dir="rtl" lang="ar">'+esc(a.i)+'</p>'+(a.ib?'<p class="rc-bn">'+esc(a.ib)+'</p>':''):'')+'<audio controls preload="none" src="'+esc(a.u)+'"></audio></div>'})});
   root.innerHTML=shell("رقى مسموعة","অডিও চালাতে ইন্টারনেট লাগবে",b,"#ruqcards")})}
 /* লেখার তালিকা (গ্রুপসহ) → একটি লেখা */
 function groups(key,title,arr,mk){ // mk(item)->{g,t,x,...}
@@ -62,8 +62,8 @@ var SRC={
  info:{t:"معلومات",a:function(H){return H.lib.filter(function(x){return !LIBP[x.ty]})},mk:function(x){return {g:x.ty,t:x.t,x:x.x}}},
  prog:{t:"برامج وتحصينات",a:function(H){return H.lib.filter(function(x){return LIBP[x.ty]})},mk:function(x){return {g:x.ty,t:x.t,x:x.x}}}
 };
-function glist(key){get("data/ruqyah-hub.json?v=1","h",function(H){var s=SRC[key];var a=s.a(H);groups(key,s.t,a,function(x){var i=a.indexOf(x);return s.mk(x,i)})})}
-function gitem(key,i){get("data/ruqyah-hub.json?v=1","h",function(H){var s=SRC[key];if(!s)return go("");var a=s.a(H),x=a[+i];if(!x)return go(key);
+function glist(key){get("data/ruqyah-hub.json?v=2","h",function(H){var s=SRC[key];var a=s.a(H);groups(key,s.t,a,function(x){var i=a.indexOf(x);return s.mk(x,i)})})}
+function gitem(key,i){get("data/ruqyah-hub.json?v=2","h",function(H){var s=SRC[key];if(!s)return go("");var a=s.a(H),x=a[+i];if(!x)return go(key);
   var m=s.mk(x,+i),b='<article class="rc-full"><h2 dir="rtl" lang="ar">'+esc(x.t||m.g)+'</h2>';
   if(m.n&&m.n>1)b+='<p class="rc-info" dir="rtl" lang="ar">تُقال '+esc(m.n)+' مرات</p>';
   if(m.i&&key.indexOf("az")===0)b+='<p class="rc-info" dir="rtl" lang="ar">'+esc(m.i)+'</p>';
