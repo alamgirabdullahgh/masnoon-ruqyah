@@ -651,11 +651,12 @@ button.mp-b{font-family:inherit;cursor:pointer}
 .dr-cbody>.dr-cknot{display:block;width:100%;margin-top:8px}
 .dr-cnote{font-size:13px;line-height:1.7;color:var(--text-muted);margin-top:10px}
 
-/* হোম: কার্ড নেই; বাটনগুলো সবখানে তিন কলামের লম্বা-সরু টাইল (ওপরে আইকন, নিচে নাম)। লিংক ও কাজ আগের মতোই। */
-#mpHome .mp-sec{background:none;border:0;border-radius:0;box-shadow:none;padding:0;margin:0 0 14px}
-#mpHome .mp-h{padding:6px 4px 8px;font-size:17px}
-#mpHome .mp-g{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px}
-#mpHome .mp-b{min-height:132px;padding:14px 4px 12px;gap:10px;justify-content:center}
-#mpHome .mp-b i{font-size:34px}
-#mpHome .mp-b b,#mpHome #mp-misc .mp-b b{font-size:13px;line-height:1.35}
-#mpHome .mp-b svg{width:36px;height:36px}
+/* হোম: কার্ড নেই। বাটন = প্রায় বর্গাকার টাইল (রেফারেন্স স্ক্রিনের মাপ: টাইল ২১.৯%, কলাম-ফাঁক ৯.৯%, সারি-ফাঁক ৩.৬%, দুই পাশে ৭.৪%); ওপরে আইকন, নিচে নাম। লিংক ও কাজ আগের মতোই। */
+#mpHome .mp-sec{background:none;border:0;border-radius:0;box-shadow:none;padding:0;margin:0 0 16px}
+#mpHome .mp-h{padding:4px 4px 10px;font-size:17px}
+#mpHome .mp-g{--w:min(100vw,480px);grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:calc(var(--w)*.099);row-gap:calc(var(--w)*.036);padding:0 calc(var(--w)*.074 - 12px)}
+#mpHome .mp-b{aspect-ratio:1/1;min-height:0;padding:calc(var(--w)*.02) 3px calc(var(--w)*.02);gap:2px;justify-content:space-between;border-width:1px;border-radius:calc(var(--w)*.018);
+ background:linear-gradient(112deg,rgba(255,255,255,.55) 0 24%,rgba(255,255,255,0) 24.4%),var(--primary-light);box-shadow:0 1px 0 color-mix(in srgb,var(--primary) 22%,transparent)}
+#mpHome .mp-b i{display:flex;width:calc(var(--w)*.116);height:calc(var(--w)*.116);align-items:center;justify-content:center;font-size:calc(var(--w)*.09)}
+#mpHome .mp-b i svg{width:100%;height:100%;display:block}
+#mpHome .mp-b b,#mpHome #mp-misc .mp-b b{font-size:calc(var(--w)*.031);line-height:1.25;font-weight:700}
