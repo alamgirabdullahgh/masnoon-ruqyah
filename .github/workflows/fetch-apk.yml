@@ -1,0 +1,49 @@
+name: APK নামিয়ে ভেতরের ফাইল বের করা (apkeep)
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: "প্যাকেজ আইডি (যেমন com.mfk4apps.roquiaoverall)"
+        required: true
+      source:
+        description: "উৎস: apk-pure (লগইন লাগে না) বা f-droid"
+        default: "apk-pure"
+      branch:
+        description: "ফল যে ব্রাঞ্চে যাবে (খালি = apk-<প্যাকেজ>)"
+        default: ""
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: apkeep ইনস্টল
+        run: |
+          curl -fsSL -o apkeep https://github.com/EFForg/apkeep/releases/latest/download/apkeep-x86_64-unknown-linux-gnu || { cargo install apkeep && cp ~/.cargo/bin/apkeep . ; }
+          chmod +x apkeep && ./apkeep --version
+      - name: APK নামানো
+        run: |
+          mkdir -p dl && ./apkeep -a "${{ inputs.package }}" -d "${{ inputs.source }}" dl
+          ls -la dl
+      - name: ভেতরের ফাইল বের করা
+        run: |
+          mkdir -p out && cd dl
+          for f in *.apk *.xapk *.apks; do [ -f "$f" ] || continue; d="../out/${f%.*}"; mkdir -p "$d"; unzip -q -o "$f" -d "$d" || true; done
+          cd ../out
+          # XAPK/APKS-এর ভেতরের APK-ও খোলা
+          find . -name '*.apk' -not -path './*/res/*' | while read a; do d="${a%.apk}_x"; mkdir -p "$d"; unzip -q -o "$a" -d "$d" || true; done
+          echo "== assets/raw/res-raw তালিকা =="; find . \( -path '*/assets/*' -o -path '*/res/raw/*' \) -type f | head -400
+          echo "== আকার =="; du -sh .
+          find . -type f -size +95M -print > ../big.txt; cat ../big.txt
+      - name: ব্রাঞ্চে জমা (৯৫MB-এর বড় ফাইল বাদে)
+        run: |
+          B="${{ inputs.branch }}"; [ -z "$B" ] && B="apk-${{ inputs.package }}"
+          cd out
+          find . -type f \( -name '*.dex' -o -name 'resources.arsc' -o -name '*.so' \) -delete
+          while read f; do rm -f "$f"; done < ../big.txt
+          find . -type f | sort > _manifest.txt
+          git init -q && git config user.email actions@github.com && git config user.name actions
+          git checkout -q -b "$B" && git add -A && git commit -qm "apkeep: ${{ inputs.package }}" 
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "$B"
