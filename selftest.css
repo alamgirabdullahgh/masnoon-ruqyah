@@ -191,3 +191,6 @@
 #mpSelfTest{max-width:700px;margin:0 auto 24px;border-radius:22px;padding-bottom:18px;box-sizing:border-box}
 #mpSelfTest[hidden]{display:none}
 #mpSelfTest .wrap{margin-top:8px;margin-bottom:8px}
+
+/* ছোট পর্দায় সবুজ কার্ড দুই পাশে পুরো প্রস্থ (অ্যাপের ১২px প্যাডিং ভেদ করে) */
+@media(max-width:724px){#mpSelfTest{max-width:none;margin-left:-12px;margin-right:-12px;border-radius:0}}

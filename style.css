@@ -660,6 +660,9 @@ button.mp-b{font-family:inherit;cursor:pointer}
 #mpHome .mp-b i{display:flex;width:calc(var(--w)*.116);height:calc(var(--w)*.116);align-items:center;justify-content:center;font-size:calc(var(--w)*.09)}
 #mpHome .mp-b i svg{width:100%;height:100%;display:block}
 #mpHome .mp-b b,#mpHome #mp-misc .mp-b b{font-size:calc(var(--w)*.031);line-height:1.25;font-weight:700}
+#mpHome .mp-b b small{display:block;font-size:.78em;font-weight:600;opacity:.75;line-height:1.15}
+#mpHome .mp-b{aspect-ratio:1/1.22}
+#mpHome .mp-g{row-gap:calc(var(--w)*.04)}
 
 /* ───── রাকি ডিরেক্টরি, প্রোফাইল, রিভিউ, টেস্টের শুরুর কার্ড ───── */
 .rq-page{max-width:660px;margin:0 auto;padding:4px 14px 90px}
