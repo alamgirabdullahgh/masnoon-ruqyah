@@ -194,3 +194,11 @@
 
 /* ছোট পর্দায় সবুজ কার্ড দুই পাশে পুরো প্রস্থ (অ্যাপের ১২px প্যাডিং ভেদ করে) */
 @media(max-width:724px){#mpSelfTest{max-width:none;margin-left:-12px;margin-right:-12px;border-radius:0}}
+
+/* পরীক্ষা বাছাইয়ের তালিকা: ফোনেও ২ কলামের গ্রিড (রং আগের মতোই) */
+#mpSelfTest .choose{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#mpSelfTest .pick{padding:14px 14px 12px;border-radius:16px;align-content:start;gap:6px}
+#mpSelfTest .pick strong{font-size:clamp(16px,4.4vw,19px)}
+#mpSelfTest .pick span{font-size:clamp(12.5px,3.4vw,14px);line-height:1.5}
+#mpSelfTest .pick em{font-size:clamp(13.5px,3.6vw,15px);margin-top:6px}
+@media(min-width:560px){#mpSelfTest .pick{padding:18px}}
