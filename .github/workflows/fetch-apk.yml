@@ -26,7 +26,8 @@ jobs:
       - name: APK নামানো
         run: |
           mkdir -p dl
-          ./apkeep -a "${{ inputs.package }}" -d "${{ inputs.source }}" dl > apkeep.log 2>&1 && rc=0 || rc=$?
+          OPT=""; [ "${{ inputs.source }}" = "apk-pure" ] && OPT="acknowledge_dangers=true"
+          ./apkeep -a "${{ inputs.package }}" -d "${{ inputs.source }}" ${OPT:+-o "$OPT"} dl > apkeep.log 2>&1 && rc=0 || rc=$?
           ls -la dl
           if [ $rc -ne 0 ] || ! ls dl/* >/dev/null 2>&1; then
             echo "::error title=apkeep rc=$rc::$(tr '\n' ' ' < apkeep.log | cut -c1-500)"; echo "::error title=strings::$(strings -n 6 apkeep | grep -i -E 'danger|acknowledg|accept_|i_know|understand|risk' | head -20 | tr '\n' '~' | cut -c1-1500)"; exit 1
