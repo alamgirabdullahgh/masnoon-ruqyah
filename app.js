@@ -1032,9 +1032,20 @@ function drShell(){
   else if(p[0]==="read"&&RMODES.some(m=>m[0]===p[1])){key="read/"+p[1];const s=+p[2]||0;box.hidden=true;rd.hidden=false;renderReader(p[1],s>=1&&s<=114?s:0);window.scrollTo(0,0)}
   else{rd.hidden=true;box.hidden=false;RG++;if(p[0]==="topics"){key="topics";SHOWT&&SHOWT(true);window.scrollTo(0,0)}else if(prev.startsWith("read/")||prev===""||prev==="home"||prev==="alarm"||prev==="routine"||prev==="mushaf")window.scrollTo(0,0)}
   prev=key;lastH=h;{const bk=$("drBackRow");if(bk)bk.hidden=key==="home";window.__drNav=(window.__drNav||0)+1}{const sh=key==="home"?"":"none";["drTimeCard"].forEach(i=>{const x=$(i);if(x)x.style.display=sh})}navs.forEach(a=>a.classList.toggle("on",a.dataset.nav===key))};
- {const bk=$("drBack");if(bk)bk.onclick=()=>{if((window.__drNav||0)>1)history.back();else location.hash="#home"}}
+ window.__drSubs=[];
+ window.__drPushSub=fn=>{try{history.pushState({drSub:1},"");window.__drSubs.push(fn)}catch(e){}};
+ addEventListener("popstate",()=>{if(!window.__drSubs.length)return;const fn=window.__drSubs.pop();try{fn&&fn()}catch(e){console.error(e)}});
+ {const bk=$("drBack");if(bk)bk.onclick=()=>{if(window.__drSubs.length)history.back();else if((window.__drNav||0)>1)history.back();else location.hash="#home"}}
+ // ফোনের নিজের ব্যাক বাটন (নেটিভ MainActivity থেকে ডাকা): true = অ্যাপ নিজে ধাপে ধাপে ফিরেছে, false = হোমে আছি, অ্যাপ বন্ধ হোক
+ window.__drBackKey=()=>{
+  if(side.classList.contains("on")){open(false);return true}
+  if(window.__drSubs.length){history.back();return true}
+  const h=location.hash||"#home";
+  if(h==="#home"||h==="#"||h==="")return false;
+  if((window.__drNav||0)>1)history.back();else location.hash="#home";
+  return true};
  navs.forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const sc=a.dataset.sec;if(sc){open(false);if((location.hash||"#home")!=="#home"){location.hash="#home";setTimeout(()=>window.__drSec&&window.__drSec(sc),160)}else window.__drSec&&window.__drSec(sc);return}const h=a.getAttribute("href");if(location.hash===h)route();else location.hash=h;open(false)}));
- addEventListener("hashchange",route);
+ addEventListener("hashchange",()=>{window.__drSubs.length=0;route()});
  route()}
 init();drShell();
 // ---------- অ্যাপের নিজের আপডেট (শুধু ইনস্টল করা APK-তে; ওয়েবে ব্রাউজার নিজেই নতুন করে) ----------
