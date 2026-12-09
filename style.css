@@ -660,3 +660,59 @@ button.mp-b{font-family:inherit;cursor:pointer}
 #mpHome .mp-b i{display:flex;width:calc(var(--w)*.116);height:calc(var(--w)*.116);align-items:center;justify-content:center;font-size:calc(var(--w)*.09)}
 #mpHome .mp-b i svg{width:100%;height:100%;display:block}
 #mpHome .mp-b b,#mpHome #mp-misc .mp-b b{font-size:calc(var(--w)*.031);line-height:1.25;font-weight:700}
+
+/* ───── রাকি ডিরেক্টরি, প্রোফাইল, রিভিউ, টেস্টের শুরুর কার্ড ───── */
+.rq-page{max-width:660px;margin:0 auto;padding:4px 14px 90px}
+.rq-head h2{margin:6px 0 4px;font-size:21px;color:var(--primary-dark,var(--primary))}.rq-head p{margin:0 0 12px;font-size:13px;line-height:1.6;color:var(--text-muted)}
+.rq-in{width:100%;box-sizing:border-box;margin:0 0 8px;padding:11px 12px;font:inherit;font-size:14.5px;color:var(--text-main);background:var(--card-bg);border:1px solid var(--border);border-radius:12px}
+textarea.rq-in{resize:vertical;line-height:1.5}.rq-in:focus{outline:2px solid var(--accent);outline-offset:0}
+.rq-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rq-two>*{min-width:0}
+.rq-f{display:block;margin:0 0 4px}.rq-fl{display:block;font-size:12.5px;font-weight:700;color:var(--text-sub);margin:6px 2px 4px}
+.rq-btn{font:inherit;font-size:14px;font-weight:700;padding:11px 14px;border-radius:12px;border:1px solid var(--border);background:var(--card-bg);color:var(--primary);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rq-btn:active{transform:translateY(1px)}.rq-btn:disabled{opacity:.55}
+.rq-main{background:var(--primary);color:#fff;border-color:var(--primary);width:100%;margin-top:6px}
+.rq-ghost{background:var(--primary-light)}
+.rq-chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}
+.rq-chip{font:inherit;font-size:12.5px;padding:6px 11px;border-radius:999px;border:1px solid var(--border);background:var(--card-bg);color:var(--text-sub);cursor:pointer}
+.rq-chip.on{background:var(--primary);color:#fff;border-color:var(--primary)}.rq-nob.on{background:var(--danger);border-color:var(--danger)}
+.rq-sec{margin:14px 2px 6px;font-size:13.5px;font-weight:700;color:var(--primary-dark,var(--primary))}
+.rq-cnt{margin:8px 2px 4px;font-size:12.5px;color:var(--text-muted)}
+.rq-list{display:flex;flex-direction:column;gap:8px}
+.rq-row{display:flex;align-items:center;gap:11px;padding:10px;background:var(--card-bg);border:1px solid var(--border-light);border-radius:16px;box-shadow:var(--shadow-card);cursor:pointer}
+.rq-av{flex:none;width:54px;height:54px;border-radius:50%;overflow:hidden;background:var(--primary-light);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;border:1px solid var(--border-light)}
+.rq-av img{width:100%;height:100%;object-fit:cover}
+.rq-mid{flex:1;min-width:0}.rq-nm{overflow-wrap:anywhere;font-weight:700;font-size:15.5px;color:var(--text-main);display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}.rq-big{font-size:19px}
+.rq-tick{display:inline-flex;vertical-align:middle}
+.rq-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--text-muted);letter-spacing:.02em}
+.rq-sub{font-size:12.5px;color:var(--text-sub);margin-top:1px}.rq-rate{font-size:12.5px;font-weight:700;color:var(--warning);margin-top:3px}.rq-none{color:var(--text-muted);font-weight:400}
+.rq-heart{flex:none;border:0;background:none;padding:6px;cursor:pointer;line-height:0}
+.rq-note{margin:8px 0;padding:10px 12px;border-radius:12px;background:var(--info-light);color:var(--text-sub);font-size:13px;line-height:1.6}
+.rq-err{background:var(--danger-light);color:var(--danger)}
+.rq-foot{display:flex;gap:8px;margin-top:16px}.rq-foot .rq-btn{flex:1}
+.rq-prof{display:flex;align-items:center;gap:12px;margin:8px 0 12px}.rq-prof .rq-av{width:68px;height:68px;font-size:28px}
+.rq-card{margin:8px 0;padding:10px 12px;background:var(--card-bg);border:1px solid var(--border-light);border-radius:16px}
+.rq-kv{display:flex;gap:10px;justify-content:space-between;padding:5px 0;font-size:13.5px;border-bottom:1px dashed var(--border-light)}.rq-kv:last-child{border:0}.rq-kv span{color:var(--text-muted);flex:none}.rq-kv b{text-align:right;font-weight:600}
+.rq-bio{margin:8px 2px;font-size:14px;line-height:1.7;color:var(--text-sub)}
+.rq-bar{margin:7px 0}.rq-bar-t{display:flex;justify-content:space-between;font-size:13px}.rq-bar-tr{height:7px;border-radius:7px;background:var(--primary-light);overflow:hidden;margin-top:3px}.rq-bar-tr i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,var(--accent),#e2bc62)}
+.rq-acts{display:flex;flex-direction:column;gap:8px;margin:12px 0}.rq-acts .rq-btn{width:100%}
+.rq-rev{margin:8px 0;padding:10px 12px;background:var(--card-bg);border:1px solid var(--border-light);border-radius:14px}.rq-neg{border-color:color-mix(in srgb,var(--danger) 40%,transparent)}
+.rq-rev-t{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px}.rq-rev p{margin:6px 0 0;font-size:13.5px;line-height:1.65}.rq-sp{color:var(--success)}
+.rq-proof{font-size:11.5px;color:var(--success);border:1px solid currentColor;border-radius:999px;padding:1px 8px}
+.rq-reply{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--primary-light);font-size:13px;line-height:1.6}
+.rq-rate-w{margin:8px 0 12px}.rq-rq{font-size:12.5px;color:var(--text-muted);margin-bottom:2px}.rq-rate-t{display:flex;justify-content:space-between;font-size:14px}.rq-range{width:100%;accent-color:var(--accent)}
+.rq-wc{margin:4px 2px 8px;font-size:12.5px;color:var(--text-muted)}.rq-wc.rq-err{background:none}
+.rq-mic{width:100%;margin:0 0 6px}
+/* টেস্টের শুরুর কার্ড */
+.rq-start{margin:0 0 14px;padding:12px;background:var(--card-bg);border:1px solid var(--border-light);border-radius:16px;box-shadow:var(--shadow-card)}
+.rq-st-h{font-weight:700;margin:0 2px 8px;color:var(--primary-dark,var(--primary))}.rq-pick .rq-btn{width:100%}
+.rq-selected{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;margin-bottom:4px;border-radius:12px;background:var(--primary-light)}.rq-selected .rq-x{margin-left:auto}
+.rq-consent{margin:4px 2px 8px;font-size:12.5px;line-height:1.6;color:var(--text-muted)}
+.rq-x{border:0;background:none;font-size:17px;color:var(--text-muted);cursor:pointer;padding:2px 6px}
+.rq-idbox{margin-top:10px}.rq-id{padding:12px;border-radius:14px;background:var(--accent-light);border:1px solid var(--accent);text-align:center}
+.rq-id-l{font-size:12.5px;color:var(--text-sub)}.rq-id-v{margin:4px 0 8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:17px;font-weight:700;color:var(--primary-dark,var(--primary));word-break:break-all;user-select:all}
+.rq-id-r{display:flex;gap:8px}.rq-id-r .rq-btn{flex:1;padding:9px 6px;font-size:13px}.rq-id-n{margin-top:8px;font-size:12px;color:var(--text-muted)}
+/* বাছাইয়ের ভাসমান শিট */
+.rq-ov{position:fixed;inset:0;z-index:80;background:rgba(8,23,58,.45);display:flex;align-items:flex-end;justify-content:center}
+.rq-sheet{width:100%;max-width:660px;max-height:86vh;overflow-y:auto;box-sizing:border-box;padding:14px 14px 22px;background:var(--bg);border-radius:20px 20px 0 0}
+.rq-sh-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:16px;color:var(--primary-dark,var(--primary))}
+body.rq-lock{overflow:hidden}
