@@ -1,4 +1,4 @@
-/* মাসনুন পয়েন্ট — রাকি ডিরেক্টরি · রোগীর আইডি-সিরিয়াল · রেটিং
+/* মাসনুন রুকইয়াহ — রাকি ডিরেক্টরি · রোগীর আইডি-সিরিয়াল · রেটিং
    সার্ভার: Supabase (backend/supabase-schema.sql)। raqi-config.js-এ url ও anon key না থাকলে এই অংশ বন্ধ থাকে
    এবং অ্যাপ আগের মতোই চলে। অ্যাপে যা ঢোকে তা সবই textContent দিয়ে, তাই ডেটাবেসের লেখা থেকে স্ক্রিপ্ট চলার ভয় নেই। */
 (function(){
@@ -88,7 +88,7 @@ function openPicker(onPick){
   ov.onclick=function(e){if(e.target===ov)close()};
   var top=el("div","rq-sh-top");top.appendChild(el("b",null,"রাকি বাছাই করুন"));top.appendChild(btn("✕",close,"rq-x"));sh.appendChild(top);
   var q=input("নাম, কোড বা এলাকা লিখে খুঁজুন");sh.appendChild(q);
-  var none=btn("কোনো রাকি নয় (সরাসরি মাসনুন পয়েন্ট)",function(){onPick(null);close()},"rq-btn rq-ghost");sh.appendChild(none);
+  var none=btn("কোনো রাকি নয় (সরাসরি মাসনুন রুকইয়াহ)",function(){onPick(null);close()},"rq-btn rq-ghost");sh.appendChild(none);
   var box=el("div","rq-list");sh.appendChild(box);document.body.appendChild(ov);document.body.classList.add("rq-lock");
   box.appendChild(el("div","rq-note","লোড হচ্ছে…"));
   loadList().then(function(){
@@ -102,7 +102,7 @@ function openPicker(onPick){
 /* ───── টেস্টের শুরুর কার্ড: নাম, WhatsApp, ঐচ্ছিক রাকি, আইডি ───── */
 function destination(){var s=SEL();return(s&&s.premium&&s.whatsapp)?s.whatsapp:MASNOON_WA}
 function idMessage(p){var s=SEL(),m="আসসালামু আলাইকুম"+(p.name?", "+p.name:"")+"।\nআমার রোগী-আইডি: "+p.id;
-  if(s)m+="\nপছন্দের রাকি: "+s.name+" ("+s.code+")";m+="\n\n— Masnoon Point";return m}
+  if(s)m+="\nপছন্দের রাকি: "+s.name+" ("+s.code+")";m+="\n\n— Masnoon Ruqyah";return m}
 function startCard(){
   if(!ON)return null;
   var card=el("div","rq-start");card.appendChild(el("div","rq-st-h","টেস্ট শুরুর তথ্য"));
@@ -113,7 +113,7 @@ function startCard(){
   var paint=function(){var s=SEL();pk.innerHTML="";pkb.textContent=s?"🔄 রাকি বদলান":"👤 পছন্দের রাকি বাছাই করুন (ঐচ্ছিক)";
     if(s){var l=el("div","rq-selected");l.appendChild(nameEl(s,"rq-nm"));l.appendChild(el("span","rq-code",s.code));var x=btn("✕",function(){setSel(null)},"rq-x");x.setAttribute("aria-label","রাকি সরান");l.appendChild(x);pk.appendChild(l);
       pk.appendChild(el("div","rq-consent","আমার উত্তর ও ফোন নম্বর এই রাকিকে পাঠানো হবে।"))}
-    else pk.appendChild(el("div","rq-consent","কোনো রাকি বাছাই না করলে আপনার তথ্য শুধু মাসনুন পয়েন্টের কাছে যাবে।"));pk.appendChild(pkb)};
+    else pk.appendChild(el("div","rq-consent","কোনো রাকি বাছাই না করলে আপনার তথ্য শুধু মাসনুন রুকইয়াহের কাছে যাবে।"));pk.appendChild(pkb)};
   paint();window.addEventListener("mprq-sel",paint);card.appendChild(pk);
   var out=el("div","rq-idbox");card.appendChild(out);
   var showId=function(p){out.innerHTML="";var b=el("div","rq-id");b.appendChild(el("div","rq-id-l","আপনার রোগী-আইডি"));b.appendChild(el("div","rq-id-v",p.id));
@@ -133,7 +133,7 @@ function startCard(){
   return card}
 /* আইডি আনা: সার্ভার একই (ফোন+রাকি+মাস) জুটির জন্য একই আইডি ফেরত দেয়, তাই বারবার চাপলে নম্বর খরচ হয় না */
 function issueId(o){var s=SEL();return rpc("issue_patient_id",{p_raqi:s?s.code:"",p_name:o.name||"",p_phone:o.phone,p_result:o.text||null})}
-function wrapResult(m,id){return id?m.replace(/\n\n— Masnoon Point$/,"")+"\n\n🆔 রোগী-আইডি: "+id+(SEL()?"\nরাকি: "+SEL().name+" ("+SEL().code+")":"")+"\n\n— Masnoon Point":m}
+function wrapResult(m,id){return id?m.replace(/\n\n— Masnoon Ruqyah$/,"")+"\n\n🆔 রোগী-আইডি: "+id+(SEL()?"\nরাকি: "+SEL().name+" ("+SEL().code+")":"")+"\n\n— Masnoon Ruqyah":m}
 
 /* ───── পাতা ───── */
 var HOST=null,NAVTOK=0;

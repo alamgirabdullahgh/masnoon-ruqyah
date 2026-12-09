@@ -1,4 +1,4 @@
-/* মাসনুন পয়েন্ট — الرقية الشرعية الشاملة (হাব: ১৫ বাটন)
+/* মাসনুন রুকইয়াহ — الرقية الشرعية الشاملة (হাব: ১৫ বাটন)
    রুট: #ruqcards (হাব) · w (লিখিত রুকইয়া, ৩৭ কার্ড) · w/<id> · audio · azsabah · azmasa · hisn · info · prog · privacy · g/<বিভাগ>/<নম্বর> (লেখা)
    ডেটা: data/ruqyah-cards.json, data/ruqyah-hub.json · স্টাইল: ruqyah-cards.css · ছবি: icons/rq/ */
 (function(){

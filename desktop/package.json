@@ -1,17 +1,17 @@
 {
   "name": "daily-ruqyah-desktop",
   "version": "1.0.0",
-  "description": "Masnoon Point — Windows",
+  "description": "Masnoon Ruqyah — Windows",
   "main": "main.js",
-  "author": "Masnoon Point",
+  "author": "Masnoon Ruqyah",
   "license": "UNLICENSED",
   "devDependencies": { "electron": "31.7.7", "electron-builder": "24.13.3" },
   "build": {
     "appId": "com.masnun.ruqyah.desktop",
-    "productName": "Masnoon Point",
+    "productName": "Masnoon Ruqyah",
     "directories": { "output": "dist", "buildResources": "build" },
     "files": ["main.js", "app/**/*"],
     "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.png" },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "artifactName": "Masnoon-Point-Setup-${version}.${ext}" }
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "artifactName": "Masnoon-Ruqyah-Setup-${version}.${ext}" }
   }
 }

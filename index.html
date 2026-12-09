@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Masnoon Point</title>
-<meta name="description" content="Masnoon Point — কুরআনের আয়াত খোঁজা, বিষয়ভিত্তিক ও রোগ অনুযায়ী আয়াত, সম্পূর্ণ কুরআন পাঠ, হাদিস সার্চ, অডিও ও কপি">
+<title>Masnoon Ruqyah</title>
+<meta name="description" content="Masnoon Ruqyah — কুরআনের আয়াত খোঁজা, বিষয়ভিত্তিক ও রোগ অনুযায়ী আয়াত, সম্পূর্ণ কুরআন পাঠ, হাদিস সার্চ, অডিও ও কপি">
 <meta name="theme-color" content="#08173a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Masnoon Point">
+<meta name="apple-mobile-web-app-title" content="Masnoon Ruqyah">
 <link rel="stylesheet" href="style.css?v=164">
 <link rel="stylesheet" href="selftest.css?v=4">
 <link rel="stylesheet" href="ruqyah-cards.css?v=6">
@@ -19,7 +19,7 @@
 <body>
 <header class="dr-bar">
  <button class="dr-menu" id="drMenu" type="button" aria-label="মেনু খুলুন" aria-controls="drSide" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
- <div class="dr-brand"><img src="icons/icon-192.png" alt=""><span>Masnoon Point</span></div>
+ <div class="dr-brand"><img src="icons/icon-192.png" alt=""><span>Masnoon Ruqyah</span></div>
  <a class="dr-menu dr-sbtn" href="#search" data-nav="search" aria-label="সার্চ"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.2 15.2L20 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a>
 </header>
 <section class="dr-timecard" id="drTimeCard"><div id="drWidget"></div></section>
@@ -27,7 +27,7 @@
 <nav class="dr-side" id="drSide" aria-label="মেনু" aria-hidden="true">
  <div class="dr-side-head">
   <img src="icons/icon-192.png" alt="">
-  <div><b>Masnoon Point</b><small>কুরআন · রুকিয়া · আরোগ্য</small></div>
+  <div><b>Masnoon Ruqyah</b><small>কুরআন · রুকিয়া · আরোগ্য</small></div>
   <button class="dr-x" id="drClose" type="button" aria-label="বন্ধ করুন">✕</button>
  </div>
  <div class="dr-off" id="drOff"><div class="off-t">অফলাইন অডিও: যাচাই হচ্ছে…</div><div class="off-b"><i class="off-f"></i></div></div>
@@ -38,7 +38,7 @@
  <a class="dr-nav" href="#alarm" data-nav="alarm"><i>⏰</i><span>রুকইয়াহ অডিও অ্যালার্ম</span></a>
  <div class="dr-side-sec">রুকইয়াহ আমল</div>
  <a class="dr-nav" href="#routine" data-nav="routine"><i>🗓</i><span>দৈনিক রুটিন ও রোগীর করণীয়</span></a>
-<div class="dr-vbar"><b id="drVer">Masnoon Point</b><button class="dr-share" id="drShare" type="button">Share</button></div>
+<div class="dr-vbar"><b id="drVer">Masnoon Ruqyah</b><button class="dr-share" id="drShare" type="button">Share</button></div>
 </nav>
 <nav class="dr-bnav" aria-label="নেভিগেশন"><button class="dr-bn dr-acc" id="drAcc" type="button" aria-label="অ্যাকাউন্ট"><i><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4.5 20.5c0-4.1 3.4-6.6 7.5-6.6s7.5 2.5 7.5 6.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i><span>অ্যাকাউন্ট</span></button><a class="dr-bn" href="#home" data-nav="home"><i><svg class="mi" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M6 10v10h12V10"/><path class="a" d="M10 20v-5h4v5"/></svg></i><span>হোম</span></a><button class="dr-bn dr-nsh" id="drNavShare" type="button" aria-label="শেয়ার"><i><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="18" cy="5" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="19" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i><span>শেয়ার</span></button></nav>
 <div class="dr-ufl" id="drUfl" hidden><button class="dr-ubtn" id="drUbtn" type="button"><span class="ph" id="drUph">Update</span><span class="pt" id="drUpt"></span></button></div>
@@ -70,7 +70,7 @@
 <script src="selftest-data.js?v=1"></script>
 <script src="selftest.js?v=1"></script>
 <script src="ruqyah-cards.js?v=4"></script>
-<script src="app.js?v=165"></script>
+<script src="app.js?v=166"></script>
 <script src="alarm.js?v=5"></script>
 <script src="tools.js?v=1"></script>
 <script src="boot.js?v=6"></script>

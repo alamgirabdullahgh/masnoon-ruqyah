@@ -437,7 +437,7 @@ async function ayatPdf(list,title,say){
  const put=(o,h)=>{if(y+h>BOT){pages.push([]);y=M}o.y=y;pages[pages.length-1].push(o);y+=h};
  // শিরোনাম (প্রথম পেজ)
  let dt="";try{dt=new Date().toLocaleDateString("bn-BD",{year:"numeric",month:"long",day:"numeric"})}catch(e){}
- put({t:"Masnoon Point",font:f(700,40,BNF),c:"#0c2050",x:M,al:"left",dir:"ltr"},60);
+ put({t:"Masnoon Ruqyah",font:f(700,40,BNF),c:"#0c2050",x:M,al:"left",dir:"ltr"},60);
  wrap(title,f(700,34,BNF),CW,false).forEach(l=>put({t:l,font:f(700,34,BNF),c:"#111",x:M,al:"left",dir:"ltr"},50));
  put({t:"মোট "+bn2(list.length)+"টি আয়াত"+(dt?" · "+dt:""),font:f(400,22,BNF),c:"#666",x:M,al:"left",dir:"ltr"},40);
  put({line:1,c:"#0c2050",w:3},30);
@@ -461,7 +461,7 @@ async function ayatPdf(list,title,say){
    g.font=o.font;g.fillStyle=o.c;g.direction=o.dir;g.textAlign=o.al;
    const fs=parseInt(o.font.match(/(\d+)px/)[1]);g.fillText(o.t,o.x,o.y+Math.round(fs*(o.dir==="rtl"?1.25:1.05)))}
   g.direction="ltr";g.fillStyle="#d8dbe2";g.fillRect(M,H-M-FOOT+18,CW,1);
-  g.font=f(400,20,BNF);g.fillStyle="#777";g.textAlign="left";g.fillText("Masnoon Point",M,H-M-FOOT+52);
+  g.font=f(400,20,BNF);g.fillStyle="#777";g.textAlign="left";g.fillText("Masnoon Ruqyah",M,H-M-FOOT+52);
   g.textAlign="right";g.fillText("পৃষ্ঠা "+bn2(p+1)+" / "+bn2(N),W-M,H-M-FOOT+52);
   const bl=await new Promise(r=>cv.toBlob(r,"image/jpeg",0.85));
   imgs.push(new Uint8Array(await bl.arrayBuffer()));cv.width=cv.height=0;
@@ -872,7 +872,7 @@ function init(){const q=$("rsQ"),pad=$("rsPad");let mode="ar",BW=null,kb=false;
     by.forEach((l,k)=>{m+="\n• "+k+"\n   "+l.join("، ")});
     if(TSEL.size){m+="\n\n⏱ সমস্যা বাড়ে: "+[...TSEL].join(", ");TM.forEach(([n,r])=>{if(TSEL.has(n))m+="\n   "+n+" — আয়াত: "+r.map(refTxt).join("، ")});m+="\n(এটি সমস্যা-বাড়ার সময়ের ইঙ্গিত; নিশ্চিত রোগনির্ণয় নয়)"}
     if(DSEL){const r=DU.find(x=>x[0]===DSEL)[1];m+="\n\n⏳ সমস্যা চলছে: "+DSEL+"\n   আয়াত (সময়-এককের উল্লেখ): "+r.map(refTxt).join("، ")}
-    m+="\n\n— Masnoon Point";
+    m+="\n\n— Masnoon Ruqyah";
     let to=n;if(window.MPRQ&&MPRQ.on){try{m=MPRQ.wrapResult(m,await MPRQ.issueId({name,phone:n,text:m}));to=MPRQ.destination()}catch(e){if(!confirm("আইডি আনা যায়নি। আইডি ছাড়া পাঠাবেন?"))return}}const a=document.createElement("a");a.href="https://wa.me/"+to+"?text="+encodeURIComponent(m);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()});
    send.style.margin="0";bar.append(cnt,send);
    const pick=(c,k,g)=>{const id=c.name+"|"+k.s+":"+k.a+":"+k.from,lb=els("label","display:inline-flex;align-items:center;gap:6px;margin:0 0 0 auto;padding:4px 10px;border:1px dashed var(--accent);border-radius:999px;font-size:12.5px;color:var(--primary);cursor:pointer;white-space:nowrap"),cb=document.createElement("input");
@@ -1001,10 +1001,11 @@ function drShell(){
        const lb=el("b",null);if(t&&i!=="quran"&&i!=="find")lb.appendChild(el("small",null,t));lb.appendChild(document.createTextNode(l));b.appendChild(lb);
        g.appendChild(b)})});
      sec.appendChild(g);H.appendChild(sec)}
+     {const vf=el("div","mp-ver","Masnoon Ruqyah");vf.id="mpVer";vf.style.cssText="text-align:center;font-size:12px;opacity:.65;padding:6px 0 14px";H.appendChild(vf);{const C=window.Capacitor,P=C&&C.Plugins&&C.Plugins.AppUpdater;if(P)P.info().then(i=>{vf.textContent="Masnoon Ruqyah · v"+i.versionName}).catch(()=>{})}}
     /* যোগাযোগ: হোয়াটসঅ্যাপ ৩টি + ফেসবুক ৩টি (লিংক/নাম্বার পরে বসবে — CONTACTS-এর তৃতীয় ঘরে দিলেই কার্ড চালু হবে) */
     {const WA='<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="#25D366" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"/><path fill="#fff" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>';
      const FB='<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.4 21v-7.6h2.5l.4-3h-2.9V8.6c0-.9.3-1.4 1.5-1.4h1.5V4.5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.2H8v3h2.5V21z"/></svg>';
-     const CONTACTS=[[WA,"অনলাইন রুকইয়াহ গ্রুপ (মহিলা)","https://chat.whatsapp.com/IbLNnxqPIET8WF9A9h856x"],[WA,"অনলাইন রুকইয়াহ গ্রুপ (পুরুষ)","https://chat.whatsapp.com/LpT2y3pkiNDEiVukZYcFn6"],[WA,"মাসনুন পয়েন্ট (হোয়াটসঅ্যাপ)","https://wa.me/8801903554172"],[FB,"মাসনুন পয়েন্ট","https://www.fb.com/Masnoonpointoffice"],[FB,"হিজামা ল্যাব","https://www.fb.com/hijamalabbd"],[FB,"মহিলা হিজামা ল্যাব","https://www.fb.com/womenhijamalab"]];
+     const CONTACTS=[[WA,"অনলাইন রুকইয়াহ গ্রুপ (মহিলা)","https://chat.whatsapp.com/IbLNnxqPIET8WF9A9h856x"],[WA,"অনলাইন রুকইয়াহ গ্রুপ (পুরুষ)","https://chat.whatsapp.com/LpT2y3pkiNDEiVukZYcFn6"],[WA,"মাসনুন রুকইয়াহ (হোয়াটসঅ্যাপ)","https://wa.me/8801903554172"],[FB,"মাসনুন রুকইয়াহ","https://www.fb.com/Masnoonpointoffice"],[FB,"হিজামা ল্যাব","https://www.fb.com/hijamalabbd"],[FB,"মহিলা হিজামা ল্যাব","https://www.fb.com/womenhijamalab"]];
      const cs=el("section","mp-sec");cs.id="mp-contact";cs.appendChild(el("h2","mp-h","📞 যোগাযোগ"));
      const cg=el("div","mp-g");cg.style.gridTemplateColumns="repeat(3,minmax(0,1fr))";
      CONTACTS.forEach(([svg,l,u])=>{const b=el(u?"a":"span","mp-b");if(u){b.href=u;b.target="_blank";b.rel="noopener"}const ic=el("i",null);ic.innerHTML=svg;b.appendChild(ic);b.appendChild(el("b",null,l));cg.appendChild(b)});
@@ -1052,7 +1053,7 @@ init();drShell();
 function drUpdater(){
  const ver=$("drVer"),shr=$("drShare"),fl=$("drUfl"),btn=$("drUbtn"),ph=$("drUph"),pt=$("drUpt");
  const C=window.Capacitor,P=C&&C.Plugins&&C.Plugins.AppUpdater,native=!!(C&&C.isNativePlatform&&C.isNativePlatform()&&P);
- const NAME="Masnoon Point",WEB=location.href.split("#")[0];
+ const NAME="Masnoon Ruqyah",WEB=location.href.split("#")[0];
  ver.textContent=NAME;
  {const ns=$("drNavShare");if(ns)ns.onclick=()=>shr.click()}
  shr.onclick=async()=>{

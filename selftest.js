@@ -1,4 +1,4 @@
-/* মাসনুন পয়েন্ট — রুকইয়াহ সেলফ-টেস্ট (ছয় টেস্ট: সেলফ, বেবি, ক্রিটিক্যাল, অনুপস্থিত ব্যক্তি, হোম, বিজনেস)।
+/* মাসনুন রুকইয়াহ — রুকইয়াহ সেলফ-টেস্ট (ছয় টেস্ট: সেলফ, বেবি, ক্রিটিক্যাল, অনুপস্থিত ব্যক্তি, হোম, বিজনেস)।
    মূল ইঞ্জিন ruqyah-self-test.netlify.app-এর app.js থেকে নেওয়া; শুধু অ্যাপের ভেতরে চলার জন্য জায়গা-নির্ভর অংশ বদলানো হয়েছে।
    রুট: #selftest (বাছাই) · #selftest/<child|critical|proxy|home|biz|self>[/start] · #selftest/privacy
    ডেটা: selftest-data.js · স্টাইল: selftest.css */
@@ -13,7 +13,7 @@ window.__mpSelfTest=function(name,opt){
   root=document.getElementById("mpSelfTest");if(!root||!window.MPST)return;
   window.__mpSelfTestStop();
   if(name==="privacy"){
-    root.innerHTML='<header class="top"><h1>প্রাইভেসি নোটিস</h1><p>রুকইয়াহ সেলফ-টেস্ট · মাসনুন পয়েন্ট</p></header><main class="wrap"><section class="card">'+MPST.privacy+'<div class="nav"><a class="btn g" href="#selftest">← টেস্টে ফিরুন</a></div></section></main>';
+    root.innerHTML='<header class="top"><h1>প্রাইভেসি নোটিস</h1><p>রুকইয়াহ সেলফ-টেস্ট · মাসনুন রুকইয়াহ</p></header><main class="wrap"><section class="card">'+MPST.privacy+'<div class="nav"><a class="btn g" href="#selftest">← টেস্টে ফিরুন</a></div></section></main>';
     return}
   var N=(name&&MPST["v_"+name])?name:"self";
   var CONFIG=MPST.base();if(N!=="self")MPST["v_"+N](CONFIG);

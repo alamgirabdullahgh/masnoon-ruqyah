@@ -1,4 +1,4 @@
-/* মাসনুন পয়েন্ট — রুকইয়াহ আয়াত কার্ড (সব নিয়ম #mpRuqCards-এর ভেতরে) */
+/* মাসনুন রুকইয়াহ — রুকইয়াহ আয়াত কার্ড (সব নিয়ম #mpRuqCards-এর ভেতরে) */
 #mpRuqCards{--bg:#0f3d32;--paper:#fff;--ink:#14211d;--soft:#5b6b65;--line:#dfe7e3;--acc:#b8862b;--grn:#0f5a46;--chip:#eef4f1;
 background:var(--bg);color:var(--ink);min-height:100vh;font:17px/1.65 "Hind Siliguri",system-ui,sans-serif}
 @media(prefers-color-scheme:dark){#mpRuqCards{--bg:#081f1a;--paper:#10241f;--ink:#e8efe9;--soft:#9fb3ab;--line:#22403a;--acc:#e0b45a;--grn:#5fc3a2;--chip:#17302a}}
@@ -45,7 +45,7 @@ background:var(--bg);color:var(--ink);min-height:100vh;font:17px/1.65 "Hind Sili
 #mpRuqCards .rc-full h3{margin:1.2em 0 .3em;color:var(--acc);text-align:right;font:700 18px "Amiri",serif}
 #mpRuqCards .rc-sub{font:400 20px/2.1 "Amiri","Scheherazade New",serif;text-align:right;color:var(--ink)}
 
-/* ── মূল অ্যাপের ধাঁচ: বেগুনি পিল-শিরোনাম, তামাটে ধাপ-বাটন, সোনালি লেখা, ভাসমান কপি/শেয়ার (ব্যাকগ্রাউন্ড মাসনুন পয়েন্টের নিজের) ── */
+/* ── মূল অ্যাপের ধাঁচ: বেগুনি পিল-শিরোনাম, তামাটে ধাপ-বাটন, সোনালি লেখা, ভাসমান কপি/শেয়ার (ব্যাকগ্রাউন্ড মাসনুন রুকইয়াহের নিজের) ── */
 #mpRuqCards{--gold:#ffc107}
 #mpRuqCards .rc-top{text-align:center;padding-bottom:4px}
 #mpRuqCards .rc-top .rc-back{display:block;text-align:left}
