@@ -73,3 +73,11 @@ background:var(--bg);color:var(--ink);min-height:100vh;font:17px/1.65 "Hind Sili
 #mpRuqCards .rc-fab button{width:54px;height:54px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 3px 5px #0007)}
 #mpRuqCards .rc-fab img{width:100%;height:100%;display:block}
 #mpRuqCards .rc-fab button:active{transform:scale(.93)}
+
+/* হাব: আপনার ছবির মাপ — ছোট ব্যানার, ~৭৮px বর্গ বাটন, পাশে ~৩৫px ও নিচে ~১৩px ফাঁক; উপরের ফাঁকা জায়গা নেই */
+#mpRuqCards .rc-top{padding-top:8px}
+#mpRuqCards .rc-banner{max-width:170px;margin:10px auto 16px;padding:5px 8px;font-size:17px;line-height:1.5}
+#mpRuqCards .rc-tiles{width:min(84.5%,340px);max-width:none;margin:0 auto 32px;padding:0;grid-template-columns:repeat(3,1fr);column-gap:11.5%;row-gap:13px}
+#mpRuqCards .rc-tile,#mpRuqCards .rc-tile img{border-radius:8px}
+@media(max-width:724px){#mpRuqCards{margin-left:-12px;margin-right:-12px}}
+#mpRuqCards{margin-top:-12px}
