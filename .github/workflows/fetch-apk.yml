@@ -25,8 +25,12 @@ jobs:
           chmod +x apkeep && ./apkeep --version
       - name: APK নামানো
         run: |
-          mkdir -p dl && ./apkeep -a "${{ inputs.package }}" -d "${{ inputs.source }}" dl
+          mkdir -p dl
+          ./apkeep -a "${{ inputs.package }}" -d "${{ inputs.source }}" dl > apkeep.log 2>&1; rc=$?
           ls -la dl
+          if [ $rc -ne 0 ] || ! ls dl/* >/dev/null 2>&1; then
+            echo "::error title=apkeep rc=$rc::$(tr '\n' ' ' < apkeep.log | cut -c1-900)"; exit 1
+          fi
       - name: ভেতরের ফাইল বের করা
         run: |
           mkdir -p out && cd dl
