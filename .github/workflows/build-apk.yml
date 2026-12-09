@@ -2,8 +2,22 @@ name: Build APK
 on:
   push:
     branches: [main]
-    paths-ignore: ["README.md", "input/**", "output/**", ".github/workflows/ocr.yml"]
+    # শুধু অ্যাপের আসল ফাইল বদলালেই বিল্ড ও নতুন রিলিজ: ওয়ার্কফ্লো, টুল, ব্যাকএন্ড, README ইত্যাদির পুশে আর আপডেট আসবে না
+    paths:
+      - "index.html"
+      - "*.js"
+      - "*.css"
+      - "manifest.webmanifest"
+      - "icons/**"
+      - "fonts/**"
+      - "data/**"
+      - "native/**"
+      - ".github/workflows/build-apk.yml"
   workflow_dispatch:
+# একটার পর একটা পুশ এলে আগের চলমান বিল্ড বাতিল: শুধু সর্বশেষটার রিলিজ হবে
+concurrency:
+  group: build-apk
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
