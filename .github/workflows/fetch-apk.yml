@@ -26,7 +26,7 @@ jobs:
       - name: APK নামানো
         run: |
           mkdir -p dl
-          ./apkeep -a "${{ inputs.package }}" -d "${{ inputs.source }}" dl > apkeep.log 2>&1; rc=$?
+          ./apkeep -a "${{ inputs.package }}" -d "${{ inputs.source }}" dl > apkeep.log 2>&1 && rc=0 || rc=$?
           ls -la dl
           if [ $rc -ne 0 ] || ! ls dl/* >/dev/null 2>&1; then
             echo "::error title=apkeep rc=$rc::$(tr '\n' ' ' < apkeep.log | cut -c1-900)"; exit 1
