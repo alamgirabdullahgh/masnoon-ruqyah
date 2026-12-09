@@ -42,6 +42,19 @@ jobs:
           echo "== assets/raw/res-raw তালিকা =="; find . \( -path '*/assets/*' -o -path '*/res/raw/*' \) -type f | head -400
           echo "== আকার =="; du -sh .
           find . -type f -size +95M -print > ../big.txt; cat ../big.txt
+      - name: apktool দিয়ে লেখা ও লেআউট ডিকোড
+        run: |
+          curl -fsSL -o apktool.jar https://github.com/iBotPeaches/Apktool/releases/download/v2.9.3/apktool_2.9.3.jar
+          B=$(ls dl/*.apk 2>/dev/null | head -1); [ -z "$B" ] && B=$(ls dl/*.xapk | head -1 && true)
+          mkdir -p tmpx && cd tmpx && unzip -q -o ../dl/*.xapk 2>/dev/null || true; cd ..
+          APK="tmpx/${{ inputs.package }}.apk"; [ -f "$APK" ] || APK=$(ls dl/*.apk | head -1)
+          java -jar apktool.jar d -f -o dec "$APK" >/dev/null 2>&1 || true
+          mkdir -p out/_decoded
+          cp -r dec/res/values* dec/res/layout* dec/res/navigation* dec/res/menu* out/_decoded/ 2>/dev/null || true
+          cp dec/AndroidManifest.xml out/_decoded/ 2>/dev/null || true
+          # কোডে সরাসরি লেখা আরবি/বাংলা স্ট্রিং
+          grep -rhE 'const-string [vp][0-9]+, ".*[؀-ۿ].*"' dec/smali* 2>/dev/null | sed 's/^ *const-string [vp][0-9]*, //' > out/_decoded/_smali_arabic_strings.txt || true
+          ls out/_decoded | head -50; wc -l out/_decoded/_smali_arabic_strings.txt; du -sh out/_decoded
       - name: ব্রাঞ্চে জমা (৯৫MB-এর বড় ফাইল বাদে)
         run: |
           B="${{ inputs.branch }}"; [ -z "$B" ] && B="apk-${{ inputs.package }}"
