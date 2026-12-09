@@ -52,9 +52,24 @@ jobs:
           mkdir -p out/_decoded
           cp -r dec/res/values* dec/res/layout* dec/res/navigation* dec/res/menu* out/_decoded/ 2>/dev/null || true
           cp dec/AndroidManifest.xml out/_decoded/ 2>/dev/null || true
-          # কোডে সরাসরি লেখা আরবি/বাংলা স্ট্রিং
-          grep -rhE 'const-string [vp][0-9]+, ".*[؀-ۿ].*"' dec/smali* 2>/dev/null | sed 's/^ *const-string [vp][0-9]*, //' > out/_decoded/_smali_arabic_strings.txt || true
-          ls out/_decoded | head -50; wc -l out/_decoded/_smali_arabic_strings.txt; du -sh out/_decoded
+          # কোডে সরাসরি লেখা আরবি স্ট্রিং (ক্লাস অনুযায়ী) ও অডিও-নাম (R.raw রেফারেন্স)
+          python3 - <<'PY'
+          import re,os,glob
+          out=open('out/_decoded/_smali_arabic_strings.txt','w',encoding='utf-8')
+          ar=re.compile(r'[\u0600-\u06FF]')
+          n=0
+          for f in sorted(glob.glob('dec/smali*/**/*.smali',recursive=True)):
+              cls=f.split('/',2)[-1]
+              if cls.startswith(('androidx','com/google','kotlin','okhttp','com/bumptech')): continue
+              for l in open(f,encoding='utf-8',errors='ignore'):
+                  m=re.match(r'\s*const-string(?:/jumbo)? [vp]\d+, "(.*)"',l)
+                  if m and ar.search(m.group(1)): out.write(cls+'\t'+m.group(1)+'\n'); n+=1
+          print('arabic strings',n)
+          PY
+          grep -rhoE 'R\$raw;->(s[0-9]+|[a-z]+):I' dec/smali* 2>/dev/null | sort | uniq -c | head -80 > out/_decoded/_raw_refs.txt || true
+          ls dec/smali* -d; ls dec/smali*/com/mfk4apps/roquiaoverall 2>/dev/null | head -40 > out/_decoded/_classes.txt || true
+          cp -r dec/smali*/com/mfk4apps out/_decoded/smali_app 2>/dev/null || true
+          ls out/_decoded | head -50; wc -l out/_decoded/_smali_arabic_strings.txt || true; du -sh out/_decoded
       - name: ব্রাঞ্চে জমা (৯৫MB-এর বড় ফাইল বাদে)
         run: |
           B="${{ inputs.branch }}"; [ -z "$B" ] && B="apk-${{ inputs.package }}"
