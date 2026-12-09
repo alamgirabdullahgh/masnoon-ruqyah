@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/mainImg" android:background="@drawable/b2" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="35.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/titleTxt" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="70.0dip" android:text="TextView" android:fontFamily="@font/sakkalmajalla" />
+    <TextView android:textSize="35.0sp" android:textColor="#ffffc107" android:gravity="center" android:id="@id/countTxt" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="70.0dip" android:text="0" android:fontFamily="@font/sakkalmajalla" />
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/glass_background" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_margin="40.0dip" android:layout_weight="1.0">
+        <TextView android:id="@id/plusCountBtn" android:background="@drawable/b107" android:layout_width="300.0dip" android:layout_height="300.0dip" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="25.0dip" android:layout_marginBottom="15.0dip">
+        <TextView android:id="@id/vibrateBtn" android:background="@drawable/b42" android:layout_width="130.0dip" android:layout_height="130.0dip" />
+        <TextView android:id="@id/infoRaseedyBtn" android:background="@drawable/b17" android:layout_width="130.0dip" android:layout_height="130.0dip" android:layout_marginLeft="25.0dip" />
+        <TextView android:id="@id/deleteCountBtn" android:background="@drawable/b24" android:layout_width="130.0dip" android:layout_height="130.0dip" android:layout_marginLeft="25.0dip" />
+        <TextView android:id="@id/addCountBtn" android:background="@drawable/b40" android:layout_width="130.0dip" android:layout_height="130.0dip" android:layout_marginLeft="25.0dip" />
+    </LinearLayout>
+</LinearLayout>

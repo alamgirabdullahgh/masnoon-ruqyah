@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="35.0dip">
+        <TextView android:id="@id/textView6" android:background="@drawable/b21" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+        <LinearLayout android:orientation="vertical" android:id="@id/lin3" android:background="@drawable/b22" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <TextView android:textSize="35.0sp" android:textColor="#ffffc107" android:layout_gravity="center" android:id="@id/titleTxt" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="TextView" android:fontFamily="@font/sakkalmajalla" />
+            <LinearLayout android:gravity="center" android:orientation="horizontal" android:background="@drawable/background_padding" android:paddingLeft="20.0dip" android:paddingRight="20.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="20.0dip" android:layout_marginTop="15.0dip" android:layout_marginRight="20.0dip">
+                <TextView android:textSize="35.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/zkrInfoBtn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="فوائد الذكر" android:layout_weight="1.0" android:fontFamily="@font/sakkalmajalla" />
+                <TextView android:textSize="35.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/hadithWordsBtn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="مفردات الحديث" android:layout_weight="1.0" android:fontFamily="@font/sakkalmajalla" />
+                <TextView android:textSize="35.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/hadithBtn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="الحديث" android:layout_weight="1.0" android:fontFamily="@font/sakkalmajalla" />
+                <TextView android:textSize="35.0sp" android:textColor="#ffffc107" android:gravity="center" android:id="@id/zkrBtn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="الذكر" android:layout_weight="1.0" android:fontFamily="@font/sakkalmajalla" />
+            </LinearLayout>
+            <TextView android:textSize="35.0sp" android:textColor="#ffffffff" android:gravity="right" android:id="@id/zkrTxt" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="25.0dip" android:layout_marginTop="20.0dip" android:layout_marginRight="25.0dip" android:text="TextView" android:fontFamily="@font/sakkalmajalla" />
+        </LinearLayout>
+        <TextView android:id="@id/textView9" android:background="@drawable/b23" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/lin4" android:background="@drawable/b35" android:layout_width="170.0dip" android:layout_height="75.0dip" android:layout_marginLeft="5.0dip">
+            <TextView android:id="@id/copyBtn" android:background="@drawable/b8" android:layout_width="70.0dip" android:layout_height="70.0dip" android:layout_marginRight="20.0dip" />
+            <TextView android:id="@id/shareBtn" android:background="@drawable/b7" android:layout_width="70.0dip" android:layout_height="70.0dip" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

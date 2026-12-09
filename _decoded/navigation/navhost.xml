@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/navhost.xml" app:startDestination="@id/homePage"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <fragment android:label="home_page" android:name="com.mfk4apps.roquiaoverall.HomePage" android:id="@id/homePage" />
+    <fragment android:label="tafsir" android:name="com.mfk4apps.roquiaoverall.Tafsir" android:id="@id/tafsir" />
+    <fragment android:label="quran" android:name="com.mfk4apps.roquiaoverall.Quran" android:id="@id/quran" />
+    <fragment android:label="library" android:name="com.mfk4apps.roquiaoverall.Library" android:id="@id/library" />
+    <fragment android:label="ruqyah_text" android:name="com.mfk4apps.roquiaoverall.RuqyahText" android:id="@id/ruqyahText" />
+    <fragment android:label="hisn_almuslim" android:name="com.mfk4apps.roquiaoverall.HisnAlmuslim" android:id="@id/hisnAlmuslim" />
+    <fragment android:label="azkar" android:name="com.mfk4apps.roquiaoverall.Azkar" android:id="@id/azkar" />
+    <fragment android:label="raseedy" android:name="com.mfk4apps.roquiaoverall.Raseedy" android:id="@id/raseedy" />
+    <fragment android:label="support_me" android:name="com.mfk4apps.roquiaoverall.SupportMe" android:id="@id/supportMe" />
+    <fragment android:label="reading_page" android:name="com.mfk4apps.roquiaoverall.ReadingPage" android:id="@id/readingPage" />
+    <fragment android:label="raseedy_count" android:name="com.mfk4apps.roquiaoverall.RaseedyCount" android:id="@id/raseedyCount" />
+    <fragment android:label="videos" android:name="com.mfk4apps.roquiaoverall.Videos" android:id="@id/videos" />
+    <fragment android:label="ruqyah_sound" android:name="com.mfk4apps.roquiaoverall.RuqyahSound" android:id="@id/ruqyahSound" />
+</navigation>

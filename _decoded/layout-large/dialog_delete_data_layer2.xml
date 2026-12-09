@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="@dimen/dp_20" app:cardBackgroundColor="#ffffffff" app:cardCornerRadius="@dimen/dp_16" app:cardElevation="@dimen/dp_8"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:padding="@dimen/dp_28" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <RadioGroup android:layout_gravity="center" android:orientation="horizontal" android:id="@id/rgLanguage" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dp_16">
+            <RadioButton android:textSize="@dimen/sp_20" android:textColor="#ff333333" android:id="@id/rbArabic" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" android:text="@string/ddata_lang_ar" android:fontFamily="@font/sakkalmajalla" />
+            <RadioButton android:textSize="@dimen/sp_20" android:textColor="#ff333333" android:id="@id/rbEnglish" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_20" android:text="@string/ddata_lang_en" android:fontFamily="@font/sakkalmajalla" />
+        </RadioGroup>
+        <View android:background="#ffe0e0e0" android:layout_width="fill_parent" android:layout_height="@dimen/dp_1" android:layout_marginBottom="@dimen/dp_16" />
+        <TextView android:textSize="@dimen/sp_25" android:textStyle="bold" android:textColor="#ffd32f2f" android:gravity="center" android:id="@id/tvTitle" android:layout_width="fill_parent" android:layout_height="wrap_content" android:fontFamily="@font/sakkalmajalla" />
+        <ScrollView android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_marginTop="@dimen/dp_16" android:maxHeight="@dimen/dp_600" android:layout_weight="1.0">
+            <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="@dimen/sp_20" android:textStyle="bold" android:textColor="#ff1976d2" android:id="@id/tvProgressTitle" android:layout_width="fill_parent" android:layout_height="wrap_content" android:fontFamily="@font/sakkalmajalla" />
+                <TextView android:textSize="@dimen/sp_18" android:textColor="#ff333333" android:id="@id/tvProgressItems" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_8" android:fontFamily="@font/sakkalmajalla" />
+                <TextView android:textSize="@dimen/sp_20" android:textStyle="bold" android:textColor="#ff1976d2" android:id="@id/tvFirebaseTitle" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_20" android:fontFamily="@font/sakkalmajalla" />
+                <TextView android:textSize="@dimen/sp_18" android:textColor="#ff333333" android:id="@id/tvFirebaseItems" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_8" android:fontFamily="@font/sakkalmajalla" />
+                <TextView android:textSize="@dimen/sp_20" android:textStyle="bold" android:textColor="#ff1976d2" android:id="@id/tvAdsTitle" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_20" android:fontFamily="@font/sakkalmajalla" />
+                <TextView android:textSize="@dimen/sp_18" android:textColor="#ff333333" android:id="@id/tvAdsItems" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_8" android:fontFamily="@font/sakkalmajalla" />
+                <TextView android:textSize="@dimen/sp_20" android:textStyle="bold" android:textColor="#ffd32f2f" android:id="@id/tvReverseTitle" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_20" android:fontFamily="@font/sakkalmajalla" />
+                <TextView android:textSize="@dimen/sp_18" android:textColor="#ff333333" android:id="@id/tvReverseItems" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_8" android:layout_marginBottom="@dimen/dp_10" android:fontFamily="@font/sakkalmajalla" />
+            </LinearLayout>
+        </ScrollView>
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_20">
+            <Button android:textSize="@dimen/sp_18" android:textColor="#ffffffff" android:id="@id/btnBack" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_marginRight="@dimen/dp_10" android:minHeight="@dimen/dp_60" android:layout_weight="1.0" android:fontFamily="@font/sakkalmajalla" android:backgroundTint="#ff388e3c" />
+            <Button android:textSize="@dimen/sp_18" android:textColor="#ffffffff" android:id="@id/btnSure" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_marginLeft="@dimen/dp_10" android:minHeight="@dimen/dp_60" android:layout_weight="1.0" android:fontFamily="@font/sakkalmajalla" android:backgroundTint="#ffd32f2f" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

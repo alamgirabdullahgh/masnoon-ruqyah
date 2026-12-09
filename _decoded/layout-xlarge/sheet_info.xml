@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:layout_gravity="center" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <TextView android:id="@id/textView21" android:background="@drawable/b21" android:layout_width="fill_parent" android:layout_height="30.0dip" />
+        <LinearLayout android:orientation="vertical" android:id="@id/lin3" android:background="@drawable/b22" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_weight="1.0">
+            <TextView android:textSize="35.0sp" android:textColor="#ffffc107" android:gravity="center" android:id="@id/textView14" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="مصادر الذكر" android:fontFamily="@font/sakkalmajalla" />
+            <ScrollView android:id="@id/scrollInfo" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <TextView android:textSize="35.0sp" android:textColor="#ffffffff" android:gravity="right" android:id="@id/infoTxt" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="25.0dip" android:layout_marginTop="25.0dip" android:layout_marginRight="25.0dip" android:text="TextView" android:fontFamily="@font/sakkalmajalla" />
+                </LinearLayout>
+            </ScrollView>
+        </LinearLayout>
+        <TextView android:id="@id/textView12" android:background="@drawable/b23" android:layout_width="fill_parent" android:layout_height="30.0dip" />
+    </LinearLayout>
+</LinearLayout>

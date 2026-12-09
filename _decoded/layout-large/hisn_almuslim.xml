@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/mainImg" android:background="@drawable/b2" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="15.0dip">
+        <TextView android:id="@id/editBtn" android:background="@drawable/b9" android:layout_width="45.0dip" android:layout_height="45.0dip" android:layout_marginRight="15.0dip" />
+        <Spinner android:id="@id/spnMainHisn" android:background="@drawable/b18" android:layout_width="210.0dip" android:layout_height="50.0dip" android:popupBackground="#ff24474b" />
+    </LinearLayout>
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/hisnAlmuslimRec" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="10.0dip" android:layout_marginTop="20.0dip" android:layout_marginRight="10.0dip" />
+</LinearLayout>

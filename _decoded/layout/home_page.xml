@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/mainImg" android:background="@drawable/b2" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="25.0sp" android:textColor="#ffffffff" android:gravity="center" android:layout_gravity="center" android:id="@id/textView41" android:background="@drawable/a47" android:layout_width="190.0dip" android:layout_height="40.0dip" android:layout_marginTop="5.0dip" android:text="الرقية الشرعية الشاملة" android:fontFamily="@font/sakkalmajalla" />
+    <ScrollView android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginTop="15.0dip">
+                <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10.0dip" android:layout_weight="1.0">
+                    <TextView android:id="@id/ma3anyBtn" android:background="@drawable/e56" android:layout_width="90.0dip" android:layout_height="90.0dip" />
+                    <TextView android:id="@id/videosBtn" android:background="@drawable/e52" android:layout_width="90.0dip" android:layout_height="90.0dip" android:layout_marginTop="15.0dip" />
+                    <TextView android:id="@id/libraryBtn" android:background="@drawable/e59" android:layout_width="90.0dip" android:layout_height="90.0dip" android:layout_marginTop="15.0dip" />
+                    <TextView android:id="@id/hisnAlmuslimBtn" android:background="@drawable/e61" android:layout_width="90.0dip" android:layout_height="90.0dip" android:layout_marginTop="15.0dip" />
+                    <TextView android:id="@id/btnPrivacyNotice" android:background="@drawable/e68" android:layout_width="90.0dip" android:layout_height="90.0dip" android:layout_marginTop="15.0dip" android:contentDescription="@string/privacy_dialog_title" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:id="@id/tafsirBtn" android:background="@drawable/e64" android:layout_width="90.0dip" android:layout_height="90.0dip" />
+                    <TextView android:id="@id/roquaSoundBtn" android:background="@drawable/e51" android:layout_width="90.0dip" android:layout_height="90.0dip" android:layout_marginTop="15.0dip" />
+                    <TextView android:id="@id/raseedyBtn" android:background="@drawable/e58" android:layout_width="90.0dip" android:layout_height="90.0dip" android:layout_marginTop="15.0dip" />
+                    <TextView android:id="@id/azkarMasaaBtn" android:background="@drawable/e60" android:layout_width="90.0dip" android:layout_height="90.0dip" android:layout_marginTop="15.0dip" />
+                    <TextView android:id="@id/supportMeBtn" android:background="@drawable/e63" android:layout_width="90.0dip" android:layout_height="90.0dip" android:layout_marginTop="15.0dip" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="10.0dip" android:layout_weight="1.0">
+                    <TextView android:id="@id/quranBtn" android:background="@drawable/e53" android:layout_width="90.0dip" android:layout_height="90.0dip" />
+                    <TextView android:id="@id/roquaTxtBtn" android:background="@drawable/e50" android:layout_width="90.0dip" android:layout_height="90.0dip" android:layout_marginTop="15.0dip" />
+                    <TextView android:id="@id/tahseenatBtn" android:background="@drawable/e57" android:layout_width="90.0dip" android:layout_height="90.0dip" android:layout_marginTop="15.0dip" />
+                    <TextView android:id="@id/azkarSabahBtn" android:background="@drawable/e54" android:layout_width="90.0dip" android:layout_height="90.0dip" android:layout_marginTop="15.0dip" />
+                    <TextView android:id="@id/thameBtn" android:background="@drawable/e65" android:layout_width="90.0dip" android:layout_height="90.0dip" android:layout_marginTop="15.0dip" />
+                    <TextView android:id="@id/btnConsentForm" android:background="@drawable/e67" android:visibility="gone" android:layout_width="90.0dip" android:layout_height="90.0dip" android:layout_marginTop="15.0dip" android:contentDescription="@string/privacy_consent_options_description" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

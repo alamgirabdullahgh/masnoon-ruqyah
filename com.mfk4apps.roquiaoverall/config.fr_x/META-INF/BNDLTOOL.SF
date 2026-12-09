@@ -1,0 +1,14 @@
+Signature-Version: 1.0
+Created-By: 1.0 (Android)
+SHA-256-Digest-Manifest: pqxnYo6hsek9VoN5VTCcwxr1biL9y5YP2THRsfHqx54=
+X-Android-APK-Signed: 2, 3
+
+Name: AndroidManifest.xml
+SHA-256-Digest: WOypuBcC1fFQ+i7xHxupiUlg+JjXB/pHMsecCFPv6Yc=
+
+Name: resources.arsc
+SHA-256-Digest: rafbaV3ilvaQYpXTJmYrAUAdz0Ti9oaosD/jmZPP9xk=
+
+Name: stamp-cert-sha256
+SHA-256-Digest: L0p4Bm/NGffFWX26fUKi8jlq3aKsfwyEBtSavY6F0c0=
+

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:layout_gravity="center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:id="@id/textView43" android:background="@drawable/b21" android:layout_width="450.0dip" android:layout_height="25.0dip" />
+    <LinearLayout android:orientation="vertical" android:id="@id/lin3" android:background="@drawable/b22" android:layout_width="450.0dip" android:layout_height="600.0dip">
+        <TextView android:textSize="27.0sp" android:textColor="#ffffc107" android:layout_gravity="center" android:id="@id/textView246" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="إضافة ذكر" android:fontFamily="@font/sakkalmajalla" />
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <EditText android:textSize="25.0sp" android:textColor="#ffffffff" android:textColorHint="#ffa6a6a6" android:gravity="right" android:id="@id/zkrEdt" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="20.0dip" android:hint="ذكر جديد..." android:ems="10" android:inputType="textMultiLine" android:fontFamily="@font/sakkalmajalla" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip" android:layout_marginRight="15.0dip">
+            <TextView android:textSize="25.0sp" android:textColor="#ffffffff" android:gravity="center" android:layout_gravity="center" android:id="@id/closeBtn" android:background="@drawable/b5" android:layout_width="120.0dip" android:layout_height="40.0dip" android:layout_marginRight="15.0dip" android:text="رجوع" android:fontFamily="@font/sakkalmajalla" />
+            <TextView android:textSize="25.0sp" android:textColor="#ffffffff" android:gravity="center" android:layout_gravity="center" android:id="@id/saveBtn" android:background="@drawable/b4" android:layout_width="120.0dip" android:layout_height="40.0dip" android:layout_marginRight="10.0dip" android:text="حفظ" android:fontFamily="@font/sakkalmajalla" />
+            <EditText android:textSize="25.0sp" android:textColor="#ffffffff" android:textColorHint="#ffa6a6a6" android:gravity="center" android:layout_gravity="center" android:id="@id/zkrNum" android:layout_width="120.0dip" android:layout_height="wrap_content" android:hint="عدد التكرار" android:ems="10" android:maxLength="3" android:inputType="number" android:fontFamily="@font/sakkalmajalla" />
+        </LinearLayout>
+        <androidx.recyclerview.widget.RecyclerView android:id="@id/azkarRec" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="15.0dip" android:layout_marginTop="10.0dip" android:layout_marginRight="15.0dip" android:layout_weight="1.0" />
+    </LinearLayout>
+    <TextView android:id="@id/textView44" android:background="@drawable/b23" android:layout_width="450.0dip" android:layout_height="25.0dip" />
+</LinearLayout>

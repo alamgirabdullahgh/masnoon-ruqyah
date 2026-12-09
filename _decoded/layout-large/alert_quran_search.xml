@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/mainImg" android:background="@drawable/b2" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="25.0sp" android:textColor="#ffffffff" android:gravity="center" android:layout_gravity="center" android:id="@id/textView93" android:background="@drawable/b10" android:layout_width="140.0dip" android:layout_height="40.0dip" android:layout_marginTop="10.0dip" android:text="بحث" android:fontFamily="@font/sakkalmajalla" />
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="20.0dip" android:layout_marginTop="15.0dip" android:layout_marginRight="20.0dip">
+        <TextView android:textSize="19.0sp" android:textColor="#ffffc107" android:gravity="bottom" android:layout_gravity="bottom" android:id="@id/ayatCountsTxt" android:layout_width="100.0dip" android:layout_height="40.0dip" android:layout_marginRight="10.0dip" android:fontFamily="@font/sakkalmajalla" />
+        <EditText android:textSize="25.0sp" android:textColor="#ffffffff" android:textColorHint="#ffafafaf" android:gravity="right" android:id="@id/quranSearchBtn" android:layout_width="fill_parent" android:layout_height="wrap_content" android:hint="بحث...." android:ems="10" android:inputType="textPersonName" android:imeOptions="actionDone" android:fontFamily="@font/sakkalmajalla" />
+    </LinearLayout>
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/QuranSearchRec" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_marginLeft="20.0dip" android:layout_marginTop="15.0dip" android:layout_marginRight="20.0dip" android:layout_weight="1.0" />
+</LinearLayout>

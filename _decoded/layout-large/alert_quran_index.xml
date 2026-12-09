@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/mainImg" android:background="@drawable/b2" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+        <TextView android:id="@id/editIndexQuranBtn" android:background="@drawable/b9" android:layout_width="35.0dip" android:layout_height="35.0dip" android:layout_marginRight="15.0dip" />
+        <TextView android:textSize="23.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/indexJuzBtn" android:background="@drawable/b5" android:layout_width="130.0dip" android:layout_height="40.0dip" android:layout_marginRight="15.0dip" android:text="فهرس الأجزاء" android:fontFamily="@font/sakkalmajalla" />
+        <TextView android:textSize="23.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/indexSuraBtn" android:background="@drawable/b4" android:layout_width="130.0dip" android:layout_height="40.0dip" android:layout_marginRight="30.0dip" android:text="فهرس السور" android:fontFamily="@font/sakkalmajalla" />
+    </LinearLayout>
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/indexQuranLst" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_marginLeft="15.0dip" android:layout_marginTop="15.0dip" android:layout_marginRight="15.0dip" android:layout_weight="1.0" />
+</LinearLayout>

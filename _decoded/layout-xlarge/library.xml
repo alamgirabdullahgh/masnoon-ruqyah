@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/mainImg" android:background="@drawable/b2" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="40.0sp" android:textColor="#ffffffff" android:gravity="center" android:layout_gravity="center" android:id="@id/titleTxt" android:background="@drawable/b10" android:layout_width="280.0dip" android:layout_height="60.0dip" android:layout_marginTop="15.0dip" android:text="المكتبة" android:fontFamily="@font/sakkalmajalla" />
+    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="15.0dip" android:layout_marginTop="50.0dip" android:layout_marginRight="15.0dip">
+        <androidx.recyclerview.widget.RecyclerView android:id="@id/libraryRec" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginRight="15.0dip" android:layout_weight="1.0" />
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="15.0dip" android:layout_marginRight="8.0dip" android:layout_weight="1.7">
+            <ScrollView android:layout_width="fill_parent" android:layout_height="fill_parent">
+                <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <TextView android:textSize="35.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/btn1" android:background="@drawable/b5" android:layout_width="fill_parent" android:layout_height="70.0dip" android:text="الرقية الشرعية" android:fontFamily="@font/sakkalmajalla" />
+                    <TextView android:textSize="35.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/btn2" android:background="@drawable/b5" android:layout_width="fill_parent" android:layout_height="70.0dip" android:layout_marginTop="25.0dip" android:text="العين والحسد" android:fontFamily="@font/sakkalmajalla" />
+                    <TextView android:textSize="35.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/btn3" android:background="@drawable/b5" android:layout_width="fill_parent" android:layout_height="70.0dip" android:layout_marginTop="25.0dip" android:text="السحر" android:fontFamily="@font/sakkalmajalla" />
+                    <TextView android:textSize="35.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/btn4" android:background="@drawable/b5" android:layout_width="fill_parent" android:layout_height="70.0dip" android:layout_marginTop="25.0dip" android:text="عالم الجن" android:fontFamily="@font/sakkalmajalla" />
+                    <TextView android:textSize="35.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/btn5" android:background="@drawable/b5" android:layout_width="fill_parent" android:layout_height="70.0dip" android:layout_marginTop="25.0dip" android:text="رؤيا الحيوانات" android:fontFamily="@font/sakkalmajalla" />
+                    <TextView android:textSize="35.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/btn6" android:background="@drawable/b5" android:layout_width="fill_parent" android:layout_height="70.0dip" android:layout_marginTop="25.0dip" android:text="أسلحة الراقى" android:fontFamily="@font/sakkalmajalla" />
+                    <TextView android:textSize="35.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/btn7" android:background="@drawable/b5" android:layout_width="fill_parent" android:layout_height="70.0dip" android:layout_marginTop="25.0dip" android:text="متفرقات" android:fontFamily="@font/sakkalmajalla" />
+                    <TextView android:textSize="35.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/btn8" android:background="@drawable/b5" android:layout_width="fill_parent" android:layout_height="70.0dip" android:layout_marginTop="25.0dip" android:text="حالات تم شفاؤها" android:fontFamily="@font/sakkalmajalla" />
+                </LinearLayout>
+            </ScrollView>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

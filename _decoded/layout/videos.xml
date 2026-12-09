@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/mainImg" android:background="@drawable/b2" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.media3.ui.PlayerView android:id="@id/playerView" android:layout_width="fill_parent" android:layout_height="300.0dip" android:layout_marginTop="5.0dip" />
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="15.0dip">
+        <TextView android:id="@id/downloadBtn" android:background="@drawable/b11" android:layout_width="40.0dip" android:layout_height="40.0dip" android:layout_marginRight="10.0dip" />
+        <TextView android:textSize="25.0sp" android:textColor="#ffffffff" android:id="@id/titleTxt" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="TextView" android:fontFamily="@font/sakkalmajalla" />
+    </LinearLayout>
+    <TextView android:textSize="20.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/progressTxt" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:fontFamily="@font/sakkalmajalla" />
+</LinearLayout>

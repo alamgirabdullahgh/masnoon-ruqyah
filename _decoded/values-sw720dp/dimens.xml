@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="font_size_16">22.0sp</dimen>
+    <dimen name="font_size_20">27.0sp</dimen>
+    <dimen name="font_size_24">32.0sp</dimen>
+    <dimen name="height_48">72.0dip</dimen>
+    <dimen name="height_56">80.0dip</dimen>
+    <dimen name="margin_16">32.0dip</dimen>
+    <dimen name="margin_24">48.0dip</dimen>
+    <dimen name="margin_8">16.0dip</dimen>
+    <dimen name="padding_16">32.0dip</dimen>
+    <dimen name="width_160">236.0dip</dimen>
+    <dimen name="width_184">264.0dip</dimen>
+    <dimen name="width_320">512.0dip</dimen>
+</resources>

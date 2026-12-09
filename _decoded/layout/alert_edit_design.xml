@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:layout_gravity="center" android:orientation="vertical" android:layout_width="320.0dip" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:id="@id/textView20" android:background="@drawable/b21" android:layout_width="fill_parent" android:layout_height="20.0dip" />
+    <LinearLayout android:orientation="vertical" android:id="@id/lin3" android:background="@drawable/b22" android:padding="5.0dip" android:layout_width="320.0dip" android:layout_height="345.0dip">
+        <TextView android:textSize="22.0sp" android:textColor="#ffffc107" android:gravity="center" android:layout_gravity="center" android:id="@id/textView22" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ضبط" android:fontFamily="@font/sakkalmajalla" />
+        <TextView android:textSize="20.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/textView40" android:layout_width="fill_parent" android:layout_height="60.0dip" android:layout_marginTop="15.0dip" android:text="بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ" android:fontFamily="@font/sakkalmajalla" />
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="5.0dip" android:layout_marginTop="15.0dip" android:layout_marginRight="5.0dip">
+            <SeekBar android:id="@id/seekBar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="10.0dip" android:max="50" android:layout_weight="1.0" />
+            <TextView android:textSize="20.0sp" android:textColor="#ffffffff" android:id="@id/textView24" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="حجم الخط" android:fontFamily="@font/sakkalmajalla" />
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip" android:layout_marginTop="10.0dip" android:layout_marginRight="5.0dip">
+            <TextView android:id="@id/textView39" android:background="#ff000000" android:layout_width="70.0dip" android:layout_height="wrap_content" />
+            <TextView android:textSize="20.0sp" android:textColor="#ffffffff" android:id="@id/textView35" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="لون الخط 1" android:layout_weight="1.0" android:fontFamily="@font/sakkalmajalla" />
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:id="@id/lincolor" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip" android:layout_marginTop="7.0dip" android:layout_marginRight="5.0dip">
+            <TextView android:id="@id/textView36" android:background="#ff000000" android:layout_width="70.0dip" android:layout_height="wrap_content" />
+            <TextView android:textSize="20.0sp" android:textColor="#ffffffff" android:id="@id/textView37" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="لون الخط 2" android:layout_weight="1.0" android:fontFamily="@font/sakkalmajalla" />
+        </LinearLayout>
+        <LinearLayout android:gravity="right" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="5.0dip" android:layout_marginTop="10.0dip" android:layout_marginRight="5.0dip">
+            <Spinner android:layout_gravity="center" android:id="@id/spinner" android:background="@drawable/glass_background" android:layout_width="150.0dip" android:layout_height="40.0dip" android:popupBackground="#ffe4e4e4" />
+            <TextView android:textSize="20.0sp" android:textColor="#ffffffff" android:id="@id/textView65" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="نوع الخط" android:layout_weight="1.0" android:fontFamily="@font/sakkalmajalla" />
+        </LinearLayout>
+        <TextView android:id="@id/textView247" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_weight="1.0" />
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="20.0dip" android:layout_marginBottom="5.0dip">
+            <TextView android:textSize="20.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/textView41" android:background="@drawable/b5" android:layout_width="100.0dip" android:layout_height="30.0dip" android:layout_marginLeft="10.0dip" android:layout_marginRight="10.0dip" android:text="رجوع" android:fontFamily="@font/sakkalmajalla" />
+            <TextView android:textSize="20.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/textView38" android:background="@drawable/b4" android:layout_width="100.0dip" android:layout_height="30.0dip" android:text="حفظ" android:fontFamily="@font/sakkalmajalla" />
+        </LinearLayout>
+    </LinearLayout>
+    <TextView android:id="@id/textView23" android:background="@drawable/b23" android:layout_width="fill_parent" android:layout_height="20.0dip" />
+</LinearLayout>

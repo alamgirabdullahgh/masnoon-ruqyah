@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+        <TextView android:textSize="16.0sp" android:textColor="#ffffffff" android:gravity="right" android:id="@id/textView94" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="5.0dip" android:layout_marginRight="5.0dip" android:text="TextView" android:fontFamily="@font/hafs" />
+        <LinearLayout android:gravity="right" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" android:layout_marginRight="10.0dip">
+            <TextView android:textSize="13.0sp" android:textColor="#ffffc107" android:gravity="right" android:layout_gravity="center" android:id="@id/textView100" android:layout_width="100.0dip" android:layout_height="wrap_content" android:layout_marginRight="5.0dip" android:text="TextView" android:fontFamily="@font/sakkalmajalla" />
+            <TextView android:layout_gravity="center" android:id="@id/textView99" android:background="@drawable/b79" android:layout_width="18.0dip" android:layout_height="18.0dip" />
+            <TextView android:textSize="13.0sp" android:textColor="#ffffc107" android:gravity="right" android:layout_gravity="center" android:id="@id/textView98" android:layout_width="30.0dip" android:layout_height="wrap_content" android:layout_marginRight="5.0dip" android:text="TextView" android:fontFamily="@font/sakkalmajalla" />
+            <TextView android:layout_gravity="center" android:id="@id/textView97" android:background="@drawable/b81" android:layout_width="18.0dip" android:layout_height="18.0dip" />
+            <TextView android:textSize="13.0sp" android:textColor="#ffffc107" android:gravity="right" android:layout_gravity="center" android:id="@id/textView95" android:layout_width="70.0dip" android:layout_height="wrap_content" android:layout_marginRight="5.0dip" android:text="TextView" android:fontFamily="@font/sakkalmajalla" />
+            <TextView android:layout_gravity="center" android:id="@id/textView96" android:background="@drawable/b80" android:layout_width="18.0dip" android:layout_height="18.0dip" />
+        </LinearLayout>
+        <TextView android:id="@id/textView4941" android:background="@drawable/a47" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginTop="5.0dip" />
+    </LinearLayout>
+</LinearLayout>

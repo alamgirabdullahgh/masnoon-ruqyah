@@ -1,0 +1,587 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="abc_action_bar_home_description">Navigate home</string>
+    <string name="abc_action_bar_up_description">Navigate up</string>
+    <string name="abc_action_menu_overflow_description">More options</string>
+    <string name="abc_action_mode_done">Done</string>
+    <string name="abc_activity_chooser_view_see_all">See all</string>
+    <string name="abc_activitychooserview_choose_application">Choose an app</string>
+    <string name="abc_capital_off">OFF</string>
+    <string name="abc_capital_on">ON</string>
+    <string name="abc_menu_alt_shortcut_label">Alt+</string>
+    <string name="abc_menu_ctrl_shortcut_label">Ctrl+</string>
+    <string name="abc_menu_delete_shortcut_label">delete</string>
+    <string name="abc_menu_enter_shortcut_label">enter</string>
+    <string name="abc_menu_function_shortcut_label">Function+</string>
+    <string name="abc_menu_meta_shortcut_label">Meta+</string>
+    <string name="abc_menu_shift_shortcut_label">Shift+</string>
+    <string name="abc_menu_space_shortcut_label">space</string>
+    <string name="abc_menu_sym_shortcut_label">Sym+</string>
+    <string name="abc_prepend_shortcut_label">Menu+</string>
+    <string name="abc_search_hint">Search…</string>
+    <string name="abc_searchview_description_clear">Clear query</string>
+    <string name="abc_searchview_description_query">Search query</string>
+    <string name="abc_searchview_description_search">Search</string>
+    <string name="abc_searchview_description_submit">Submit query</string>
+    <string name="abc_searchview_description_voice">Voice search</string>
+    <string name="abc_shareactionprovider_share_with">Share with</string>
+    <string name="abc_shareactionprovider_share_with_application">Share with %s</string>
+    <string name="abc_toolbar_collapse_description">Collapse</string>
+    <string name="admob_banner_ad_unit_id">ca-app-pub-7372783266634749/9454035721</string>
+    <string name="admob_interstitial_ad_unit_id">ca-app-pub-7372783266634749/1651551411</string>
+    <string name="androidx_startup">androidx.startup</string>
+    <string name="app_name">الرقية الشرعية الشاملة</string>
+    <string name="appbar_scrolling_view_behavior">com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior</string>
+    <string name="audio_error_file">تعذّر تشغيل هذا الملف الصوتي. اضغط تشغيل لإعادة المحاولة.</string>
+    <string name="audio_error_network">تعذّر تشغيل الصوت. تحقق من الاتصال بالإنترنت ثم اضغط تشغيل لإعادة المحاولة.</string>
+    <string name="bottom_sheet_behavior">com.google.android.material.bottomsheet.BottomSheetBehavior</string>
+    <string name="bottomsheet_action_collapse">Collapse</string>
+    <string name="bottomsheet_action_collapse_description">Collapse the bottom sheet</string>
+    <string name="bottomsheet_action_expand">Expand</string>
+    <string name="bottomsheet_action_expand_description">Expand the bottom sheet</string>
+    <string name="bottomsheet_action_expand_halfway">Expand halfway</string>
+    <string name="bottomsheet_action_half_expand_description">Half expand the bottom sheet</string>
+    <string name="bottomsheet_drag_handle_content_description">Drag handle</string>
+    <string name="bottomsheet_state_collapsed">Collapsed</string>
+    <string name="bottomsheet_state_expanded">Expanded</string>
+    <string name="bottomsheet_state_half_expanded">Half expanded</string>
+    <string name="call_notification_answer_action">Answer</string>
+    <string name="call_notification_answer_video_action">Video</string>
+    <string name="call_notification_decline_action">Decline</string>
+    <string name="call_notification_hang_up_action">Hang Up</string>
+    <string name="call_notification_incoming_text">Incoming call</string>
+    <string name="call_notification_ongoing_text">Ongoing call</string>
+    <string name="call_notification_screening_text">Screening an incoming call</string>
+    <string name="card_content_descriptor">card</string>
+    <string name="character_counter_content_description">Characters entered %1$d of %2$d</string>
+    <string name="character_counter_overflowed_content_description">Character limit exceeded %1$d of %2$d</string>
+    <string name="character_counter_pattern">%1$d/%2$d</string>
+    <string name="clear_text_end_icon_content_description">Clear text</string>
+    <string name="com.google.firebase.crashlytics.mapping_file_id">5d0945602b934d80bd008849e9adea33</string>
+    <string name="com.google.firebase.crashlytics.version_control_info">"generate_error_reason: NO_SUPPORTED_VCS_FOUND
+"</string>
+    <string name="common_google_play_services_enable_button">Enable</string>
+    <string name="common_google_play_services_enable_text">Google Play services must be enabled for %1$s.</string>
+    <string name="common_google_play_services_enable_title">Enable Google Play services</string>
+    <string name="common_google_play_services_install_button">Install</string>
+    <string name="common_google_play_services_install_text">Install Google Play services to continue using %1$s.</string>
+    <string name="common_google_play_services_install_title">Install Google Play services</string>
+    <string name="common_google_play_services_notification_channel_name">Google Play services availability</string>
+    <string name="common_google_play_services_notification_ticker">Google Play services error</string>
+    <string name="common_google_play_services_signin_required_text">"%1$s couldn't connect to Google Play services. Please sign-in to your Google account."</string>
+    <string name="common_google_play_services_signin_required_title">Sign-in required</string>
+    <string name="common_google_play_services_try_again_text">"%1$s couldn't connect to Google Play services. Please try again."</string>
+    <string name="common_google_play_services_try_again_title">Please try again</string>
+    <string name="common_google_play_services_unknown_issue">%1$s is having trouble with Google Play services. Please try again.</string>
+    <string name="common_google_play_services_unsupported_text">"%1$s can't run because your device doesn't support Google Play services. Please use a supported device."</string>
+    <string name="common_google_play_services_unsupported_title">Device not compatible</string>
+    <string name="common_google_play_services_update_button">Update</string>
+    <string name="common_google_play_services_update_text">Update Google Play services to use %1$s.</string>
+    <string name="common_google_play_services_update_title">Update Google Play services</string>
+    <string name="common_google_play_services_updating_client_title">Google Play services updating</string>
+    <string name="common_google_play_services_updating_text">%1$s will be available once the Google Play services update is complete.</string>
+    <string name="common_google_play_services_wear_update_text">Update Google Play services to use %1$s.</string>
+    <string name="common_open_on_phone">Open on phone</string>
+    <string name="common_signin_button_text">Sign in</string>
+    <string name="common_signin_button_text_long">Sign in with Google</string>
+    <string name="copy_toast_msg">Link copied to clipboard</string>
+    <string name="ddata_btn_back_ar">رجوع</string>
+    <string name="ddata_btn_back_en">Back</string>
+    <string name="ddata_btn_cancel_ar">إلغاء</string>
+    <string name="ddata_btn_cancel_en">Cancel</string>
+    <string name="ddata_btn_continue_ar">متابعة</string>
+    <string name="ddata_btn_continue_en">Continue</string>
+    <string name="ddata_btn_prepare_ar">تجهيز الطلب</string>
+    <string name="ddata_btn_prepare_en">Prepare request</string>
+    <string name="ddata_btn_send_ar">فتح تطبيق البريد</string>
+    <string name="ddata_btn_send_en">Open email app</string>
+    <string name="ddata_btn_sure_ar">متابعة الطلب</string>
+    <string name="ddata_btn_sure_en">Continue request</string>
+    <string name="ddata_email_body_ar">"مرحبًا،
+
+أطلب مراجعة وحذف البيانات الممكن تحديدها والمرتبطة بتثبيت تطبيق «الرقية الشرعية الشاملة» هذا، وفق نطاق كل خدمة والمتطلبات المنطبقة. يرجى تأكيد الاستلام وتوضيح النتيجة وما يحتاج متابعة وأي معلومات لازمة للتحقق.
+
+مرجع الطلب: %5$s
+وقت تجهيز المسودة UTC: %6$s
+معرّف الحزمة: %4$s
+إصدار التطبيق: %1$s
+الجهاز: %2$s
+إصدار Android: %3$s
+Analytics appInstanceId: %7$s
+Firebase FID: %8$s
+
+هذه معرّفات التثبيت الحالي المتاحة فقط، وليست تأكيدًا لحذف بيانات التحليلات أو الأعطال أو الإعلانات. يرجى توضيح إمكانية معالجة التقارير القديمة أو التثبيتات السابقة."</string>
+    <string name="ddata_email_body_en">"Hello,
+
+Please review and delete identifiable data associated with this installation of the \"Al-Ruqyah\" app, subject to each service scope and applicable requirements. Please acknowledge receipt and explain the outcome, pending actions and any information needed for verification.
+
+Request reference: %5$s
+Draft prepared at UTC: %6$s
+Package: %4$s
+App version: %1$s
+Device: %2$s
+Android version: %3$s
+Analytics appInstanceId: %7$s
+Firebase FID: %8$s
+
+These are only available current-installation identifiers, not confirmation of Analytics, crash or advertising data deletion. Please explain whether historical reports or past installations can be addressed."</string>
+    <string name="ddata_email_subject_ar">طلب حذف البيانات - تطبيق الرقية الشرعية الشاملة</string>
+    <string name="ddata_email_subject_en">Data Deletion Request - Al-Ruqyah App</string>
+    <string name="ddata_id_failed_ar">تعذّرت القراءة؛ يحتاج متابعة</string>
+    <string name="ddata_id_failed_en">Read failed; follow-up needed</string>
+    <string name="ddata_id_fid_unavailable_ar">غير متاح؛ لم تُرجع Firebase معرّف تثبيت. لا يثبت غياب بيانات سابقة</string>
+    <string name="ddata_id_fid_unavailable_en">Unavailable; Firebase returned no installation ID. This does not establish that historical data is absent</string>
+    <string name="ddata_id_timeout_ar">انتهت مهلة القراءة؛ يحتاج متابعة</string>
+    <string name="ddata_id_timeout_en">Read timed out; follow-up needed</string>
+    <string name="ddata_id_unavailable_ar">غير متاح؛ قد يكون تخزين التحليلات مرفوضًا. لا يثبت غياب بيانات سابقة</string>
+    <string name="ddata_id_unavailable_en">Unavailable; Analytics storage may be denied. This does not establish that historical data is absent</string>
+    <string name="ddata_identifier_preview_ar">"مرجع الطلب: %1$s
+Analytics appInstanceId: %2$s
+Firebase FID: %3$s
+
+راجع البيانات قبل فتح البريد. هذه المعرّفات ليست إثبات هوية أو تأكيدًا للحذف، وقد لا تشمل التقارير أو التثبيتات القديمة."</string>
+    <string name="ddata_identifier_preview_en">"Request reference: %1$s
+Analytics appInstanceId: %2$s
+Firebase FID: %3$s
+
+Review before opening email. These identifiers are not identity verification or deletion confirmation and may not cover old reports or past installations."</string>
+    <string name="ddata_l1_body_ar">جهّز طلبًا لمراجعة وحذف البيانات المرتبطة بتثبيت تطبيق «الرقية الشرعية الشاملة» على هذا الجهاز حيث يمكن تحديدها. هذه الخطوات لا تمسح بيانات جهازك تلقائيًا ولا تقرأ أي معرّف قبل أن تؤكد.</string>
+    <string name="ddata_l1_body_en">Prepare a request to review and delete data linked to this installation of the \"Al-Ruqyah\" app where it can be identified. These steps do not erase data on your device automatically and do not read any identifier until you confirm.</string>
+    <string name="ddata_l1_hint_ar">اضغط \"متابعة\" لقراءة التفاصيل الكاملة قبل اتخاذ القرار.</string>
+    <string name="ddata_l1_hint_en">Press \"Continue\" to read full details before deciding.</string>
+    <string name="ddata_l1_q1_ar">❓ هل قرأت سياسة الخصوصية؟</string>
+    <string name="ddata_l1_q1_en">❓ Have you read the privacy policy?</string>
+    <string name="ddata_l1_q2_ar">❓ هل تعرف البيانات التي يشملها الطلب؟</string>
+    <string name="ddata_l1_q2_en">❓ Do you understand the scope of the request?</string>
+    <string name="ddata_l1_q3_ar">❓ هل أنت متأكد أنك تريد ذلك؟</string>
+    <string name="ddata_l1_q3_en">❓ Are you sure you want this?</string>
+    <string name="ddata_l1_title_ar">🛑 طلب حذف البيانات</string>
+    <string name="ddata_l1_title_en">🛑 Data Deletion Request</string>
+    <string name="ddata_l2_ads_items_ar">"• بيانات الإعلانات لها إجراءات منفصلة لدى مقدم الخدمة.
+• معرّف تثبيت Firebase لا يحذف بيانات AdMob تلقائيًا ولا يعيد ضبط معرّف إعلانات الجهاز."</string>
+    <string name="ddata_l2_ads_items_en">"• Advertising data has separate provider procedures.
+• A Firebase installation ID does not automatically delete AdMob data or reset the advertising ID."</string>
+    <string name="ddata_l2_ads_title_ar">📢 بيانات الإعلانات</string>
+    <string name="ddata_l2_ads_title_en">📢 Advertising Data</string>
+    <string name="ddata_l2_firebase_items_ar">"• نقرأ معرّف Analytics المتاح ومعرّف تثبيت Firebase؛ وقد تنشئ Firebase معرّف تثبيت إذا لم يكن موجودًا. وقد تستخدم خدمات Firebase المضمّنة في التطبيق (التحليلات وتقارير الأعطال والرسائل داخل التطبيق) معرّف التثبيت أو معرّفات مشابهة.
+• لا تتغير موافقاتك للحصول على معرّف غير متاح؛ وقد يكون معرّف Analytics غير متاح إذا لم تسمح موافقة التخزين بذلك.
+• المعرّفات الحالية قد لا تحدد التقارير القديمة أو التثبيتات السابقة. تُراجع تقارير الأعطال حسب ما تدعمه الخدمة."</string>
+    <string name="ddata_l2_firebase_items_en">"• We read the available Analytics ID and Firebase installation ID; Firebase may initialize an installation ID if none exists. The Firebase services included in the app (analytics, crash reports and in-app messaging) may use the installation ID or similar identifiers.
+• Your consent is not changed to obtain an unavailable ID; the Analytics ID may be unavailable if storage consent does not allow it.
+• Current IDs may not identify old reports or past installations. Crash reports need service-specific assessment."</string>
+    <string name="ddata_l2_firebase_title_ar">🌐 بيانات خدمات Firebase</string>
+    <string name="ddata_l2_firebase_title_en">🌐 Firebase service data</string>
+    <string name="ddata_l2_progress_items_ar">"• لن يتم مسح علامات المصحف أو الأذكار المحفوظة أو عدّادات الأذكار أو التفضيلات أو الملفات الصوتية والمرئية المحمّلة تلقائيًا.
+• قد تُحفظ نسخة احتياطية من بيانات التطبيق في حساب Google الخاص بك حسب إعدادات جهازك؛ إزالتها منفصلة وتتم من إعدادات جهازك أو حسابك.
+• بعض الملفات تُحمَّل من مواقع خارجية (archive.org وequran.me)؛ لا يشمل هذا الطلب بيانات تلك المواقع."</string>
+    <string name="ddata_l2_progress_items_en">"• Quran bookmarks, saved Adhkar, Adhkar counters, preferences and downloaded audio and video files are not erased automatically.
+• A backup of the app data may be kept in your own Google account depending on your device settings; removing it is separate and done from your device or account settings.
+• Some files are downloaded from external sites (archive.org and equran.me); this request does not cover data held by those sites."</string>
+    <string name="ddata_l2_progress_title_ar">📚 بياناتك على الجهاز</string>
+    <string name="ddata_l2_progress_title_en">📚 Data on your device</string>
+    <string name="ddata_l2_reverse_items_ar">"• فتح البريد لا يثبت إرسال الطلب أو استلامه أو اكتمال الحذف.
+• قد نطلب الحد الأدنى من المعلومات اللازمة لتحديد البيانات والتحقق.
+• سنوضح النتيجة والبيانات المعلقة والقيود المنطبقة."</string>
+    <string name="ddata_l2_reverse_items_en">"• Opening email does not prove sending, receipt or completed deletion.
+• We may request the minimum information needed to identify data and verify the request.
+• We explain the outcome, pending data and applicable limits."</string>
+    <string name="ddata_l2_reverse_title_ar">🔁 متى يتم الحذف؟</string>
+    <string name="ddata_l2_reverse_title_en">🔁 When does deletion happen?</string>
+    <string name="ddata_l2_title_ar">⚠️ ما الذي يشمله الطلب؟</string>
+    <string name="ddata_l2_title_en">⚠️ What does the request cover?</string>
+    <string name="ddata_l3_close_final_ar">⚠️ تجهيز الطلب أو فتح البريد لا يعني إرساله أو حذف البيانات.</string>
+    <string name="ddata_l3_close_final_en">⚠️ Preparing a request or opening email does not mean it was sent or that data was deleted.</string>
+    <string name="ddata_l3_close_step1_ar">1️⃣ اكتب كلمة التأكيد واضغط تجهيز الطلب لقراءة المعرّفات المتاحة وعرضها هنا.</string>
+    <string name="ddata_l3_close_step1_en">1️⃣ Enter the confirmation word and prepare the request to read and preview available identifiers here.</string>
+    <string name="ddata_l3_close_step2_ar">2️⃣ راجع المعرّفات ثم افتح تطبيق البريد لمراجعة الرسالة وإرسالها بنفسك.</string>
+    <string name="ddata_l3_close_step2_en">2️⃣ Review the identifiers, then open your email app to review and send the message yourself.</string>
+    <string name="ddata_l3_close_step3_ar">3️⃣ لن يغلق التطبيق أو يمسح بياناتك تلقائيًا. انتظر الرد والنتيجة الخاصة بكل خدمة.</string>
+    <string name="ddata_l3_close_step3_en">3️⃣ The app does not automatically close or erase your data. Await the response and outcome for each service.</string>
+    <string name="ddata_l3_close_title_ar">⚡ ماذا يحدث عند التأكيد؟</string>
+    <string name="ddata_l3_close_title_en">⚡ What happens upon confirmation?</string>
+    <string name="ddata_l3_confirm_hint_ar">اكتب: حذف</string>
+    <string name="ddata_l3_confirm_hint_en">Type: delete</string>
+    <string name="ddata_l3_confirm_label_ar">لتأكيد طلب الحذف، اكتب في الخانة كلمة \"حذف\":</string>
+    <string name="ddata_l3_confirm_label_en">To confirm, type the word \"delete\" in the field:</string>
+    <string name="ddata_l3_confirm_word_ar">حذف</string>
+    <string name="ddata_l3_confirm_word_en">delete</string>
+    <string name="ddata_l3_contact_ar">"💡 بريد طلبات الخصوصية:
+mfk4apps@gmail.com
+يمكنك مراجعة الرسالة قبل إرسالها بنفسك."</string>
+    <string name="ddata_l3_contact_en">"💡 Privacy request email:
+mfk4apps@gmail.com
+Review the message before sending it yourself."</string>
+    <string name="ddata_l3_right_ar">⚖️ حقك القانوني محفوظ — يمكنك المتابعة في أي وقت.</string>
+    <string name="ddata_l3_right_en">⚖️ Your legal right is preserved — you can proceed anytime.</string>
+    <string name="ddata_l3_title_ar">🤔 مراجعة الطلب قبل الإرسال</string>
+    <string name="ddata_l3_title_en">🤔 Review before sending</string>
+    <string name="ddata_lang_ar">العربية</string>
+    <string name="ddata_lang_en">English</string>
+    <string name="ddata_preparing_ar">جارٍ تجهيز الطلب…</string>
+    <string name="ddata_preparing_en">Preparing request…</string>
+    <string name="ddata_toast_email_failed_ar">تعذّر فتح البريد. يمكنك مراجعة بيانات الطلب هنا والتواصل على mfk4apps@gmail.com.</string>
+    <string name="ddata_toast_email_failed_en">Cannot open an email app. Review the request here and contact mfk4apps@gmail.com.</string>
+    <string name="ddata_toast_open_failed">تعذّر فتح طلب حذف البيانات الآن، فحاول مرة أخرى بعد قليل. | Could not open the data deletion request now, please try again shortly.</string>
+    <string name="ddata_toast_wrong_word_ar">يرجى كتابة كلمة \"حذف\" بالضبط</string>
+    <string name="ddata_toast_wrong_word_en">Please type \"delete\" exactly</string>
+    <string name="default_notification_channel_name">Now playing</string>
+    <string name="default_web_client_id">19666588503-rq6vib9cgaif28da0vphcu5a1jmonh7q.apps.googleusercontent.com</string>
+    <string name="dismiss_button_description">sdk_loading_ui_dismiss_button</string>
+    <string name="download_failed">تعذّر إكمال التحميل. تحقق من الاتصال وحاول مرة أخرى.</string>
+    <string name="error_a11y_label">Error: invalid</string>
+    <string name="error_icon_content_description">Error</string>
+    <string name="error_message_authentication_expired">Sign in to use this app</string>
+    <string name="error_message_bad_value">Incorrect input data</string>
+    <string name="error_message_concurrent_stream_limit">Listening on too many devices</string>
+    <string name="error_message_content_already_playing">Already playing that content</string>
+    <string name="error_message_disconnected">Disconnected from media app</string>
+    <string name="error_message_end_of_playlist">Nothing else is queued up</string>
+    <string name="error_message_fallback">Something’s wrong. Try later.</string>
+    <string name="error_message_info_cancelled">Couldn’t finish. Try again.</string>
+    <string name="error_message_invalid_state">Can’t do that right now</string>
+    <string name="error_message_io">Input/output error</string>
+    <string name="error_message_not_available_in_region">Can’t get that content here</string>
+    <string name="error_message_not_supported">This app can’t do that</string>
+    <string name="error_message_parental_control_restricted">That content is blocked</string>
+    <string name="error_message_permission_denied">Access denied</string>
+    <string name="error_message_premium_account_required">Premium access required</string>
+    <string name="error_message_setup_required">Setup required</string>
+    <string name="error_message_skip_limit_reached">Can’t skip any more tracks</string>
+    <string name="exact_alarm_go_settings">اذهب إلى الإعدادات</string>
+    <string name="exact_alarm_message">يحتاج التطبيق إلى إذن لجدولة تنبيهات الأذكار في وقتها بالضبط. اسمح بهذا الإذن من الإعدادات ثم اضغط حفظ مرة أخرى.</string>
+    <string name="exact_alarm_settings_unavailable">تعذّر فتح إعدادات التنبيه الدقيق على جهازك.</string>
+    <string name="exact_alarm_title">مطلوب إذن التنبيه الدقيق</string>
+    <string name="exo_controls_cc_disabled_description">Enable subtitles</string>
+    <string name="exo_controls_cc_enabled_description">Disable subtitles</string>
+    <string name="exo_controls_custom_playback_speed">%1$.2fx</string>
+    <string name="exo_controls_fastforward_description">Fast forward</string>
+    <string name="exo_controls_fullscreen_enter_description">Enter fullscreen</string>
+    <string name="exo_controls_fullscreen_exit_description">Exit fullscreen</string>
+    <string name="exo_controls_hide">Hide player controls</string>
+    <string name="exo_controls_next_description">Next</string>
+    <string name="exo_controls_overflow_hide_description">Hide additional settings</string>
+    <string name="exo_controls_overflow_show_description">Show additional settings</string>
+    <string name="exo_controls_pause_description">Pause</string>
+    <string name="exo_controls_play_description">Play</string>
+    <string name="exo_controls_playback_speed">Speed</string>
+    <string name="exo_controls_previous_description">Previous</string>
+    <string name="exo_controls_repeat_all_description">Current mode: Repeat all. Toggle repeat mode.</string>
+    <string name="exo_controls_repeat_off_description">Current mode: Repeat none. Toggle repeat mode.</string>
+    <string name="exo_controls_repeat_one_description">Current mode: Repeat one. Toggle repeat mode.</string>
+    <string name="exo_controls_rewind_description">Rewind</string>
+    <string name="exo_controls_seek_bar_description">Playback progress</string>
+    <string name="exo_controls_settings_description">Settings</string>
+    <string name="exo_controls_show">Show player controls</string>
+    <string name="exo_controls_shuffle_off_description">Enable shuffle mode</string>
+    <string name="exo_controls_shuffle_on_description">Disable shuffle mode</string>
+    <string name="exo_controls_stop_description">Stop</string>
+    <string name="exo_controls_time_placeholder">00:00:00</string>
+    <string name="exo_controls_vr_description">VR mode</string>
+    <string name="exo_download_completed">Download completed</string>
+    <string name="exo_download_description">Download</string>
+    <string name="exo_download_downloading">Downloading</string>
+    <string name="exo_download_failed">Download failed</string>
+    <string name="exo_download_notification_channel_name">Downloads</string>
+    <string name="exo_download_paused">Downloads paused</string>
+    <string name="exo_download_paused_for_network">Downloads waiting for network</string>
+    <string name="exo_download_paused_for_wifi">Downloads waiting for WiFi</string>
+    <string name="exo_download_removing">Removing downloads</string>
+    <string name="exo_item_list">%1$s, %2$s</string>
+    <string name="exo_track_bitrate">%1$.2f Mbps</string>
+    <string name="exo_track_mono">Mono</string>
+    <string name="exo_track_resolution">%1$d × %2$d</string>
+    <string name="exo_track_role_alternate">Alternate</string>
+    <string name="exo_track_role_closed_captions">CC</string>
+    <string name="exo_track_role_commentary">Commentary</string>
+    <string name="exo_track_role_supplementary">Supplementary</string>
+    <string name="exo_track_selection_auto">Auto</string>
+    <string name="exo_track_selection_none">None</string>
+    <string name="exo_track_selection_title_audio">Audio</string>
+    <string name="exo_track_stereo">Stereo</string>
+    <string name="exo_track_surround">Surround sound</string>
+    <string name="exo_track_surround_5_point_1">5.1 surround sound</string>
+    <string name="exo_track_surround_7_point_1">7.1 surround sound</string>
+    <string name="exo_track_unknown">Unknown</string>
+    <string name="exo_track_unknown_name">Unknown (%1$s)</string>
+    <string name="exposed_dropdown_menu_content_description">Show dropdown menu</string>
+    <string name="fab_transformation_scrim_behavior">com.google.android.material.transformation.FabTransformationScrimBehavior</string>
+    <string name="fab_transformation_sheet_behavior">com.google.android.material.transformation.FabTransformationSheetBehavior</string>
+    <string name="fallback_menu_item_copy_link">Copy link</string>
+    <string name="fallback_menu_item_open_in_browser">Open in browser</string>
+    <string name="fallback_menu_item_share_link">Share link</string>
+    <string name="firebase_database_url">https://roquiaoverall.firebaseio.com</string>
+    <string name="gcm_defaultSenderId">19666588503</string>
+    <string name="google_api_key">AIzaSyCot6-eYzioI3OEJBbd8EarCdMH2Rn5E3k</string>
+    <string name="google_app_id">1:19666588503:android:f2d48d4572301d28</string>
+    <string name="google_crash_reporting_api_key">AIzaSyCot6-eYzioI3OEJBbd8EarCdMH2Rn5E3k</string>
+    <string name="google_storage_bucket">roquiaoverall.firebasestorage.app</string>
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="hide_bottom_view_on_scroll_behavior">com.google.android.material.behavior.HideBottomViewOnScrollBehavior</string>
+    <string name="icon_content_description">Dialog Icon</string>
+    <string name="item_view_role_description">Tab</string>
+    <string name="m3_exceed_max_badge_text_suffix">%1$s%2$s</string>
+    <string name="m3_loading_indicator_content_description">Loading</string>
+    <string name="m3_overflow_linear_layout_button_content_description">Overflow menu</string>
+    <string name="m3_overflow_linear_layout_button_tooltip_text">More options</string>
+    <string name="m3_ref_typeface_brand_medium">sans-serif-medium</string>
+    <string name="m3_ref_typeface_brand_regular">sans-serif</string>
+    <string name="m3_ref_typeface_plain_medium">sans-serif-medium</string>
+    <string name="m3_ref_typeface_plain_regular">sans-serif</string>
+    <string name="m3_sys_motion_easing_emphasized">path(M 0,0 C 0.05, 0, 0.133333, 0.06, 0.166666, 0.4 C 0.208333, 0.82, 0.25, 1, 1, 1)</string>
+    <string name="m3_sys_motion_easing_emphasized_accelerate">cubic-bezier(0.3, 0, 0.8, 0.2)</string>
+    <string name="m3_sys_motion_easing_emphasized_decelerate">cubic-bezier(0.1, 0.7, 0.1, 1)</string>
+    <string name="m3_sys_motion_easing_emphasized_path_data">M 0,0 C 0.05, 0, 0.133333, 0.06, 0.166666, 0.4 C 0.208333, 0.82, 0.25, 1, 1, 1</string>
+    <string name="m3_sys_motion_easing_legacy">cubic-bezier(0.4, 0, 0.2, 1)</string>
+    <string name="m3_sys_motion_easing_legacy_accelerate">cubic-bezier(0.4, 0, 1, 1)</string>
+    <string name="m3_sys_motion_easing_legacy_decelerate">cubic-bezier(0, 0, 0.2, 1)</string>
+    <string name="m3_sys_motion_easing_linear">cubic-bezier(0, 0, 1, 1)</string>
+    <string name="m3_sys_motion_easing_standard">cubic-bezier(0.2, 0, 0, 1)</string>
+    <string name="m3_sys_motion_easing_standard_accelerate">cubic-bezier(0.3, 0, 1, 1)</string>
+    <string name="m3_sys_motion_easing_standard_decelerate">cubic-bezier(0, 0, 0, 1)</string>
+    <string name="material_clock_display_divider">:</string>
+    <string name="material_clock_toggle_content_description">Select AM or PM</string>
+    <string name="material_hour_24h_suffix">%1$s hours</string>
+    <string name="material_hour_selection">Select hour</string>
+    <string name="material_hour_suffix">"%1$s o'clock"</string>
+    <string name="material_minute_selection">Select minutes</string>
+    <string name="material_minute_suffix">%1$s minutes</string>
+    <string name="material_motion_easing_accelerated">cubic-bezier(0.4, 0.0, 1.0, 1.0)</string>
+    <string name="material_motion_easing_decelerated">cubic-bezier(0.0, 0.0, 0.2, 1.0)</string>
+    <string name="material_motion_easing_emphasized">path(M 0,0 C 0.05, 0, 0.133333, 0.06, 0.166666, 0.4 C 0.208333, 0.82, 0.25, 1, 1, 1)</string>
+    <string name="material_motion_easing_linear">cubic-bezier(0.0, 0.0, 1.0, 1.0)</string>
+    <string name="material_motion_easing_standard">cubic-bezier(0.4, 0.0, 0.2, 1.0)</string>
+    <string name="material_slider_range_end">Range end</string>
+    <string name="material_slider_range_start">Range start</string>
+    <string name="material_slider_value">Value</string>
+    <string name="material_timepicker_am">AM</string>
+    <string name="material_timepicker_clock_mode_description">Switch to clock mode for the time input.</string>
+    <string name="material_timepicker_clock_mode_tooltip">Switch to clock mode</string>
+    <string name="material_timepicker_hour">Hour</string>
+    <string name="material_timepicker_hour_error">Hour must be 1–12</string>
+    <string name="material_timepicker_hour_error_24h">Hour must be 0–23</string>
+    <string name="material_timepicker_minute">Minute</string>
+    <string name="material_timepicker_minute_error">Minute must be 0–59</string>
+    <string name="material_timepicker_pm">PM</string>
+    <string name="material_timepicker_select_time">Select time</string>
+    <string name="material_timepicker_text_input_mode_description">Switch to text input mode for the time input.</string>
+    <string name="material_timepicker_text_input_mode_tooltip">Switch to text input mode</string>
+    <string name="media3_controls_pause_description">Pause</string>
+    <string name="media3_controls_play_description">Play</string>
+    <string name="media3_controls_seek_back_description">Seek back</string>
+    <string name="media3_controls_seek_forward_description">Seek forward</string>
+    <string name="media3_controls_seek_to_next_description">Seek to next item</string>
+    <string name="media3_controls_seek_to_previous_description">Seek to previous item</string>
+    <string name="modal_content_descriptor">modal</string>
+    <string name="modal_inner_content_descriptor">modal inner</string>
+    <string name="mtrl_badge_numberless_content_description">New notification</string>
+    <string name="mtrl_button_collapsed_content_description">Collapsed</string>
+    <string name="mtrl_button_expanded_content_description">Expanded</string>
+    <string name="mtrl_button_overflow_icon_content_description">Overflow menu</string>
+    <string name="mtrl_button_snackbar_close_content_description">Close</string>
+    <string name="mtrl_checkbox_button_icon_path_checked">M14,18.2 11.4,15.6 10,17 14,21 22,13 20.6,11.6z</string>
+    <string name="mtrl_checkbox_button_icon_path_group_name">icon</string>
+    <string name="mtrl_checkbox_button_icon_path_indeterminate">M13.4,15 11,15 11,17 13.4,17 21,17 21,15z</string>
+    <string name="mtrl_checkbox_button_icon_path_name">icon path</string>
+    <string name="mtrl_checkbox_button_path_checked">M23,7H9C7.9,7,7,7.9,7,9v14c0,1.1,0.9,2,2,2h14c1.1,0,2-0.9,2-2V9C25,7.9,24.1,7,23,7z</string>
+    <string name="mtrl_checkbox_button_path_group_name">button</string>
+    <string name="mtrl_checkbox_button_path_name">button path</string>
+    <string name="mtrl_checkbox_button_path_unchecked">M23,7H9C7.9,7,7,7.9,7,9v14c0,1.1,0.9,2,2,2h14c1.1,0,2-0.9,2-2V9C25,7.9,24.1,7,23,7z M23,23H9V9h14V23z</string>
+    <string name="mtrl_checkbox_state_description_checked">Checked</string>
+    <string name="mtrl_checkbox_state_description_indeterminate">Partially checked</string>
+    <string name="mtrl_checkbox_state_description_unchecked">Not checked</string>
+    <string name="mtrl_chip_close_icon_content_description">Remove %1$s</string>
+    <string name="mtrl_exceed_max_badge_number_content_description">More than %1$d new notifications</string>
+    <string name="mtrl_exceed_max_badge_number_suffix">%1$d%2$s</string>
+    <string name="mtrl_picker_a11y_next_month">Change to next month</string>
+    <string name="mtrl_picker_a11y_prev_month">Change to previous month</string>
+    <string name="mtrl_picker_announce_current_range_selection">Start date selection: %1$s – End date selection: %2$s</string>
+    <string name="mtrl_picker_announce_current_selection">Current selection: %1$s</string>
+    <string name="mtrl_picker_announce_current_selection_none">none</string>
+    <string name="mtrl_picker_cancel">Cancel</string>
+    <string name="mtrl_picker_confirm">OK</string>
+    <string name="mtrl_picker_date_header_selected">%1$s</string>
+    <string name="mtrl_picker_date_header_title">Select Date</string>
+    <string name="mtrl_picker_date_header_unselected">Selected date</string>
+    <string name="mtrl_picker_day_of_week_column_header">%1$s</string>
+    <string name="mtrl_picker_end_date_description">End date %1$s</string>
+    <string name="mtrl_picker_invalid_format">Invalid format.</string>
+    <string name="mtrl_picker_invalid_format_example">Example: %1$s</string>
+    <string name="mtrl_picker_invalid_format_use">Use: %1$s</string>
+    <string name="mtrl_picker_invalid_range">Invalid range.</string>
+    <string name="mtrl_picker_navigate_to_current_year_description">Navigate to current year %1$d</string>
+    <string name="mtrl_picker_navigate_to_year_description">Navigate to year %1$d</string>
+    <string name="mtrl_picker_next_month_tooltip">Next month</string>
+    <string name="mtrl_picker_out_of_range">Out of range: %1$s</string>
+    <string name="mtrl_picker_pane_title_calendar_view">Calendar view</string>
+    <string name="mtrl_picker_pane_title_year_view">Year view</string>
+    <string name="mtrl_picker_prev_month_tooltip">Previous month</string>
+    <string name="mtrl_picker_range_header_only_end_selected">Start date – %1$s</string>
+    <string name="mtrl_picker_range_header_only_start_selected">%1$s – End date</string>
+    <string name="mtrl_picker_range_header_selected">%1$s – %2$s</string>
+    <string name="mtrl_picker_range_header_title">Select Range</string>
+    <string name="mtrl_picker_range_header_unselected">Start date – End date</string>
+    <string name="mtrl_picker_save">Save</string>
+    <string name="mtrl_picker_start_date_description">Start date %1$s</string>
+    <string name="mtrl_picker_text_input_date_hint">Date</string>
+    <string name="mtrl_picker_text_input_date_range_end_hint">End date</string>
+    <string name="mtrl_picker_text_input_date_range_start_hint">Start date</string>
+    <string name="mtrl_picker_text_input_day_abbr">d</string>
+    <string name="mtrl_picker_text_input_month_abbr">m</string>
+    <string name="mtrl_picker_text_input_year_abbr">y</string>
+    <string name="mtrl_picker_today_description">Today %1$s</string>
+    <string name="mtrl_picker_toggle_to_calendar_input_mode">Switch to calendar input mode</string>
+    <string name="mtrl_picker_toggle_to_calendar_input_mode_tooltip">Switch to calendar</string>
+    <string name="mtrl_picker_toggle_to_day_selection">Switch to Calendar view</string>
+    <string name="mtrl_picker_toggle_to_text_input_mode">Switch to text input mode</string>
+    <string name="mtrl_picker_toggle_to_text_input_mode_tooltip">Switch to text input</string>
+    <string name="mtrl_picker_toggle_to_year_selection">Switch to year view</string>
+    <string name="mtrl_switch_thumb_group_name">circle_group</string>
+    <string name="mtrl_switch_thumb_path_checked">M4,16 A12,12 0 0,1 16,4 H16 A12,12 0 0,1 16,28 H16 A12,12 0 0,1 4,16</string>
+    <string name="mtrl_switch_thumb_path_morphing">M0,16 A11,11 0 0,1 11,5 H21 A11,11 0 0,1 21,27 H11 A11,11 0 0,1 0,16</string>
+    <string name="mtrl_switch_thumb_path_name">circle</string>
+    <string name="mtrl_switch_thumb_path_pressed">M2,16 A14,14 0 0,1 16,2 H16 A14,14 0 0,1 16,30 H16 A14,14 0 0,1 2,16</string>
+    <string name="mtrl_switch_thumb_path_unchecked">M8,16 A8,8 0 0,1 16,8 H16 A8,8 0 0,1 16,24 H16 A8,8 0 0,1 8,16</string>
+    <string name="mtrl_switch_track_decoration_path">M1,16 A15,15 0 0,1 16,1 H36 A15,15 0 0,1 36,31 H16 A15,15 0 0,1 1,16</string>
+    <string name="mtrl_switch_track_path">M0,16 A16,16 0 0,1 16,0 H36 A16,16 0 0,1 36,32 H16 A16,16 0 0,1 0,16</string>
+    <string name="mtrl_timepicker_cancel">Cancel</string>
+    <string name="mtrl_timepicker_confirm">OK</string>
+    <string name="native_body">Body</string>
+    <string name="native_headline">Headline</string>
+    <string name="native_media_view">Media View</string>
+    <string name="nav_rail_collapsed_a11y_label">Collapsed</string>
+    <string name="nav_rail_expanded_a11y_label">Expanded</string>
+    <string name="notification_answer_lost">تم تحديث إذن الإشعارات. إن كنت تضبط تنبيهًا فاضغط حفظ مرة أخرى.</string>
+    <string name="notification_ask_allow">السماح</string>
+    <string name="notification_ask_not_now">ليس الآن</string>
+    <string name="notification_ask_playback_message">أثناء التشغيل يظهر إشعار فيه أزرار الإيقاف والتالي والسابق. اسمح للتطبيق بإرسال الإشعارات لتتحكم في التشغيل من خارج التطبيق.</string>
+    <string name="notification_ask_reminder_message">تنبيهات الأذكار تظهر على هاتفك كإشعار. اسمح للتطبيق بإرسال الإشعارات حتى يصلك التنبيه في وقته.</string>
+    <string name="notification_ask_title">الإشعارات</string>
+    <string name="notification_blocked_message">الإشعارات متوقفة لهذا التطبيق من إعدادات الجهاز. افتح الإعدادات وفعّلها ثم ارجع.</string>
+    <string name="notification_blocked_title">الإشعارات متوقفة</string>
+    <string name="notification_cancel">إلغاء</string>
+    <string name="notification_open_settings">فتح الإعدادات</string>
+    <string name="notification_settings_unavailable">تعذّر فتح إعدادات الإشعارات على جهازك.</string>
+    <string name="notifications_permission_confirm">Allow</string>
+    <string name="notifications_permission_decline">"Don't allow"</string>
+    <string name="notifications_permission_title">Allow app to send you notifications?</string>
+    <string name="offline_dialog_image_description">Icon</string>
+    <string name="offline_dialog_text">"Thanks for your interest.
+We will share more once you're back online."</string>
+    <string name="offline_notification_title">"You are back online! Let's pick up where we left off"</string>
+    <string name="offline_notification_title_with_advertiser">You are back online! Continue learning about %s</string>
+    <string name="offline_opt_in_confirm">OK</string>
+    <string name="offline_opt_in_decline">No thanks</string>
+    <string name="offline_opt_in_message">"We'll send you a notification with a link to the advertiser site."</string>
+    <string name="offline_opt_in_title">"Open ad when you're back online."</string>
+    <string name="password_toggle_content_description">Show password</string>
+    <string name="path_password_eye">M12,4.5C7,4.5 2.73,7.61 1,12c1.73,4.39 6,7.5 11,7.5s9.27,-3.11 11,-7.5c-1.73,-4.39 -6,-7.5 -11,-7.5zM12,17c-2.76,0 -5,-2.24 -5,-5s2.24,-5 5,-5 5,2.24 5,5 -2.24,5 -5,5zM12,9c-1.66,0 -3,1.34 -3,3s1.34,3 3,3 3,-1.34 3,-3 -1.34,-3 -3,-3z</string>
+    <string name="path_password_eye_mask_strike_through">M2,4.27 L19.73,22 L22.27,19.46 L4.54,1.73 L4.54,1 L23,1 L23,23 L1,23 L1,4.27 Z</string>
+    <string name="path_password_eye_mask_visible">M2,4.27 L2,4.27 L4.54,1.73 L4.54,1.73 L4.54,1 L23,1 L23,23 L1,23 L1,4.27 Z</string>
+    <string name="path_password_strike_through">M3.27,4.27 L19.74,20.74</string>
+    <string name="privacy_consent_options_description">خيارات الموافقة على الإعلانات</string>
+    <string name="privacy_crash_consent_allow">أسمح</string>
+    <string name="privacy_crash_consent_deny">لا أسمح</string>
+    <string name="privacy_crash_consent_message">"نستأذنك في إرسال تقارير الأعطال إلى خدمة Firebase Crashlytics التابعة لشركة Google، والغرض منها معرفة أسباب توقّف التطبيق وإصلاحها.
+
+يتضمّن التقرير تفاصيل العطل، ومعلومات عن الجهاز ونظام التشغيل، ومعرّفًا للتثبيت (معرّف Crashlytics ومعرّف تثبيت Firebase). وتُعالِج Google هذه البيانات، وقد تُنقل إلى الولايات المتحدة.
+
+تشمل موافقتك كذلك التقارير المحفوظة على جهازك قبل اختيارك، ومنها ما حُفظ في مدة رفضٍ سابقة إن وافقت بعد ذلك.
+
+لا يُسلَّم أيُّ تقرير للإرسال إلا إذا سمح به اختيارك الحالي. وإن اخترت «لا أسمح» فلن يُسلَّم بعده أيُّ تقرير جديد، وتُحذف التقارير المحفوظة قدر الإمكان، وقد يصل إلى Google تقريرٌ سُلِّم للإرسال قبل ذلك.
+
+ويمكنك تغيير اختيارك لاحقًا من زر الخصوصية في الشاشة الرئيسية."</string>
+    <string name="privacy_crash_consent_not_saved">تعذّر حفظ اختيارك، فلم يتغيّر شيء. حاول مرة أخرى.</string>
+    <string name="privacy_crash_consent_title">تقارير الأعطال</string>
+    <string name="privacy_dialog_close">إغلاق</string>
+    <string name="privacy_dialog_crash_label">تقارير الأعطال</string>
+    <string name="privacy_dialog_crash_options">خيارات تقارير الأعطال</string>
+    <string name="privacy_dialog_crash_state_granted">مسموح بإرسالها</string>
+    <string name="privacy_dialog_crash_state_none">لم تختر بعد</string>
+    <string name="privacy_dialog_crash_state_refused">غير مسموح بإرسالها</string>
+    <string name="privacy_dialog_no_browser">لا يوجد تطبيق لفتح الرابط على جهازك.</string>
+    <string name="privacy_dialog_policy">سياسة الخصوصية</string>
+    <string name="privacy_dialog_title">الخصوصية</string>
+    <string name="privacy_options_try_again">تعذّر فتح خيارات الخصوصية الآن، فحاول مرة أخرى بعد قليل.</string>
+    <string name="privacy_policy_url">https://sites.google.com/view/mfk4apps/privacy-policy-mfk4apps</string>
+    <string name="project_id">roquiaoverall</string>
+    <string name="raseedy1">"عن أبي هريرة رضي الله عنه أن النبي صلى الله عليه وسلم قال: (ما قال عبدٌ لا إله إلا الله قَطّ مخلصاً، إلا فُتِحت له أبوابُ السماء حتى تُفْضيَ إلى العرشِ، ما اجْتَنبَ الكبائرَ) رواه الترمذي وحسنه الألباني 
+
+ وعن جابر بن عبد الله رضي الله عنه أن رسول الله صلى الله عليه وسلم قال: (أَفضلُ الذِّكرِ لا إله إلا الله، وأفضلُ الدعاءِ الحمدُ لله) رواه ابن ماجه وحسنه الألباني 
+
+ روى البخاري في صحيحه عن عتبان بن مالك رضي الله عنه أن رسول الله صلى الله عليه وسلم قال: (فإن الله حرم على النار من قال لا إله إلا الله يبتغي بذلك وجه الله) 
+
+ عن معاذ بن جبل رضي الله عنه أن النبي صلى الله عليه وسلم قال: (من كان آخر كلامه لا إله إلا الله دخل الجنة) رواه أبو داود وصححه الألباني 
+
+ وفي صحيح مسلم عن أبي هريرة رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم قال: (الإِيمانُ بضْعٌ وسَبْعُونَ، أوْ بضْعٌ وسِتُّونَ، شُعْبَةً، فأفْضَلُها: قَوْلُ لا إلَهَ إلَّا الله، وأَدْناها إماطَةُ الأذَى عَنِ الطَّرِيق، والْحَياءُ شُعْبَةٌ مِنَ الإيمان)"</string>
+    <string name="raseedy2">"أنّها امتثالٌ لأمر الله - سبحانه - الذي أمر بالصلاة والسلام عليه بقوله :  إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ ۚ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا (56) سورة الأحزاب
+
+
+عن أنس بن مالك رضي الله تعالى عنه، أن النبيَّ صلى الله عليه وسلم قال: «من صلى عليَّ صلاةً واحدةً صلَّى الله عليه عشرَ صلواتٍ، وحُطَّت عنه عشرُ خطيئاتٍ، ورُفعَت له عشرُ درجاتٍ» ([النسائي:1296]، وصححه الألباني في [صحيح الترغيب:1657]
+
+
+عن أبي بن كعب رضي الله تعالى عنه أنه قال لرسول الله صلى الله عليه وسلم: «يا رسولَ اللهِ إِنَّي أُكْثِرُ الصلاةَ عليْكَ فكم أجعَلُ لكَ من صلاتِي فقال ما شِئْتَ قال قلتُ الربعَ قال ما شئْتَ فإِنْ زدتَّ فهو خيرٌ لكَ قلتُ النصفَ قال ما شئتَ فإِنْ زدتَّ فهو خيرٌ لكَ قال قلْتُ فالثلثينِ قال ما شئْتَ فإِنْ زدتَّ فهو خيرٌ لكَ قلتُ أجعلُ لكَ صلاتي كلَّها قال : إذًا تُكْفَى همَّكَ ويغفرْ لكَ ذنبُكَ» (الترمذي:2457)
+
+
+عن ابن مسْعُودٍ رضي الله عنه أنَّ رسُول اللَّهِ ﷺ قَالَ:
+ أَوْلى النَّاسِ بِي يوْمَ الْقِيامةِ أَكْثَرُهُم عَليَّ صَلاَةً  رواه الترمذي وقال: حديثٌ حسنٌ
+
+
+عن أبي هريرة رضي الله تعالى عنه قال: قال رسول الله صلى الله عليه وسلَّم: «ما مِن أحدٍ يسلِّمُ عليَّ إلَّا ردَّ اللَّهُ عليَّ روحي حتَّى أردَّ علَيهِ السَّلامَ» ( [أبي داود:2041] وصححه الألباني في [صحيح الجامع: 5679])، وإذا صلى عليه أحدٌ من أمته  قال الملَكُ:يا محمّد إن فلان بن فلان صلى عليك الساعة  وحسنه الألباني في السلسلة الصحيحة (1530)
+
+
+عن فضالة بن عبيد رضي الله تعالى عنه قال: «سمعَ النبيُّ صلَّى اللهُ عليهِ وسلَّمَ رجلًا يَدْعُو في صلاتِهِ فلمْ يُصَلِّ على النبيِّ صلَّى اللهُ عليهِ وسلَّمَ فقال النبِيُّ صلَّى اللهُ عليهِ وسلَّمَ عَجِلَ هذا ثُمَّ دعاهُ فقال لهُ أوْ لغيرِهِ إذا صلَّى أحدُكُمْ فَلْيَبْدَأْ بِتَحْمِيدِ اللهِ والثَّناءِ عليهِ ثُمَّ لَيُصَلِّ على النبيِّ صلَّى اللهُ عليهِ وسلَّمَ ثُمَّ لَيَدْعُ بَعْدُ بِما شاءَ» (الترمذي:3447)
+
+"</string>
+    <string name="raseedy3">كُنَّا عِنْدَ رَسولِ اللهِ صَلَّى اللَّهُ عليه وسلَّمَ، فَقالَ: أَيَعْجِزُ أَحَدُكُمْ أَنْ يَكْسِبَ كُلَّ يَومٍ أَلْفَ حَسَنَةٍ؟ فَسَأَلَهُ سَائِلٌ مِن جُلَسَائِهِ: كيفَ يَكْسِبُ أَحَدُنَا أَلْفَ حَسَنَةٍ؟ قالَ: يُسَبِّحُ مِائَةَ تَسْبِيحَةٍ، فيُكْتَبُ له أَلْفُ حَسَنَةٍ، أَوْ يُحَطُّ عنْه أَلْفُ خَطِيئَةٍ. خلاصة حكم المحدث : [صحيح] الراوي : سعد بن أبي وقاص | المحدث : مسلم | المصدر : صحيح مسلم الصفحة أو الرقم : 2698</string>
+    <string name="raseedy4">"مَن قال: سُبْحانَ اللَّهِ وبِحَمْدِهِ، في يَومٍ مِائَةَ مَرَّةٍ؛ حُطَّتْ خَطاياهُ وإنْ كانَتْ مِثْلَ زَبَدِ البَحْرِ. خلاصة حكم المحدث : [صحيح] الراوي : أبو هريرة | المحدث : البخاري | المصدر : صحيح البخاري الصفحة أو الرقم : 6405 
+
+ أَلَا أُخْبِرُكَ بأَحَبِّ الكَلَامِ إلى اللهِ؟ قُلتُ: يا رَسُولَ اللهِ، أَخْبِرْنِي بأَحَبِّ الكَلَامِ إلى اللهِ، فَقالَ: إنَّ أَحَبَّ الكَلَامِ إلى اللهِ: سُبْحَانَ اللهِ وَبِحَمْدِهِ. خلاصة حكم المحدث : [صحيح] الراوي : أبو ذر الغفاري | المحدث : مسلم | المصدر : صحيح مسلم الصفحة أو الرقم : 2731 
+
+ مَن قالَ حِينَ يُصْبِحُ وَحِينَ يُمْسِي: سُبْحَانَ اللهِ وَبِحَمْدِهِ، مِائَةَ مَرَّةٍ، لَمْ يَأْتِ أَحَدٌ يَومَ القِيَامَةِ بأَفْضَلَ ممَّا جَاءَ به، إِلَّا أَحَدٌ قالَ مِثْلَ ما قالَ، أَوْ زَادَ عليه. خلاصة حكم المحدث : [صحيح] الراوي : أبو هريرة | المحدث : مسلم | المصدر : صحيح مسلم الصفحة أو الرقم : 2692 
+
+ أنَّ النَّبيَّ صَلَّى اللَّهُ عليه وَسَلَّمَ خَرَجَ مِن عِندِهَا بُكْرَةً حِينَ صَلَّى الصُّبْحَ وَهي في مَسْجِدِهَا، ثُمَّ رَجَعَ بَعْدَ أَنْ أَضْحَى وَهي جَالِسَةٌ، فَقالَ: ما زِلْتِ علَى الحَالِ الَّتي فَارَقْتُكِ عَلَيْهَا؟ قالَتْ: نَعَمْ، قالَ النَّبيُّ صَلَّى اللَّهُ عليه وَسَلَّمَ: لقَدْ قُلتُ بَعْدَكِ أَرْبَعَ كَلِمَاتٍ ثَلَاثَ مَرَّاتٍ، لو وُزِنَتْ بما قُلْتِ مُنْذُ اليَومِ لَوَزَنَتْهُنَّ: سُبْحَانَ اللهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ. خلاصة حكم المحدث : [صحيح] الراوي : جويرية بنت الحارث أم المؤمنين | المحدث : مسلم | المصدر : صحيح مسلم الصفحة أو الرقم : 2726 
+
+ مَن قالَ: لا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لا شَرِيكَ له، له المُلْكُ وَلَهُ الحَمْدُ، وَهو علَى كُلِّ شيءٍ قَدِيرٌ ، في يَومٍ مِائَةَ مَرَّةٍ؛ كَانَتْ له عَدْلَ عَشْرِ رِقَابٍ، وَكُتِبَتْ له مِائَةُ حَسَنَةٍ، وَمُحِيَتْ عنْه مِائَةُ سَيِّئَةٍ، وَكَانَتْ له حِرْزًا مِنَ الشَّيْطَانِ يَومَهُ ذلكَ حتَّى يُمْسِيَ، وَلَمْ يَأْتِ أَحَدٌ أَفْضَلَ ممَّا جَاءَ به، إِلَّا أَحَدٌ عَمِلَ أَكْثَرَ مِن ذلكَ، وَمَن قالَ: سُبْحَانَ اللهِ وَبِحَمْدِهِ، في يَومٍ مِائَةَ مَرَّةٍ؛ حُطَّتْ خَطَايَاهُ ولو كَانَتْ مِثْلَ زَبَدِ البَحْرِ. خلاصة حكم المحدث : [صحيح] الراوي : أبو هريرة | المحدث : مسلم | المصدر : صحيح مسلم الصفحة أو الرقم : 2691 
+
+ من قال سبحانَ اللهِ وبحمدهِ مائةَ مرةٍ غُفِرَتْ له ذنوبهُ وإن كانت مثلَ زبدِ البحرِ خلاصة حكم المحدث : حسن صحيح الراوي : أبو هريرة | المحدث : الترمذي | المصدر : سنن الترمذي الصفحة أو الرقم : 3465 
+
+ من قال: سبحانَ اللهِ وبحمدِه سبحانك اللهمَّ وبحمدِك أشهدُ أنْ لا إلهَ إلا أنت أستغفرُكَ وأتوبُ إليك فقالها في مجلسِ ذكرٍ كان كالطابعِ يُطبعُ عليه ومن قالها في مجلسِ لغوٍ كان كفارةً له. خلاصة حكم المحدث : صحيح على شرط مسلم الراوي : جبير بن مطعم | المحدث : الدمياطي | المصدر : المتجر الرابح الصفحة أو الرقم : 234 التخريج : أخرجه أبو نعيم في ((معرفة الصحابة)) (1459) واللفظ له، وأخرجه النسائي في ((السنن الكبرى)) (10257)، والطبراني (2/138) (1586) باختلاف يسير"</string>
+    <string name="raseedy5">كَلِمَتانِ حَبِيبَتانِ إلى الرَّحْمَنِ ، خَفِيفَتانِ علَى اللِّسانِ ، ثَقِيلَتانِ في المِيزانِ: سُبْحانَ اللَّهِ وبِحَمْدِهِ، سُبْحانَ اللَّهِ العَظِيمِ. خلاصة حكم المحدث : [صحيح] الراوي : أبو هريرة | المحدث : البخاري | المصدر : صحيح البخاري الصفحة أو الرقم : 7563</string>
+    <string name="raseedy6">"لأَنْ أَقُولَ: سُبْحَانَ اللهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ؛ أَحَبُّ إِلَيَّ ممَّا طَلَعَتْ عليه الشَّمْسُ. خلاصة حكم المحدث : [صحيح] الراوي : أبو هريرة | المحدث : مسلم | المصدر : صحيح مسلم الصفحة أو الرقم : 2695 
+
+ مرَّ به وهو يغرسُ غرسًا فقال يا أبا هريرةَ ما الذي تغرسُ قلتُ غراسًا لي قال ألا أدلُّكَ على غراسٍ خيرٌ لك من هذا قال بلى يا رسولَ اللهِ قال قل سبحانَ اللهِ والحمدُ للهِ ولا إلهَ إلا اللهُ واللهُ أكبرُ يُغرسُ لك بكلِّ واحدةٍ شجرةٌ في الجنةِ خلاصة حكم المحدث : صحيح الراوي : أبو هريرة | المحدث : الألباني | المصدر : صحيح ابن ماجه الصفحة أو الرقم : 3084 التخريج : أخرجه ابن ماجه (3807) واللفظ له، والحاكم (1887) 
+
+ جَاءَ أَعْرَابِيٌّ إلى رَسولِ اللهِ صَلَّى اللَّهُ عليه وسلَّمَ، فَقالَ: عَلِّمْنِي كَلَامًا أَقُولُهُ، قالَ: قُلْ: لا إلَهَ إلَّا اللَّهُ وَحْدَهُ لا شَرِيكَ له، اللَّهُ أَكْبَرُ كَبِيرًا، وَالْحَمْدُ لِلَّهِ كَثِيرًا، سُبْحَانَ اللهِ رَبِّ العَالَمِينَ، لا حَوْلَ وَلَا قُوَّةَ إلَّا باللَّهِ العَزِيزِ الحَكِيمِ . قالَ: فَهَؤُلَاءِ لِرَبِّي، فَما لِي؟ قالَ: قُلِ: اللَّهُمَّ اغْفِرْ لي وَارْحَمْنِي وَاهْدِنِي وَارْزُقْنِي. قالَ مُوسَى: أَمَّا عَافِنِي فأنَا أَتَوَهَّمُ وَما أَدْرِي، وَلَمْ يَذْكُرِ ابنُ أَبِي شيبَةَ في حَديثِهِ قَوْلَ مُوسَى. خلاصة حكم المحدث : [صحيح] الراوي : سعد بن أبي وقاص | المحدث : مسلم | المصدر : صحيح مسلم الصفحة أو الرقم : 2696 
+
+ سبحانَ اللَّهِ والحمدُ للَّهِ ولَا إلَهَ إلَّا اللَّهُ واللَّهُ أَكْبرُ منَ الباقياتِ الصَّالحاتِ خلاصة حكم المحدث : صحيح بشواهده الراوي : أبو هريرة | المحدث : الألباني | المصدر : السلسلة الصحيحة الصفحة أو الرقم : 3264 التخريج : أخرجه النسائي في ((السنن الكبرى)) (10684)، والعقيلي في ((الضعفاء الكبير)) (3/17) مطولاً باختلاف يسير، والطبري في ((التفسير)) (18/34) واللفظ له 
+
+ خذوا جنَّتَكم منَ النَّار قولوا سبحانَ اللَّهِ والحمدُ للَّهِ ولا إلَه إلَّا اللَّه واللَّهُ أَكبرُ فإنَّهنَ مقدَّماتٌ ومنجياتٌ وَهنَ الباقياتُ الصَّالحاتُ خلاصة حكم المحدث : حسن الراوي : أبو هريرة | المحدث : ابن حجر العسقلاني | المصدر : الأمالي المطلقة الصفحة أو الرقم : 224 التخريج : أخرجه النسائي في ((السنن الكبرى)) (10684)، والعقيلي في ((الضعفاء الكبير)) (3/17)، والطبراني في ((المعجم الأوسط)) (4027) مطولاً 
+
+ بَخٍ بَخٍ - وأشار بيدِه بخَمْسٍ - ما أثقَلَهنَّ في الميزانِ سُبحانَ اللهِ والحمدُ للهِ ولا إلهَ إلَّا اللهُ واللهُ أكبَرُ والولَدُ الصَّالحُ يُتوفَّى للمرءِ المُسلِمِ فيحتسِبُه خلاصة حكم المحدث : أخرجه في صحيحه الراوي : أبو سلمى راعي رسول الله صلى الله عليه وسلم | المحدث : ابن حبان | المصدر : صحيح ابن حبان الصفحة أو الرقم : 833 
+
+ لَقِيتُ إبراهيمَ ليلةَ أُسْرِيَ بي، فقال : يا مُحَمَّدُ ! أَقْرِئْ أمتَك مِنِّي السلامَ، وأَخْبِرْهم أن الجنةَ طَيِّبَةُ التُّرْبَةِ، عَذْبَةُ الماءِ، وأنها قِيعانٌ، وأن غِرَاسَها : سبحان اللهِ، والحمدُ للهِ، ولا إله إلا اللهُ، واللهُ أكبرُ خلاصة حكم المحدث : حسن الراوي : عبدالله بن مسعود | المحدث : الألباني | المصدر : هداية الرواة الصفحة أو الرقم : 2255 التخريج : أخرجه الترمذي (3462) واللفظ له، والطبراني (10/214) (10363)، والخطيب في ((تاريخ بغداد)) (2/292) باختلاف يسير. 
+
+ جاء رَجُلٌ إلى النَّبيِّ صلَّى اللهُ عليه وسلَّمَ، فقالَ: يا رَسولَ اللهِ، عَلِّمني شَيئًا يُجزِئُني منَ القُرآنِ؛ فإنِّي لا أقرَأُ، قالَ: قُلْ: سُبحانَ اللهِ، والحَمدُ للهِ، ولا إلَهَ إلَّا اللهُ، واللهُ أكبَرُ، ولا حَولَ ولا قُوَّةَ إلَّا باللهِ قالَ: فضَمَّ عليها الرَّجُلُ بيَدِه وقالَ: هذا لرَبِّي فماذا لي؟ قالَ: قُلِ: اغفِرْ لي، وارحَمْني، واهدِني، وارزُقْني، وعافِني قالَ: فضَمَّ عليها بيَدِه الأُخرى وقام. خلاصة حكم المحدث : صحيح على شرط البخاري الراوي : عبدالله بن أبي أوفى | المحدث : الحاكم | المصدر : المستدرك على الصحيحين الصفحة أو الرقم : 800"</string>
+    <string name="raseedy7">"دعوةُ ذي النُّونِ ؛ إذ دعا ربَّه وهو في بَطنِ الحوتِ: لا إلهَ إلَّا أنتَ سُبْحانَكَ، إنِّي كنتُ مِن الظالمينَ، لم يَدْعُ بها رجُلٌ مسلمٌ في شيءٍ قطُّ إلَّا استجابَ له. خلاصة حكم المحدث : حسن الراوي : سعد بن أبي وقاص | المحدث : ابن حجر العسقلاني | المصدر : الفتوحات الربانية الصفحة أو الرقم : 4/11 
+
+ مَن لزِم الاستغفارَ جعل اللهُ له من كلِّ همٍّ فرجًا ومن كلِّ ضيقٍ مخرجًا ورزَقه من حيثُ لا يحتسبُ خلاصة حكم المحدث : صحيح الراوي : [عبدالله بن عباس] | المحدث : ابن باز | المصدر : مجموع فتاوى ابن باز الصفحة أو الرقم : 210/11 التخريج : أخرجه أبو داود (1518)، والنسائي في ((السنن الكبرى)) (10290)، وابن ماجه (3819) واللفظ له، وعبدالله بن أحمد في ((زوائد المسند)) (2234)"</string>
+    <string name="reminder_notifications_off_notification_type">الإشعارات متوقفة، لذلك لا يمكن تفعيل التنبيه بنوع «إشعار». فعّل الإشعارات أو اختر نوع «صوت».</string>
+    <string name="reminder_notifications_off_sound_type">تم حفظ التنبيه. سيعمل الصوت، لكن الإشعار لن يظهر لأن الإشعارات متوقفة.</string>
+    <string name="reminder_saved_notifications_off">التنبيه محفوظ، لكن الإشعارات متوقفة فلن يظهر الإشعار. اسمح بالإشعارات ثم اضغط حفظ.</string>
+    <string name="reminder_stop_action">إيقاف</string>
+    <string name="s1">Save image</string>
+    <string name="s2">Allow Ad to store image in Picture gallery?</string>
+    <string name="s3">Accept</string>
+    <string name="s4">Decline</string>
+    <string name="s5">Create calendar event</string>
+    <string name="s6">Allow Ad to create a calendar event?</string>
+    <string name="s7">Test Ad</string>
+    <string name="search_menu_title">Search</string>
+    <string name="searchbar_scrolling_view_behavior">com.google.android.material.search.SearchBar$ScrollingViewBehavior</string>
+    <string name="searchview_clear_text_content_description">Clear text</string>
+    <string name="searchview_navigation_content_description">Back</string>
+    <string name="side_sheet_accessibility_pane_title">Side Sheet</string>
+    <string name="side_sheet_behavior">com.google.android.material.sidesheet.SideSheetBehavior</string>
+    <string name="status_bar_notification_info_overflow">999+</string>
+    <string name="watermark_label_prefix">"AdMob - "</string>
+</resources>
