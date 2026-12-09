@@ -1,0 +1,67 @@
+name: যেকোনো সাইটের ফাইল নামানো (ইউনিভার্সাল)
+# ব্যবহার: Actions → এই ওয়ার্কফ্লো → Run workflow → সাইটের URL দিন। ফল যায় নতুন ব্রাঞ্চে (ডিফল্ট: site-copy-<ডোমেইন>)।
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'সাইটের ঠিকানা, যেমন https://example.netlify.app/'
+        required: true
+      branch:
+        description: 'ফলাফল যে ব্রাঞ্চে যাবে (খালি রাখলে site-copy-<ডোমেইন>)'
+        required: false
+        default: ''
+      extra:
+        description: 'অতিরিক্ত পথ, স্পেস দিয়ে আলাদা (যেমন data.json shishu.html)'
+        required: false
+        default: ''
+      hosts:
+        description: 'অন্য যেসব হোস্ট থেকেও নামাবে (যেমন cdn.example.com)'
+        required: false
+        default: ''
+      render:
+        description: 'ব্রাউজারে খুলে JS-এর চাওয়া ফাইলও ধরবে?'
+        required: false
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency:
+  group: fetch-site-${{ github.event.inputs.url }}
+  cancel-in-progress: true
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Playwright (ব্রাউজারে রেন্ডার)
+        if: ${{ github.event.inputs.render == 'true' }}
+        run: |
+          pip install playwright >/dev/null
+          playwright install --with-deps chromium >/dev/null
+      - name: সাইট নামানো
+        env:
+          IN_URL: ${{ github.event.inputs.url }}
+          IN_EXTRA: ${{ github.event.inputs.extra }}
+          IN_HOSTS: ${{ github.event.inputs.hosts }}
+          IN_RENDER: ${{ github.event.inputs.render }}
+        run: |
+          flags=""
+          [ "$IN_RENDER" = "true" ] || flags="--no-render"
+          python3 tools/fetch-site/fetch.py "$IN_URL" /tmp/site --extra "$IN_EXTRA" --hosts "$IN_HOSTS" $flags
+          find /tmp/site -type f | sed 's|/tmp/site/||' | sort | head -400
+      - name: ব্রাঞ্চে জমা
+        env:
+          IN_URL: ${{ github.event.inputs.url }}
+          IN_BRANCH: ${{ github.event.inputs.branch }}
+        run: |
+          host=$(python3 -c "import sys,urllib.parse as u;x=sys.argv[1];x=x if '://' in x else 'https://'+x;print(u.urlparse(x).netloc.replace('.','-'))" "$IN_URL")
+          br="${IN_BRANCH:-site-copy-$host}"
+          git config user.name Claude; git config user.email noreply@anthropic.com
+          git checkout --orphan "$br"
+          git rm -rf . -q || true
+          cp -r /tmp/site/. .
+          git add -A
+          git commit -qm "সাইটের কপি: $IN_URL"
+          git push -f origin "$br"
+          echo "ব্রাঞ্চ: $br" >> "$GITHUB_STEP_SUMMARY"
