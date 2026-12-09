@@ -988,7 +988,7 @@ function drShell(){
   const SECS=[
     ["ruq","🩺","রুকইয়াহ",3,[["clip","সিম্পটম ডায়াগনোসিস","#selftest"],["chat","রেসপন্স ডায়াগনোসিস","#diag"],["pill","ট্রিটমেন্ট","#amol/all"],["quran","الرقية الشرعية الشاملة","#ruqcards"],["find","রাকি খুঁজুন",(window.MPRQ&&MPRQ.on)?"#raqi":null]]],
     ["hij","🩸","হিজামা",2,[["clip","রোগ নির্ণয়",null],["pill","চিকিৎসা",null]]],
-    ["oth","📜","সুন্নাহর লাইফ স্টাইল",3,[["person","ব্যক্তি কেন্দ্রিক",null],["hand","সামাজিক",null],["bldg","রাষ্ট্রীয়",null]]],
+    ["oth","📜","সুন্নাহ লাইফ স্টাইল",3,[["person","ব্যক্তি কেন্দ্রিক",null],["hand","সামাজিক",null],["bldg","রাষ্ট্রীয়",null]]],
     ["misc","🧩","",4,[["quran","কুরআন","#quran"],["alarm","অ্যালার্ম","#alarm"],["comp","কিবলা","#qibla"],["tasbih","তাসবীহ","#tasbih"]]]
   ];
   window.__drMain=()=>{if(built)return;built=true;const H=$("mpHome");if(!H)return;H.innerHTML="";const tc=$("drTimeCard");if(tc)H.appendChild(tc);
@@ -998,7 +998,7 @@ function drShell(){
       items.forEach(([i,l,h],n)=>{
        const b=el(h?"a":"span","mp-b"+(h?"":" mp-soon"));if(h)b.href=h;if(!n)b.id="mp-"+id;
        {const ie=el("i",null);if(MPI[i])ie.innerHTML=MPI[i];else ie.textContent=i;b.appendChild(ie)}
-       const lb=el("b",null);if(t)lb.appendChild(el("small",null,t));lb.appendChild(document.createTextNode(l));b.appendChild(lb);
+       const lb=el("b",null);if(t&&i!=="quran"&&i!=="find")lb.appendChild(el("small",null,t));lb.appendChild(document.createTextNode(l));b.appendChild(lb);
        g.appendChild(b)})});
      sec.appendChild(g);H.appendChild(sec)}
     /* যোগাযোগ: হোয়াটসঅ্যাপ ৩টি + ফেসবুক ৩টি (লিংক/নাম্বার পরে বসবে — CONTACTS-এর তৃতীয় ঘরে দিলেই কার্ড চালু হবে) */
