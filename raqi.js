@@ -96,13 +96,14 @@ function divDist(){var dv=select(DIV.map(function(d){return[d[0],d[0]]}),"সব
   fill();dv.addEventListener("change",fill);return{dv:dv,ds:ds}}
 function notice(host,text,cls){var n=el("div","rq-note "+(cls||""),text);host.appendChild(n);return n}
 
+function isFree(f){return /ফ্রি|বিনা\s*মূল্যে|বিনামূল্যে|free|হাদিয়া নেই/i.test(String(f||""))}
 function row(r,open,dist){
   var a=el("div","rq-row"),m=el("div","rq-mid"),h=btn("",null,"rq-heart");
   var paint=function(){h.innerHTML=HEART(isFav(r.code));h.setAttribute("aria-label",isFav(r.code)?"পছন্দ থেকে সরান":"পছন্দের তালিকায় যোগ করুন")};paint();
   h.onclick=function(e){e.stopPropagation();toggleFav(r.code);paint();if(window.__rqRefresh)window.__rqRefresh()};
   m.appendChild(nameEl(r));m.appendChild(el("div","rq-code",r.code));
   var w=where(r)+(dist!=null?(where(r)?" · ":"")+"~"+bn(dist<10?dist.toFixed(1):Math.round(dist))+" কিমি":"");if(w)m.appendChild(el("div","rq-sub",w));
-  m.appendChild(el("div","rq-rate"+(r.reviews_n>0?"":" rq-none"),rating(r)));
+  m.appendChild(el("div","rq-rate"+(r.reviews_n>0?"":" rq-none"),rating(r)));if(r.fee)m.appendChild(el("div","rq-sub","ফি: "+r.fee));
   a.appendChild(avatar(r));a.appendChild(m);a.appendChild(h);a.onclick=function(){open(r)};a.tabIndex=0;a.setAttribute("role","button");a.onkeydown=function(e){if(e.key==="Enter")open(r)};
   return a}
 
@@ -172,7 +173,7 @@ function viewList(){
   var dd=divDist(),r1=el("div","rq-two");r1.appendChild(dd.dv);r1.appendChild(dd.ds);host.appendChild(r1);
   var sort=select([["total","মোট রেটিং অনুযায়ী"],["health","সুস্থতার রেটিং"],["support","সাপোর্ট ও ফলো-আপ"],["conduct","আচরণ ও শরিয়াহ মানা"],["reviews","রিভিউ বেশি"],["name","নাম (অ-আ)"]]);
   var near=btn("📍 আমার কাছাকাছি",null,"rq-btn rq-ghost"),r2=el("div","rq-two");r2.appendChild(sort);r2.appendChild(near);host.appendChild(r2);
-  var CH=[["female","নারী রাকি"],["online","অনলাইনে রুকইয়াহ"],["hijama","হিজামা"],["child","শিশুর রুকইয়াহ"],["critical","ক্রিটিক্যাল রোগী"],["tick","✔ নীল টিক"]],on={},pos=null,chips=el("div","rq-chips");
+  var CH=[["female","নারী রাকি"],["online","অনলাইনে রুকইয়াহ"],["hijama","হিজামা"],["child","শিশুর রুকইয়াহ"],["critical","ক্রিটিক্যাল রোগী"],["free","বিনা মূল্যে"],["tick","✔ নীল টিক"]],on={},pos=null,chips=el("div","rq-chips");
   CH.forEach(function(c){var b=btn(c[1],function(){on[c[0]]=!on[c[0]];b.classList.toggle("on",!!on[c[0]]);draw()},"rq-chip");chips.appendChild(b)});host.appendChild(chips);
   var favs=el("div","rq-list"),list=el("div","rq-list"),cnt=el("div","rq-cnt");host.appendChild(favs);host.appendChild(cnt);host.appendChild(list);
   var foot=el("div","rq-foot");foot.appendChild(btn("➕ নতুন রাকি যোগ করুন",function(){go("#raqi/new")},"rq-btn rq-ghost"));foot.appendChild(btn("⭐ রিভিউ দিন",function(){go("#raqi/review")},"rq-btn rq-ghost"));host.appendChild(foot);
@@ -180,7 +181,7 @@ function viewList(){
     if(t&&(r.name+" "+r.code+" "+where(r)).toLowerCase().indexOf(t)<0)return false;
     if(dd.ds.value&&r.district!==dd.ds.value)return false;
     if(dd.dv.value&&!DIV.some(function(d){return d[0]===dd.dv.value&&d[1].some(function(z){return z[0]===r.district})}))return false;
-    if(on.female&&!r.female)return false;if(on.tick&&!r.premium)return false;
+    if(on.female&&!r.female)return false;if(on.free&&!isFree(r.fee))return false;if(on.tick&&!r.premium)return false;
     for(var k in{online:1,hijama:1,child:1,critical:1})if(on[k]&&(r.services||[]).indexOf(k)<0)return false;return true}
   function dist(r){return pos&&r.lat!=null&&r.lng!=null?km(pos[0],pos[1],r.lat,r.lng):null}
   function draw(){if(!LIST)return;var all=LIST.filter(match),s=sort.value;
