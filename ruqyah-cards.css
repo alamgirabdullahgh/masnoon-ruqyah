@@ -83,3 +83,29 @@ background:var(--bg);color:var(--ink);min-height:100vh;font:17px/1.65 "Hind Sili
 #mpRuqCards{margin-top:-12px}
 
 #mpRuqCards .rc-info p{margin:0}#mpRuqCards .rc-bn{margin:.5em 0 0!important;font:400 15px/1.7 system-ui,"Noto Sans Bengali",sans-serif!important;direction:ltr;text-align:left;border-top:1px dashed rgba(127,127,127,.4);padding-top:.5em}#mpRuqCards .rc-row,#mpRuqCards .rc-lv,#mpRuqCards .rc-item b{font-family:system-ui,"Noto Sans Bengali",sans-serif}
+
+/* সকাল-সন্ধ্যার আযকার (ফুল স্ক্রিন) */
+body.rc-azlock{overflow:hidden}
+#mpRuqCards .rc-az{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;background:#0f3d32;color:#eef4f1;padding-top:env(safe-area-inset-top)}
+#mpRuqCards .rc-az-bar{display:flex;align-items:center;gap:10px;padding:10px 12px}
+#mpRuqCards .rc-az-bar b{flex:1;text-align:center;font-size:18px}
+#mpRuqCards .rc-az-p{min-width:60px;text-align:right;font-weight:700;color:#e0b45a}
+#mpRuqCards .rc-az-x{width:40px;height:40px;border:0;border-radius:12px;background:rgba(255,255,255,.12);color:inherit;font-size:17px;cursor:pointer}
+#mpRuqCards .rc-az-prog{height:4px;margin:0 12px;background:rgba(255,255,255,.15);border-radius:2px;overflow:hidden}
+#mpRuqCards .rc-az-prog i{display:block;height:100%;background:#e0b45a;transition:width .3s}
+#mpRuqCards .rc-az-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 12px}
+#mpRuqCards .rc-az-card{max-width:760px;margin:0 auto;padding:16px 14px;border-radius:18px;background:#10241f}
+#mpRuqCards .rc-az-i{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#17302a;color:#b7c8c0;font:400 17px/1.9 "Amiri",serif}
+#mpRuqCards .rc-az-t{font:400 clamp(24px,6vw,32px)/2.3 "Amiri","Scheherazade New",serif;text-align:center;color:#e0b45a}
+#mpRuqCards .rc-az-foot{display:flex;align-items:center;justify-content:center;gap:22px;padding:12px 12px calc(18px + env(safe-area-inset-bottom))}
+#mpRuqCards .rc-az-ar{width:60px;height:60px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:inherit;font-size:34px;line-height:1;cursor:pointer}
+#mpRuqCards .rc-az-ar:disabled{opacity:.25;cursor:default}
+#mpRuqCards .rc-az-cnt{width:138px;height:138px;border:4px solid #e0b45a;border-radius:50%;background:rgba(255,255,255,.08);color:inherit;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#mpRuqCards .rc-az-cnt:active{transform:scale(.96)}
+#mpRuqCards .rc-az-cnt.fin{background:#e0b45a;color:#10241f}
+#mpRuqCards .rc-az-cnt b{font-size:44px;line-height:1}
+#mpRuqCards .rc-az-cnt small{font-size:12px;opacity:.85;padding:0 10px;text-align:center}
+#mpRuqCards .rc-az-done{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center}
+#mpRuqCards .rc-az-ok{width:84px;height:84px;border-radius:50%;background:#e0b45a;color:#10241f;font-size:46px;display:flex;align-items:center;justify-content:center}
+#mpRuqCards .rc-az-b{min-width:220px;padding:13px 20px;border:0;border-radius:14px;background:#e0b45a;color:#10241f;font:inherit;font-weight:700;cursor:pointer}
+#mpRuqCards .rc-az-b2{background:rgba(255,255,255,.14);color:inherit}
