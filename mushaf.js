@@ -81,7 +81,7 @@
   a.onfinish=done;a.oncancel=function(){if(cur.parentNode)cur.remove()};
  }
  function show(n,dir){
-  PG=n;try{localStorage.setItem("mq-pg",n)}catch(e){}try{history.replaceState(null,"","#mushaf/"+n)}catch(e){}
+  PG=n;try{localStorage.setItem("mq-pg",n);localStorage.setItem("mq-pgt",Date.now())}catch(e){}try{history.replaceState(null,"","#mushaf/"+n)}catch(e){}
   foot();
   var tk=++TK,k=Math.floor((n-1)/30);
   Promise.all([chunk(k),FONT,paP()]).then(function(a){if(tk!==TK)return;mount(n,a[0][n],dir);
@@ -160,6 +160,7 @@
   var rz;window.addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){if(box&&!box.hidden)fit(box.querySelector(".mq-cur"))},120)});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(box&&!box.hidden)fit(box.querySelector(".mq-cur"))});
  }
+ window.__mqT={HS:HS,JST:JST,TOT:TOT,hsur:hsur,juz:juz};window.__mqStop=function(){stopAud()};
  window.__drMushaf=function(sub){document.body.classList.add("mq-fs");init();if(!box)return;var n=parseInt(sub,10);if(n)PG=Math.max(1,Math.min(TOT,n));else{try{PG=+localStorage.getItem("mq-pg")||PG}catch(e){}}draw()};
- var m=/^#mushaf(?:\/(\d+))?/.exec(location.hash||"");if(m)window.__drMushaf(m[1]);
+ var m=/^#mushaf(?:\/(\d+))?/.exec(location.hash||"");if(m&&m[1])window.__drMushaf(m[1]);
 })();
