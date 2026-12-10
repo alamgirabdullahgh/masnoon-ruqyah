@@ -26,3 +26,4 @@
 - এখনকার অবস্থা: সেলফ টেস্ট Netlify ফর্মে পাঠায় (`selftest.js`), বুকিং WhatsApp-এ, রাকি ডিরেক্টরির কোড Supabase-এর জন্য লেখা (`raqi.js`, `backend/`), এখনো চালু নয়।
 - ২০:১৭: ওয়েব অ্যাপ রেজিস্টার হয়েছে (projectId `masnoon-ruqyah`)। কনফিগ স্ক্রিনশটে পাওয়া গেছে, টেক্সট কপি চাওয়া হয়েছে। পরের ধাপ: Firestore তৈরি।
 - ২০:১৮: কনফিগ `firebase-config.js`-এ রাখা হয়েছে (এখনো index.html-এ যুক্ত নয়)। অপেক্ষা: Firestore তৈরি, লগইন ইউজার, Rules।
+- ২০:২৩: Firestore (default, production mode) তৈরি। পরের ধাপ: Email/Password লগইন + অ্যাডমিন ইউজার → UID → Rules।
