@@ -134,7 +134,7 @@
  function cycleSpeed(b){var L=[.75,1,1.25,1.5,2];SP=L[(L.indexOf(SP)+1)%L.length];if(AU)AU.playbackRate=SP;b.textContent=SP+"x"}
  function draw(){
   if(!box)return;
-  box.innerHTML='<div class="mq-stage" id="mqStage"><div class="mq-sheet mq-cur"><div class="am-load">লোড হচ্ছে…</div></div></div><div class="mq-ab"><button type="button" data-sp="1" aria-label="গতি">'+SP+'x</button><button type="button" id="mqPl" class="mq-pl" data-pl="1" aria-label="চালান">▶</button><button type="button" data-rp="1" aria-label="আয়াত পুনরাবৃত্তি" class="'+(RP1?'on':'')+'">🔁</button><span class="mq-foot" id="mqFoot" hidden></span></div>';
+  box.innerHTML='<div class="mq-stage" id="mqStage"><div class="mq-sheet mq-cur"><div class="am-load">লোড হচ্ছে…</div></div></div><span class="mq-foot" id="mqFoot" hidden></span>';
   show(PG,0);
  }
  function init(){
@@ -147,10 +147,7 @@
    if(b=t.closest("[data-g]")){go(PG+ +b.dataset.g)}
    else if(t.closest("[data-bm]")){BM=(BM===PG)?0:PG;try{localStorage.setItem("mq-bm",BM)}catch(x){}var r=box.querySelector(".mq-cur .mq-bm");if(r)r.classList.toggle("on",BM===PG);foot()}
    else if(t.closest("[data-jump]")){go(BM)}
-   else if(t.closest("[data-pj]")){var v=prompt("পাতা নম্বর (১–"+bn(TOT)+")",bn(PG));if(v!=null){v=parseInt(String(v).replace(/[০-৯]/g,function(c){return BD.indexOf(c)}),10);if(v)go(v)}}
-   else if(b=t.closest("[data-pl]")){togglePlay()}
-   else if(b=t.closest("[data-sp]")){cycleSpeed(b)}
-   else if(b=t.closest("[data-rp]")){RP1=!RP1;b.classList.toggle("on",RP1)}});
+   else if(t.closest("[data-pj]")){var v=prompt("পাতা নম্বর (১–"+bn(TOT)+")",bn(PG));if(v!=null){v=parseInt(String(v).replace(/[০-৯]/g,function(c){return BD.indexOf(c)}),10);if(v)go(v)}}});
   window.addEventListener("hashchange",function(){if(!/^#mushaf/.test(location.hash||"")){stopAud();document.body.classList.remove("mq-fs")}});
   
   var sx=0,sy=0;
