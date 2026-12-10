@@ -32,17 +32,17 @@
  }
  function words(t){var o=[];t.split(/\s+/).forEach(function(w){if(!w)return;if(o.length&&!/[\u0621-\u064A\u066E-\u06D3\u0671]/.test(w))o[o.length-1]+=" "+w;else o.push(w)});return o}
  function spans(a){return a.map(function(w){return"<span>"+esc(w)+"</span>"}).join("")}
- function ayspans(a,ck,pf,st){var all=a.length>0,h=a.map(function(w){var k=ck?ck[0]+":"+ck[1]:"",ip=!!pf&&k===pf,end=ck&&/\u06df/.test(w.replace(/\u06ec\u06df/g,""));
+ function ayspans(a,ck,pf,st){var all=a.length>0,h=a.map(function(w){var k=ck?ck[0]+":"+ck[1]:"",ip=!!pf,end=ck&&/\u06df/.test(w.replace(/\u06ec\u06df/g,""));
    if(!ip)all=false;
    var s='<span'+(k?' data-a="'+k+'"':"")+(ip?' class="mq-pf"':"")+">"+esc(w)+"</span>";
    if(end){ck[1]++;if(ck[1]>CNT[ck[0]-1]){ck[0]++;ck[1]=1}}return s}).join("");st.pf=all;return h}
  function sheetHTML(n,L){
-  var R=L?layout(L):[],h="",s=hsur(n),ck=PA&&PA[n]?[Math.floor(PA[n]/1000),PA[n]%1000]:null,pf=ck&&JST.indexOf(n)>=0?ck.join(":"):"",st={};
+  var R=L?layout(L):[],h="",s=hsur(n),ck=PA&&PA[n]?[Math.floor(PA[n]/1000),PA[n]%1000]:null,pf=ck&&JST.indexOf(n)>=0?"1":"",st={};  /* পারার শুরু: শুধু পাতার প্রথম লাইন চিহ্নিত (আগে প্রথম আয়াতের সব লাইন হতো) */
   for(var i=1;i<=15;i++){var r=R[i];
    if(!r)h+='<div class="mq-r mq-e"></div>';
    else if(r.ban)h+='<div class="mq-r mq-ban"><span lang="ar" dir="rtl">سورة '+esc(SAR[r.ban-1])+'</span></div>';
    else if(r.bis)h+='<div class="mq-r mq-c mq-bis" dir="rtl" lang="ar">'+spans(words(BIS))+'</div>';
-   else{var sp=ck?ayspans(words(r.t),ck,pf,st):spans(words(r.t));h+='<div class="mq-r'+(st.pf?' mq-pfr':'')+'" dir="rtl" lang="ar">'+sp+'</div>'}}
+   else{var sp=ck?ayspans(words(r.t),ck,pf,st):spans(words(r.t));pf="";h+='<div class="mq-r'+(st.pf?' mq-pfr':'')+'" dir="rtl" lang="ar">'+sp+'</div>'}}
   return '<div class="mq-hd" dir="rtl"><span lang="ar">الجزء '+ad(juz(n))+'</span><button type="button" class="mq-pn" data-pj="1" aria-label="পাতা নম্বর">'+bn(n)+'</button><span lang="ar">'+esc(SAR[s-1])+' '+ad(s)+'</span></div>'
    +'<button type="button" class="mq-bm'+(BM===n?' on':'')+'" data-bm="1" aria-label="বুকমার্ক"><svg viewBox="0 0 22 30" width="22" height="30"><path d="M2 1h18v27l-9-7-9 7z"/></svg></button>'
    +'<div class="mq-fr">'+h+'</div><div class="mq-ft"><span lang="ar">منزل '+ad(manzil(s))+'</span><span class="mq-pj">পারা:'+bn(juz(n))+' পৃ:'+bn(n-JST[juz(n)-1]+1)+'</span></div>';
