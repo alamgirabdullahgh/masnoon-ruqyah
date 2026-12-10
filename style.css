@@ -774,3 +774,12 @@ body{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .bk input:not([type=checkbox]),.bk select{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:9px;font:inherit;border:1px solid #9aa3b8;border-radius:9px;background:#fff;color:#0c2050}
 .bk-warn,.bk-err{color:#9b1c1c}
 .bk button{width:100%;margin-top:10px;padding:11px;font:inherit;font-weight:700;border:0;border-radius:10px;background:#0c2050;color:#fff}
+/* হিজামা */
+.hj{max-width:460px;margin:0 auto}
+.hj fieldset,.hj li,.hj-res{margin:10px 0;padding:11px 14px;border:1px solid #9aa3b8;border-radius:12px;background:#fff;color:#0c2050}
+.hj label{display:inline-block;margin:8px 28px 0 0}
+.hj ul{list-style:none;padding:0}
+.hj li{display:flex;justify-content:space-between;gap:10px}
+.hj li.hj-today,.hj-res{background:#fff6d2;border-color:#b8923a}
+.hj-res.hj-bad{background:#fdecec;border-color:#9b1c1c;color:#9b1c1c;font-weight:700}
+.hj p{text-align:center;font-size:13px}

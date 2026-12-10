@@ -1020,7 +1020,7 @@ function drShell(){
   const HUBS={
     ruq:["রুকইয়াহ","clip",[["clip","সিম্পটম ডায়াগনোসিস","#selftest"],["chat","রেসপন্স ডায়াগনোসিস","#diag"],["pill","ট্রিটমেন্ট","#amol/all"]]],
     research:["রুকইয়াহ রিসার্চ","📰",[]],
-    hij:["হিজামা","🩸",[["clip","রোগ নির্ণয়",null],["pill","চিকিৎসা",null]]],
+    hij:["হিজামা","🩸",[["clip","রোগ নির্ণয়",null],["pill","চিকিৎসা",null],["✅","নিরাপত্তা যাচাই","#grp/hij-safe"],["📅","সুন্নাহ ক্যালেন্ডার","#grp/hij-cal"]]],
     oth:["সুন্নাহ লাইফ স্টাইল","📜",[["person","ব্যক্তি কেন্দ্রিক","#grp/s-ind"],["hand","সামাজিক","#grp/s-soc"],["bldg","রাষ্ট্রীয়","#grp/s-state"]]]
   };
   /* সুন্নাহ লাইফস্টাইল: তিন ভাগ → ক্যাটাগরি → সাব-ক্যাটাগরি (পরিকল্পনা PDF থেকে); টপিক পরে */
@@ -1032,7 +1032,7 @@ function drShell(){
     ["oth","","",1,[["📜","সুন্নাহ লাইফ স্টাইল","#grp/oth"]]],
     ["misc","","",4,[["quran","কুরআন","#quran"],["alarm","অ্যালার্ম","#alarm"],["comp","কিবলা","#qibla"],["tasbih","তাসবীহ","#tasbih"]]]
   ];
-  window.__drGrp=id=>{const H=$("mpHub"),h=HUBS[id];if(!H)return;H.innerHTML="";if(!h){location.hash="#home";return}
+  window.__drGrp=id=>{const H=$("mpHub"),h=HUBS[id];if(!H)return;H.innerHTML="";if(window.MPHJ&&MPHJ[id]){MPHJ[id](H);return}if(!h){location.hash="#home";return}
    const sec=el("section","mp-sec");sec.appendChild(el("h2","mp-h",h[0]));
    if(!h[2].length){const n=el("div",null,"শীঘ্রই এখানে আর্টিকেল শেয়ার করা হবে, ইনশাআল্লাহ।");n.style.cssText="padding:18px 8px;text-align:center;opacity:.75";sec.appendChild(n)}
    else{const g=el("div","mp-g");h[2].forEach(([i,l,u])=>{const b=el(u?"a":"span","mp-b"+(u?"":" mp-soon"));if(u)b.href=u;const ie=el("i",null);if(MPI[i])ie.innerHTML=MPI[i];else ie.textContent=i;b.appendChild(ie);b.appendChild(el("b",null,l));g.appendChild(b)});sec.appendChild(g)}
