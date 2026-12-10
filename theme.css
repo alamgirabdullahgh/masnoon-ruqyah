@@ -1,0 +1,22 @@
+/* ডিজাইন সিস্টেম: গাঢ় সবুজ-টিল, উষ্ণ বালু, সোনালি। সব শেষে লোড হয়। */
+@font-face{font-family:"Hind Siliguri";font-weight:400;font-display:swap;src:url(fonts/hind-siliguri-bengali-400-normal.woff2) format("woff2");unicode-range:U+0964-0965,U+0980-09FF,U+200C-200D}
+@font-face{font-family:"Hind Siliguri";font-weight:500 600;font-display:swap;src:url(fonts/hind-siliguri-bengali-600-normal.woff2) format("woff2");unicode-range:U+0964-0965,U+0980-09FF,U+200C-200D}
+@font-face{font-family:"Hind Siliguri";font-weight:700 900;font-display:swap;src:url(fonts/hind-siliguri-bengali-700-normal.woff2) format("woff2");unicode-range:U+0964-0965,U+0980-09FF,U+200C-200D}
+:root{--font-main:"Hind Siliguri",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--nav-h:64px}
+/* হোম: বড় লেখা, বড় ট্যাপ */
+#mpHome .mp-g .mp-b b,#mpHome #mp-misc .mp-b b,#mpHub .mp-g .mp-b b{font-size:clamp(13px,calc(var(--w)*.036),17px)}
+/* ফোকাস ও গতি */
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01ms!important}}
+/* নিচের নেভিগেশন */
+body{padding-bottom:calc(var(--nav-h) + 24px + env(safe-area-inset-bottom))}
+.mr-nav{position:fixed;left:0;right:0;bottom:0;z-index:35;display:flex;justify-content:center;background:var(--card-bg);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
+.mr-nav>*{flex:1;max-width:132px;height:var(--nav-h);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:none;color:var(--text-sub);font:600 12.5px/1.3 var(--font-main);text-decoration:none;cursor:pointer}
+.mr-nav svg{width:46px;height:28px;padding:3px 12px;border-radius:99px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mr-nav [aria-current]{color:var(--primary)}
+.mr-nav [aria-current] svg{background:var(--primary-light)}
+@media(prefers-color-scheme:dark){.mr-nav [aria-current]{color:var(--accent)}}
+html.kb .mr-nav,body.mq-fs .mr-nav,body:has(#drMushaf:not([hidden])) .mr-nav,body:has(#mpRuqCards:not([hidden])) .mr-nav{display:none}
+.dr-ufl{bottom:calc(var(--nav-h) + 14px + env(safe-area-inset-bottom))}
+@media(prefers-color-scheme:dark){#mpHome .mp-b,#mpHub .mp-b{background:var(--card-bg);border-color:var(--border);color:var(--text-main)}#mpHome .mp-b::before,#mpHome .mp-b::after,#mpHub .mp-b::before,#mpHub .mp-b::after{display:none}}
+#mpHome .mp-g .mp-b,#mpHub .mp-g .mp-b{aspect-ratio:1/1.34}

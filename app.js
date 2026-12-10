@@ -437,16 +437,16 @@ async function ayatPdf(list,title,say){
  const put=(o,h)=>{if(y+h>BOT){pages.push([]);y=M}o.y=y;pages[pages.length-1].push(o);y+=h};
  // শিরোনাম (প্রথম পেজ)
  let dt="";try{dt=new Date().toLocaleDateString("bn-BD",{year:"numeric",month:"long",day:"numeric"})}catch(e){}
- put({t:"Masnoon Ruqyah",font:f(700,40,BNF),c:"#0c2050",x:M,al:"left",dir:"ltr"},60);
+ put({t:"Masnoon Ruqyah",font:f(700,40,BNF),c:"#0f5a46",x:M,al:"left",dir:"ltr"},60);
  wrap(title,f(700,34,BNF),CW,false).forEach(l=>put({t:l,font:f(700,34,BNF),c:"#111",x:M,al:"left",dir:"ltr"},50));
  put({t:"মোট "+bn2(list.length)+"টি আয়াত"+(dt?" · "+dt:""),font:f(400,22,BNF),c:"#666",x:M,al:"left",dir:"ltr"},40);
- put({line:1,c:"#0c2050",w:3},30);
+ put({line:1,c:"#0f5a46",w:3},30);
  for(let i=0;i<list.length;i++){
   const[s,a]=list[i],A=((await chunk("a",s))||[])[a-1],B=((await chunk(TR,s))||[])[a-1];if(A==null)continue;
   const al=wrap(A,f(400,38,AR),CW,true),bl=wrap(B||"",f(400,26,BNF),CW,false);
   const ref="সূরা "+(typeof SBN!=="undefined"?SBN[s-1]:SN[s-1])+" — "+bn2(s)+":"+bn2(a),hh=44+al.length*76+(bl.length?10+bl.length*42:0)+40;
   if(hh<=BOT-M&&y+hh>BOT){pages.push([]);y=M}
-  put({t:ref,font:f(700,24,BNF),c:"#0c2050",x:M,al:"left",dir:"ltr"},44);
+  put({t:ref,font:f(700,24,BNF),c:"#0f5a46",x:M,al:"left",dir:"ltr"},44);
   al.forEach(l=>put({t:l,font:f(400,38,AR),c:"#111",x:W-M,al:"right",dir:"rtl"},76));
   if(bl.length){y+=10;bl.forEach(l=>put({t:l,font:f(400,26,BNF),c:"#333",x:M,al:"left",dir:"ltr"},42))}
   put({line:1,c:"#d8dbe2",w:1},40);
@@ -1007,7 +1007,7 @@ function drShell(){
  setFs(+lsGet("drFs","26")||26);
  const side=$("drSide"),scrim=$("drScrim"),menu=$("drMenu"),box=$("rsBox"),rd=$("drReader");
  const open=on=>{side.classList.toggle("on",on);scrim.classList.toggle("on",on);document.body.classList.toggle("dr-lock",on);side.setAttribute("aria-hidden",on?"false":"true");menu.setAttribute("aria-expanded",on?"true":"false")};
- menu.onclick=()=>open(true);{const sb=document.querySelector(".dr-sbtn");if(sb)sb.addEventListener("click",()=>{const rb=$("rsBox");if(rb&&rb.classList.contains("dr-tonly")){rb.classList.remove("dr-tonly");const ro=$("rsOut"),ri=$("rsInfo"),rq=$("rsQ");if(ro)ro.innerHTML="";if(ri)ri.textContent="";if(rq)rq.value="";window.scrollTo(0,0)}})}{const ac=$("drAcc");if(ac)ac.onclick=()=>{let t=document.querySelector(".dr-toast");if(!t){t=document.createElement("div");t.className="dr-toast";document.body.appendChild(t)}t.textContent="অ্যাকাউন্ট সুবিধা শীঘ্রই আসছে";clearTimeout(window.__drTo);window.__drTo=setTimeout(()=>{t.remove()},2200)}}$("drClose").onclick=scrim.onclick=()=>open(false);
+ menu.onclick=()=>open(true);{const sb=document.querySelector(".dr-sbtn");if(sb)sb.addEventListener("click",()=>{const rb=$("rsBox");if(rb&&rb.classList.contains("dr-tonly")){rb.classList.remove("dr-tonly");const ro=$("rsOut"),ri=$("rsInfo"),rq=$("rsQ");if(ro)ro.innerHTML="";if(ri)ri.textContent="";if(rq)rq.value="";window.scrollTo(0,0)}})}$("drClose").onclick=scrim.onclick=()=>open(false);
  document.addEventListener("keydown",e=>{if(e.key==="Escape")open(false)});
  const navs=[...document.querySelectorAll(".dr-nav,.dr-hbtn")];
  let prev="";
