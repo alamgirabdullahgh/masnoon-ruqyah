@@ -574,7 +574,6 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .dr-timecard .drw{background:transparent!important;margin:0 auto;padding:4px 6px 2px;border-radius:0}
 
 /* মাসনুন: বার্গার আইকন সরানো (জায়গা রেখে, যাতে নাম মাঝখানে থাকে); কুরআন বাছাই; অন্যান্য ৪ বাটন */
-#drMenu{display:none}
 button.mp-b{font-family:inherit;cursor:pointer}
 #mp-misc .mp-b b{font-size:12.5px}
 /* v150: আমল/চিকিৎসা পাতা (Daily Ruqyah থেকে) */
@@ -733,3 +732,8 @@ html.kb .dr-sbox,body.mq-fs .dr-sbox{display:none}
 #mpHub .mp-g{grid-template-columns:repeat(3,minmax(0,1fr))}
 body{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .dr-ufl{bottom:calc(22px + env(safe-area-inset-bottom))!important}
+
+.dr-sbox{margin:0 0 12px;padding:0}
+.dr-share{display:flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border-radius:50%}
+.dr-vbar .dr-x{flex:none;width:36px;height:36px;border:0;border-radius:12px;background:rgba(10,30,70,.08);color:var(--primary);font-size:15px;cursor:pointer}
+.dr-vbar b{margin-left:6px}

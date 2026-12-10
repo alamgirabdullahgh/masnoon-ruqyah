@@ -1004,7 +1004,7 @@ function drShell(){
    if(!h[2].length){const n=el("div",null,"শীঘ্রই এখানে আর্টিকেল শেয়ার করা হবে, ইনশাআল্লাহ।");n.style.cssText="padding:18px 8px;text-align:center;opacity:.75";sec.appendChild(n)}
    else{const g=el("div","mp-g");h[2].forEach(([i,l,u])=>{const b=el(u?"a":"span","mp-b"+(u?"":" mp-soon"));if(u)b.href=u;const ie=el("i",null);if(MPI[i])ie.innerHTML=MPI[i];else ie.textContent=i;b.appendChild(ie);b.appendChild(el("b",null,l));g.appendChild(b)});sec.appendChild(g)}
    H.appendChild(sec)};
-  window.__drMain=()=>{if(built)return;built=true;const H=$("mpHome");if(!H)return;H.innerHTML="";const tc=$("drTimeCard");if(tc)H.appendChild(tc);
+  window.__drMain=()=>{if(built)return;built=true;const H=$("mpHome");if(!H)return;H.innerHTML="";const tc=$("drTimeCard");if(tc)H.appendChild(tc);{const sbx=$("drSbox");if(sbx)H.appendChild(sbx)}
    {const sec=el("section","mp-sec");sec.id="mp-all";
      const g=el("div","mp-g");
      SECS.forEach(([id,ic,t,cols,items])=>{
@@ -1046,7 +1046,7 @@ function drShell(){
   else if(p[0]==="alarm"&&al){key="alarm";box.hidden=true;rd.hidden=true;al.hidden=false;window.DRALARM&&DRALARM.show();window.scrollTo(0,0)}
   else if(p[0]==="read"&&RMODES.some(m=>m[0]===p[1])){key="read/"+p[1];const s=+p[2]||0;box.hidden=true;rd.hidden=false;renderReader(p[1],s>=1&&s<=114?s:0);window.scrollTo(0,0)}
   else{rd.hidden=true;box.hidden=false;RG++;if(p[0]==="topics"){key="topics";SHOWT&&SHOWT(true);window.scrollTo(0,0)}else if(prev.startsWith("read/")||prev===""||prev==="home"||prev==="alarm"||prev==="routine"||prev==="mushaf")window.scrollTo(0,0)}
-  prev=key;lastH=h;{const bk=$("drBackRow");if(bk)bk.hidden=key==="home";window.__drNav=(window.__drNav||0)+1}{const sh=key==="home"?"":"none";["drTimeCard"].forEach(i=>{const x=$(i);if(x)x.style.display=sh})}navs.forEach(a=>a.classList.toggle("on",a.dataset.nav===key))};
+  prev=key;lastH=h;{const bk=$("drBackRow");if(bk)bk.hidden=key==="home";window.__drNav=(window.__drNav||0)+1}{const sh=key==="home"?"":"none";["drTimeCard","drSbox"].forEach(i=>{const x=$(i);if(x)x.style.display=sh})}navs.forEach(a=>a.classList.toggle("on",a.dataset.nav===key))};
  window.__drSubs=[];
  window.__drPushSub=fn=>{try{history.pushState({drSub:1},"");window.__drSubs.push(fn)}catch(e){}};
  addEventListener("popstate",()=>{if(!window.__drSubs.length)return;const fn=window.__drSubs.pop();try{fn&&fn()}catch(e){console.error(e)}});
@@ -1073,7 +1073,7 @@ function drUpdater(){
  shr.onclick=async()=>{
   if(native){try{await P.share();return}catch(e){}}
   try{if(navigator.share){await navigator.share({title:NAME,url:WEB});return}}catch(e){return}
-  try{await navigator.clipboard.writeText(WEB);shr.textContent="Copied";setTimeout(()=>shr.textContent="Share",1800)}catch(e){}};
+  try{await navigator.clipboard.writeText(WEB);{const ic=shr.innerHTML;shr.textContent="✓";setTimeout(()=>shr.innerHTML=ic,1800)}}catch(e){}};
  if(!native)return; // ওয়েবে ব্রাউজার নিজেই নতুন করে; আপডেট বোতাম শুধু ইনস্টল করা অ্যাপে
  let cur=null,nw=null,busy=false,pend=false,can=true,t0=0;
  // আপডেট বোতাম: আকার একই থাকে। চাপলে "Update" ঝাপসা প্লেসহোল্ডার হয়ে যায়, বোতামের ভেতরেই পার্সেন্টেজ/Installing… দেখায় ও বোতামটাই প্রগ্রেস বার
