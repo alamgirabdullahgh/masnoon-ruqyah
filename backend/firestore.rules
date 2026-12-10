@@ -7,6 +7,19 @@ service cloud.firestore {
       return request.auth != null && request.auth.uid == 'ADMIN_UID';
     }
 
+    // ব্যবহারকারীর প্রোফাইল ও রোল: নিজে শুধু patient হিসেবে খুলতে পারে এবং নিজেরটা দেখতে পারে।
+    // রোল বদলানো (রাকি/প্রতিনিধি/কাউন্সেলর/আলেম/অ্যাডমিন) শুধু অ্যাডমিন করবে।
+    match /users/{uid} {
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.role == 'patient'
+        && request.resource.data.keys().hasOnly(['role','email','created_at','consent','name','whatsapp','gender']);
+      allow read: if request.auth != null && (request.auth.uid == uid || isAdmin());
+      allow update: if isAdmin() || (request.auth != null && request.auth.uid == uid
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','whatsapp','gender']));
+      allow delete: if isAdmin();
+    }
+
     // রাকির প্রকাশ্য তালিকা: সবাই পড়বে, শুধু অ্যাডমিন লিখবে (ফোন নম্বর এখানে রাখবেন না)
     match /raqis/{id} {
       allow read: if true;

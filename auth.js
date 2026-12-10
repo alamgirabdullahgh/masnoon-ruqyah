@@ -1,0 +1,90 @@
+/* Masnoon Ruqyah — অ্যাকাউন্ট (সাইন-আপ/লগইন)। Firebase Auth REST, SDK ছাড়া।
+   পদ্ধতি: ইমেইল+পাসওয়ার্ড, পাসওয়ার্ড ভুললে রিসেট ইমেইল, অথবা ইমেইলে লিংক (পাসওয়ার্ড ছাড়া)।
+   রোল ও প্রোফাইল Firestore-এর users/{uid}-তে; নতুন অ্যাকাউন্ট সবসময় patient। অন্য রোল দেবে শুধু অ্যাডমিন (Rules)। */
+(function(){"use strict";
+var FB=window.MR_FB;if(!FB)return;
+var IDT="https://identitytoolkit.googleapis.com/v1/",STS="https://securetoken.googleapis.com/v1/token",FSB="https://firestore.googleapis.com/v1/projects/"+FB.projectId+"/databases/(default)/documents";
+var K="mrAuth",KE="mrLinkEmail",S=null,PROF=null,subs=[];
+function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+var ERR={EMAIL_EXISTS:"এই ইমেইলে আগেই অ্যাকাউন্ট খোলা আছে — প্রবেশ করুন",INVALID_LOGIN_CREDENTIALS:"ইমেইল বা পাসওয়ার্ড মেলেনি",INVALID_PASSWORD:"ইমেইল বা পাসওয়ার্ড মেলেনি",EMAIL_NOT_FOUND:"এই ইমেইলে অ্যাকাউন্ট নেই",INVALID_EMAIL:"ইমেইল সঠিক নয়",MISSING_PASSWORD:"পাসওয়ার্ড দিন",WEAK_PASSWORD:"পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে",TOO_MANY_ATTEMPTS_TRY_LATER:"অনেকবার চেষ্টা হয়েছে, কিছুক্ষণ পরে আবার চেষ্টা করুন",INVALID_OOB_CODE:"লিংকটি মেয়াদোত্তীর্ণ বা আগেই ব্যবহৃত — নতুন লিংক নিন",EXPIRED_OOB_CODE:"লিংকটির মেয়াদ শেষ — নতুন লিংক নিন",OPERATION_NOT_ALLOWED:"এই পদ্ধতি Firebase-এ এখনো চালু করা হয়নি",UNAUTHORIZED_DOMAIN:"এই ঠিকানা Firebase-এর অনুমোদিত ডোমেইনে নেই",USER_DISABLED:"এই অ্যাকাউন্ট বন্ধ করা আছে"};
+function em(e){var m=String(e&&e.message||"");var c=m.split(" : ")[0].split(" ")[0];if(/Failed to fetch|NetworkError|Load failed/i.test(m))return"ইন্টারনেট সংযোগ নেই";if(/^WEAK_PASSWORD/.test(m))return ERR.WEAK_PASSWORD;return ERR[c]||"সমস্যা হয়েছে, আবার চেষ্টা করুন"}
+function post(url,b){return fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j.error&&j.error.message)||"HTTP "+r.status);return j})})}
+function idt(p,b){return post(IDT+p+"?key="+encodeURIComponent(FB.apiKey),b)}
+function save(j){S={uid:j.localId||j.user_id,email:j.email||(S&&S.email)||"",id:j.idToken||j.id_token,rt:j.refreshToken||j.refresh_token,exp:Date.now()+(Number(j.expiresIn||j.expires_in||3600)-60)*1000};ls(K,S);return S}
+function token(){if(!S)return Promise.resolve(null);if(Date.now()<S.exp)return Promise.resolve(S.id);
+  return fetch(STS+"?key="+encodeURIComponent(FB.apiKey),{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"grant_type=refresh_token&refresh_token="+encodeURIComponent(S.rt)}).then(function(r){return r.json().then(function(j){if(!r.ok){out();return null}save(j);return S.id})}).catch(function(){return S&&S.id})}
+function enc(x){if(typeof x==="boolean")return{booleanValue:x};return{stringValue:String(x)}}
+function dec(d){var o={},f=d.fields||{};for(var k in f){var v=f[k];o[k]=v.stringValue!=null?v.stringValue:v.booleanValue!=null?v.booleanValue:v.timestampValue||null}return o}
+function fs(method,path,body){return token().then(function(t){if(!t)throw new Error("NO_AUTH");return fetch(FSB+path,{method:method,headers:{"Content-Type":"application/json",Authorization:"Bearer "+t},body:body?JSON.stringify(body):undefined})})}
+function loadProfile(){if(!S)return Promise.resolve(null);return fs("GET","/users/"+S.uid).then(function(r){if(r.status===404)return null;return r.json().then(function(j){if(!r.ok)throw new Error("HTTP "+r.status);return dec(j)})})}
+function makeProfile(p){var f={role:enc("patient"),email:enc(S.email),created_at:{timestampValue:new Date().toISOString()},consent:enc(true)};["name","whatsapp","gender"].forEach(function(k){if(p&&p[k])f[k]=enc(p[k])});
+  return fs("PATCH","/users/"+S.uid+"?currentDocument.exists=false",{fields:f}).then(function(r){if(!r.ok&&r.status!==409)throw new Error("HTTP "+r.status);return loadProfile()})}
+function notify(){subs.forEach(function(f){try{f(api.user())}catch(e){}});window.dispatchEvent(new CustomEvent("mr-auth"))}
+function out(){S=null;PROF=null;ls(K,null);notify()}
+function after(pr){return(pr?Promise.resolve(pr):Promise.resolve(null)).then(function(){return loadProfile()}).then(function(p){PROF=p;notify();return p},function(){notify();return null})}
+var api={
+  user:function(){return S?{uid:S.uid,email:S.email,role:(PROF&&PROF.role)||"patient",profile:PROF}:null},
+  token:token,onChange:function(f){subs.push(f)},signOut:out,
+  signUp:function(p){return idt("accounts:signUp",{email:p.email,password:p.password,returnSecureToken:true}).then(function(j){save(j);return makeProfile(p)}).then(function(pr){PROF=pr;notify();return api.user()})},
+  signIn:function(email,pw){return idt("accounts:signInWithPassword",{email:email,password:pw,returnSecureToken:true}).then(function(j){save(j);return after()})},
+  reset:function(email){return idt("accounts:sendOobCode",{requestType:"PASSWORD_RESET",email:email})},
+  sendLink:function(email){ls(KE,email);return idt("accounts:sendOobCode",{requestType:"EMAIL_SIGNIN",email:email,continueUrl:location.origin+location.pathname,canHandleCodeInApp:true})},
+  finishLink:function(email,code){return idt("accounts:signInWithEmailLink",{email:email,oobCode:code}).then(function(j){var isNew=j.isNewUser;save(j);ls(KE,null);return(isNew?makeProfile({}):Promise.resolve()).then(function(){return after()})})}
+};
+window.MR_AUTH=api;
+
+/* ───── পর্দা ───── */
+var CSS=".mra-bg{position:fixed;inset:0;z-index:99999;background:rgba(3,10,28,.72);display:flex;align-items:center;justify-content:center;padding:16px}.mra{width:100%;max-width:400px;max-height:92vh;overflow:auto;background:#0d2149;color:#eef3ff;border:1px solid #2a4a8a;border-radius:18px;padding:18px;font-family:inherit}.mra h3{margin:0 0 4px;font-size:19px}.mra p{margin:4px 0 10px;font-size:13px;opacity:.8;line-height:1.55}.mra .t{display:flex;gap:6px;margin:10px 0}.mra .t button{flex:1;padding:9px;border-radius:10px;border:1px solid #2a4a8a;background:transparent;color:inherit;font:inherit;cursor:pointer}.mra .t button.on{background:#1f5cd6;border-color:#1f5cd6}.mra input,.mra select{width:100%;box-sizing:border-box;margin:5px 0;padding:11px;border-radius:10px;border:1px solid #2a4a8a;background:#08173a;color:#fff;font:inherit;font-size:15px}.mra .b{width:100%;margin-top:8px;padding:12px;border:0;border-radius:11px;background:#1f5cd6;color:#fff;font:inherit;font-weight:700;cursor:pointer}.mra .b:disabled{opacity:.55}.mra .l{background:none;border:0;color:#9db8ff;font:inherit;font-size:13px;padding:8px 2px;cursor:pointer;text-decoration:underline}.mra .m{min-height:18px;font-size:13px;margin-top:6px}.mra .e{color:#ff9a9a}.mra .o{color:#8be0a4}.mra label.c{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;margin:8px 0;line-height:1.5}.mra label.c input{width:auto;margin-top:3px}";
+var ROLE={patient:"রোগী",practitioner:"রাকি/হিজামাকারী",representative:"প্রতিনিধি",counselor:"কাউন্সেলর",scholar:"আলেম",admin:"অ্যাডমিন"};
+function h(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function inp(ph,type,auto){var i=document.createElement("input");i.placeholder=ph;i.type=type||"text";if(auto)i.autocomplete=auto;return i}
+function bnDigits(s){return String(s||"").replace(/[০-৯]/g,function(d){return"০১২৩৪৫৬৭৮৯".indexOf(d)})}
+var BG=null;
+function close(){if(BG){BG.remove();BG=null}}
+function sheet(){close();if(!document.getElementById("mraCss")){var st=h("style");st.id="mraCss";st.textContent=CSS;document.head.appendChild(st)}
+  BG=h("div","mra-bg");var b=h("div","mra");BG.appendChild(b);BG.addEventListener("click",function(e){if(e.target===BG)close()});document.body.appendChild(BG);return b}
+function run(btn,msg,fn){btn.disabled=true;msg.className="m";msg.textContent="অপেক্ষা করুন…";return fn().then(function(r){btn.disabled=false;return r},function(e){btn.disabled=false;msg.className="m e";msg.textContent=em(e)})}
+function view(tab){
+  var u=api.user();if(u)return viewMe(u);
+  var b=sheet(),tabs=h("div","t"),body=h("div"),m=h("div","m");
+  b.appendChild(h("h3",null,"অ্যাকাউন্ট"));b.appendChild(h("p",null,"টেস্ট ও সুন্নাহ পড়তে অ্যাকাউন্ট লাগবে না। অ্যাকাউন্ট থাকলে ফলাফল সেভ থাকবে, বুকিং ও ফেভারিট মিলবে।"));
+  [["in","প্রবেশ"],["up","নতুন অ্যাকাউন্ট"]].forEach(function(x){var t=h("button",tab===x[0]?"on":"",x[1]);t.type="button";t.onclick=function(){view(x[0])};tabs.appendChild(t)});
+  b.appendChild(tabs);b.appendChild(body);
+  var e=inp("ইমেইল","email","email"),p=inp("পাসওয়ার্ড","password",tab==="up"?"new-password":"current-password");
+  if(tab==="up"){
+    var n=inp("আপনার নাম","text","name"),w=inp("WhatsApp নম্বর (০১৭১১১১১১১১)","tel","tel"),g=document.createElement("select");
+    [["","লিঙ্গ বাছাই করুন"],["male","পুরুষ"],["female","নারী"]].forEach(function(o){var op=h("option",null,o[1]);op.value=o[0];g.appendChild(op)});
+    var cl=h("label","c"),ck=document.createElement("input");ck.type="checkbox";cl.appendChild(ck);cl.appendChild(h("span",null,"আমি নীতিমালায় সম্মত। আমার তথ্য শুধু আমি ও অ্যাপের দায়িত্বপ্রাপ্ত টিম দেখবে।"));
+    [n,e,w,g,p].forEach(function(x){body.appendChild(x)});body.appendChild(cl);
+    var s=h("button","b","অ্যাকাউন্ট খুলুন");s.type="button";body.appendChild(s);body.appendChild(m);
+    s.onclick=function(){var wa=bnDigits(w.value).replace(/\D/g,"");
+      if(n.value.trim().length<2){m.className="m e";m.textContent="নাম দিন";return}
+      if(!/^01\d{9}$/.test(wa)){m.className="m e";m.textContent="WhatsApp নম্বর সঠিক নয় (১১ অঙ্ক)";return}
+      if(!g.value){m.className="m e";m.textContent="লিঙ্গ বাছাই করুন";return}
+      if(!ck.checked){m.className="m e";m.textContent="নীতিমালায় সম্মতি দিন";return}
+      run(s,m,function(){return api.signUp({email:e.value.trim(),password:p.value,name:n.value.trim(),whatsapp:wa,gender:g.value}).then(function(){close()})})};
+  }else{
+    body.appendChild(e);body.appendChild(p);
+    var s2=h("button","b","প্রবেশ করুন");s2.type="button";body.appendChild(s2);body.appendChild(m);
+    s2.onclick=function(){run(s2,m,function(){return api.signIn(e.value.trim(),p.value).then(close)})};
+    var r=h("button","l","পাসওয়ার্ড ভুলে গেছি");r.type="button";r.onclick=function(){if(!e.value.trim()){m.className="m e";m.textContent="আগে ইমেইল লিখুন";return}run(r,m,function(){return api.reset(e.value.trim()).then(function(){m.className="m o";m.textContent="রিসেটের লিংক ইমেইলে পাঠানো হয়েছে (স্প্যাম ফোল্ডারও দেখুন)"})})};
+    var l=h("button","l","পাসওয়ার্ড ছাড়া, ইমেইলে লিংক পাঠান");l.type="button";l.onclick=function(){if(!e.value.trim()){m.className="m e";m.textContent="আগে ইমেইল লিখুন";return}run(l,m,function(){return api.sendLink(e.value.trim()).then(function(){m.className="m o";m.textContent="প্রবেশের লিংক ইমেইলে পাঠানো হয়েছে। এই ডিভাইসেই লিংকটি খুলুন (স্প্যাম ফোল্ডারও দেখুন)"})})};
+    body.appendChild(r);body.appendChild(h("br"));body.appendChild(l);
+  }
+}
+function viewMe(u){var b=sheet(),p=u.profile||{};
+  b.appendChild(h("h3",null,p.name||"আমার অ্যাকাউন্ট"));b.appendChild(h("p",null,u.email+" · "+(ROLE[u.role]||u.role)));
+  if(!u.profile)b.appendChild(h("p",null,"প্রোফাইলের তথ্য এখনো আনা যায়নি (ইন্টারনেট বা Rules যাচাই করুন)।"));
+  var o=h("button","b","বের হোন");o.type="button";o.onclick=function(){api.signOut();close()};b.appendChild(o);
+  var c=h("button","l","বন্ধ করুন");c.type="button";c.onclick=close;b.appendChild(c)}
+function linkFlow(){var q=new URLSearchParams(location.search),code=q.get("oobCode");if(!code||q.get("mode")!=="signIn")return;
+  function clean(){history.replaceState(null,"",location.pathname+location.hash)}
+  function go(email){api.finishLink(email,code).then(function(){clean();close()},function(e){clean();var b=sheet();b.appendChild(h("h3",null,"প্রবেশ হয়নি"));b.appendChild(h("p","e",em(e)))})}
+  var saved=ls(KE);if(saved){go(saved);return}
+  var b=sheet(),e=inp("যে ইমেইলে লিংক এসেছে সেটি লিখুন","email","email"),m=h("div","m"),s=h("button","b","নিশ্চিত করুন");s.type="button";
+  b.appendChild(h("h3",null,"প্রবেশ নিশ্চিত করুন"));b.appendChild(e);b.appendChild(s);b.appendChild(m);s.onclick=function(){if(e.value.trim())go(e.value.trim())}}
+api.open=view;
+function boot(){var a=document.getElementById("drAcc");if(a)a.addEventListener("click",function(){var sd=document.getElementById("drClose");try{sd&&sd.click()}catch(e){}view("in")});
+  S=ls(K);if(S){after()}linkFlow()}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+})();
