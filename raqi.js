@@ -296,5 +296,5 @@ window.__mpRaqi=function(a,b){
   if(a)return viewProfile(a);
   viewList();
 };
-window.MPRQ={on:ON,startCard:startCard,destination:destination,issueId:issueId,wrapResult:wrapResult,select:setSel,selected:SEL};
+window.MPRQ={on:ON,dir:DIR,startCard:startCard,destination:destination,issueId:issueId,wrapResult:wrapResult,select:setSel,selected:SEL};
 })();
