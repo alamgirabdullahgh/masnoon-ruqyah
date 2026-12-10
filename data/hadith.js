@@ -497,11 +497,15 @@
       setTimeout(function () { if (q.value.trim()) search(); else intro(); }, 0);
     });
     /* সাইডবারের "বিষয়ভিত্তিক আয়াত" কুরআনের নিজস্ব — তাই সেখানে গেলে শুধু কুরআনে ফেরা */
-    addEventListener("hashchange", function () { if (/^#topics/.test(location.hash) && mode === "h") setMode("q"); });
+    addEventListener("hashchange", function () {
+      if (/^#topics/.test(location.hash) && mode === "h") setMode("q");
+      /* ট্রিটমেন্ট/বিষয়ের পাতায় সার্চ-বক্স ও এই তিন বোতাম লুকানো — তাই সেখানে শুধু কুরআন */
+      else if (/^#amol/.test(location.hash) && mode !== "q") setMode("q");
+    });
 
     var saved = "q";
     try { saved = localStorage.getItem("drScope") || "q"; } catch (e) {}
-    if (!/^(q|h|b)$/.test(saved) || /^#topics/.test(location.hash)) saved = "q";
+    if (!/^(q|h|b)$/.test(saved) || /^#(topics|amol)/.test(location.hash)) saved = "q";
     setMode("q");
     if (saved !== "q") setMode(saved);
   }
