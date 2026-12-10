@@ -12,7 +12,7 @@ function get(u,k,cb){var v=k==="c"?CARDS:HUB;if(v)return cb(v);
 function shell(title,sub,body,back){
   return '<header class="rc-top">'+(title?'<h1 class="rc-pill" dir="rtl" lang="ar"><span>'+esc(title)+'</span></h1>':'')+(sub?'<p>'+sub+'</p>':'')+'</header><main class="rc-wrap">'+body+'</main>'}
 /* ১৫টি বাটন — অ্যাপের মতো ডান থেকে বামে সাজানো */
-var T=[["e53","#quran"],["e64",null],["e56",null],["e50","#ruqcards/w"],["e51","#ruqcards/audio"],["e52",null],["e57","#ruqcards/prog"],["e58",null],["e59","#ruqcards/info"],["e54","#ruqcards/azsabah"],["e60","#ruqcards/azmasa"],["e61","#ruqcards/hisn"],["e65","theme"],["e63",null],["e68","#ruqcards/privacy"]];
+var T=[["e53","#quran"],["e64","#ruqcards/tafsir"],["e56","#ruqcards/ma3any"],["e50","#ruqcards/w"],["e51","#ruqcards/audio"],["e52",null],["e57","#ruqcards/prog"],["e58","#ruqcards/raseedy"],["e59","#ruqcards/info"],["e54","#ruqcards/azsabah"],["e60","#ruqcards/azmasa"],["e61","#ruqcards/hisn"],["e65","theme"],["e63",null],["e68","#ruqcards/privacy"]];
 function fab(getText){
   var d=document.createElement("div");d.className="rc-fab";
   d.innerHTML='<button type="button" data-copy aria-label="Copy"><img src="icons/rq/ui-b8.png" alt=""></button><button type="button" data-share aria-label="Share"><img src="icons/rq/ui-b7.png" alt=""></button>';
@@ -105,6 +105,50 @@ function azflow(key){get("data/ruqyah-hub.json?v=2","h",function(H){
       cur++;S.c[S.i]=cur;save();
       if(cur>=n){vib(50);draw();tm=setTimeout(function(){if(S.i<N-1){S.i++;save();draw()}else{done=true;draw()}},450)}else{vib(12);draw()}}}
   draw()})}
+/* তাফসীর (التفسير الميسر) ও মা'আনী (শব্দার্থ) — সূরা বেছে আয়াত ধরে */
+var QI=null,QT={tafsir:["التفسير الميسر","তাফসীর (আল-মুয়াসসার)"],ma3any:["معاني الكلمات","কুরআনের শব্দার্থ (মা'আনী)"]};
+function qidx(cb){if(QI)return cb(QI);fetch("data/tafsir/index.json?v=1").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){QI=j;cb(j)}).catch(function(){root.innerHTML=shell("","",'<p class="rc-err">লোড করা যায়নি। আবার চেষ্টা করুন।</p>')})}
+function qlist(mode){qidx(function(I){
+  root.innerHTML=shell(QT[mode][0],QT[mode][1],'<input class="rc-find" type="search" id="rcQf" placeholder="সূরার নাম বা নম্বর লিখে খুঁজুন" autocomplete="off"><div class="rc-list" id="rcQl"></div>',"#ruqcards");
+  var f=document.getElementById("rcQf"),L=document.getElementById("rcQl");
+  function draw(){var q=f.value.trim().replace(/[০-৯]/g,function(d){return "০১২৩৪৫৬৭৮৯".indexOf(d)}),o="";
+    I.forEach(function(x){if(q&&!(String(x[0])===q||x[2].indexOf(q)>=0||x[1].indexOf(q)>=0))return;o+='<a class="rc-row" href="#ruqcards/'+mode+'/'+x[0]+'"><span class="rc-n">'+bn(x[0])+'</span>'+esc(x[2])+' <small>'+bn(x[3])+' আয়াত</small><span class="rc-ar" dir="rtl" lang="ar">'+esc(x[1])+'</span></a>'});
+    L.innerHTML=o||'<p class="rc-err">কোনো সূরা পাওয়া যায়নি</p>'}
+  f.oninput=draw;draw()})}
+function qmeans(m){var o="";m.split("\n").forEach(function(l){l=l.trim();if(!l)return;var k=l.search(/\s[:：]\s?/),a=k>0?l.slice(0,k).trim():"",b=k>0?l.slice(k).replace(/^\s[:：]\s?/,"").trim():l;o+='<div class="rc-mw"><b dir="rtl" lang="ar">'+esc(a)+'</b><span dir="rtl" lang="ar">'+esc(b)+'</span></div>'});return o}
+function qsurah(mode,n,ay){qidx(function(I){var S=I[n-1];if(!S)return go(mode);
+  fetch("data/tafsir/"+n+".json?v=1").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(A){
+   var opt="",b="",c=0;
+   A.forEach(function(x){opt+='<option value="'+x[0]+'">'+bn(x[0])+'</option>'});
+   A.forEach(function(x){if(mode==="ma3any"&&!x[3])return;c++;
+     b+='<article class="rc-ay" id="rcay'+x[0]+'"><span class="rc-ayn">'+bn(x[0])+'</span><div class="rc-text rc-aya" dir="rtl" lang="ar">'+br(x[1])+'</div>'+(mode==="tafsir"?'<div class="rc-tf" dir="rtl" lang="ar">'+br(x[2])+'</div>':'<div class="rc-mws">'+qmeans(x[3])+'</div>')+'</article>'});
+   if(!c)b='<p class="rc-err">এই সূরার আয়াতগুলোর শব্দার্থ মূল ডেটায় নেই।</p>';
+   var jump='<div class="rc-qj"><label>আয়াত নম্বরে যান <select id="rcQs">'+opt+'</select></label></div>';
+   var nav='<nav class="rc-nav">'+(n>1?'<a href="#ruqcards/'+mode+'/'+(n-1)+'">→ আগের সূরা</a>':'<span></span>')+(n<114?'<a href="#ruqcards/'+mode+'/'+(n+1)+'">পরের সূরা ←</a>':'<span></span>')+'</nav>';
+   root.innerHTML=shell(S[1],QT[mode][1]+" · সূরা "+esc(S[2])+" · "+bn(S[3])+" আয়াত",jump+b+nav,"#ruqcards/"+mode);
+   var sel=document.getElementById("rcQs");sel.onchange=function(){var e=document.getElementById("rcay"+sel.value);if(e)e.scrollIntoView({behavior:"smooth",block:"start"})};
+   if(ay){var e=document.getElementById("rcay"+ay);if(e){sel.value=String(ay);setTimeout(function(){e.scrollIntoView()},60)}}
+  }).catch(function(){root.innerHTML=shell("","",'<p class="rc-err">লোড করা যায়নি। আবার চেষ্টা করুন।</p>')})})}
+/* রাসিদী (رصيدي) — ৭টি যিকিরের গণনা ও ফযীলত; সংখ্যা ফোনেই জমা থাকে */
+var RZ=[["لا إله إلا الله","লা ইলাহা ইল্লাল্লাহ"],["الصلاة على النبي ﷺ","নবী ﷺ-এর ওপর দরূদ"],["سبحان الله","সুবহানাল্লাহ"],["سبحان الله وبحمده","সুবহানাল্লাহি ওয়া বিহামদিহি"],["سبحان الله وبحمده، سبحان الله العظيم","সুবহানাল্লাহি ওয়া বিহামদিহি, সুবহানাল্লাহিল আযীম"],["سبحان الله والحمد لله ولا إله إلا الله والله أكبر","সুবহানাল্লাহি ওয়াল হামদুলিল্লাহি ওয়া লা ইলাহা ইল্লাল্লাহু ওয়াল্লাহু আকবার"],["لا إله إلا أنت سبحانك إني كنت من الظالمين","লা ইলাহা ইল্লা আনতা সুবহানাকা ইন্নী কুনতু মিনায যালিমীন"]];
+function rzGet(){var a=[];try{a=JSON.parse(localStorage.getItem("mpRaseedy")||"[]")}catch(e){}for(var i=0;i<7;i++)a[i]=+a[i]||0;return a}
+function rzSet(a){try{localStorage.setItem("mpRaseedy",JSON.stringify(a))}catch(e){}}
+function raseedy(i){
+  var C=rzGet();
+  if(i===undefined||i===""||i===null){var h='<div class="rc-list">';RZ.forEach(function(z,k){h+='<a class="rc-row rc-rz" href="#ruqcards/raseedy/'+(k+1)+'"><span class="rc-n">'+bn(C[k])+'</span><span class="rc-rzt"><b dir="rtl" lang="ar">'+esc(z[0])+'</b><small>'+esc(z[1])+'</small></span></a>'});h+='</div><p class="rc-info rc-rzn">যিকিরের নাম চাপলে গণনা ও ফযীলতের হাদীস খুলবে। সংখ্যা আপনার ফোনেই জমা থাকে।</p>';
+    root.innerHTML=shell("رصيدي","আমার যিকিরের হিসাব (রাসিদী)",h,"#ruqcards");return}
+  var k=(+i)-1,z=RZ[k];if(!z)return go("raseedy");
+  fetch("data/raseedy.json?v=1").then(function(r){return r.json()}).then(function(H){
+    var vib=true;try{vib=localStorage.getItem("mpRaseedyVib")!=="0"}catch(e){}
+    function draw(){var C=rzGet();
+      root.innerHTML=shell("رصيدي",esc(z[1]),'<div class="rc-rzc"><div class="rc-rzh" dir="rtl" lang="ar">'+esc(z[0])+'</div><button type="button" class="rc-rzb" id="rzTap" aria-label="গণনা বাড়ান"><b>'+bn(C[k])+'</b><small>চাপ দিয়ে গুনুন</small></button>'
+       +'<div class="rc-rzr"><button type="button" id="rzVib" class="'+(vib?"on":"")+'">📳 কম্পন '+(vib?"চালু":"বন্ধ")+'</button><button type="button" id="rzAdd">➕ সংখ্যা যোগ</button><button type="button" id="rzRst">⟲ ০ করুন</button></div>'
+       +'<h3 class="rc-rzf">ফযীলত</h3><div class="rc-tf" dir="rtl" lang="ar">'+br(H[k]||"")+'</div></div><nav class="rc-nav">'+(k>0?'<a href="#ruqcards/raseedy/'+k+'">→ আগেরটি</a>':'<span></span>')+(k<6?'<a href="#ruqcards/raseedy/'+(k+2)+'">পরেরটি ←</a>':'<span></span>')+'</nav>',"#ruqcards/raseedy");
+      document.getElementById("rzTap").onclick=function(){var A=rzGet();A[k]++;rzSet(A);try{if(vib&&navigator.vibrate)navigator.vibrate(12)}catch(e){}document.querySelector("#rzTap b").textContent=bn(A[k])};
+      document.getElementById("rzVib").onclick=function(){vib=!vib;try{localStorage.setItem("mpRaseedyVib",vib?"1":"0")}catch(e){}draw()};
+      document.getElementById("rzAdd").onclick=function(){var v=prompt("কত যোগ করবেন?","");if(v==null)return;v=parseInt(String(v).replace(/[০-৯]/g,function(d){return "০১২৩৪৫৬৭৮৯".indexOf(d)}),10);if(v>0){var A=rzGet();A[k]+=v;rzSet(A);draw()}};
+      document.getElementById("rzRst").onclick=function(){if(confirm("এই যিকিরের গণনা ০ করবেন?")){var A=rzGet();A[k]=0;rzSet(A);draw()}}}
+    draw()}).catch(function(){root.innerHTML=shell("","",'<p class="rc-err">লোড করা যায়নি।</p>')})}
 function privacy(){root.innerHTML=shell("Privacy Notice","",'<article class="rc-full"><div class="rc-sub">এই অংশে আপনার কোনো ব্যক্তিগত তথ্য সংগ্রহ বা পাঠানো হয় না। লেখাগুলো অ্যাপের ভেতরেই আছে। শুধু অডিও চালানোর সময় আর্কাইভ সার্ভার থেকে ফাইল নামে, তাই তখন ইন্টারনেট লাগে। থিম পছন্দ আপনার ফোনেই সংরক্ষিত থাকে।</div></article>',"#ruqcards")}
 function go(h){location.hash="#ruqcards"+(h?"/"+h:"")}
 window.__mpRuqCards=function(a,b,c){
@@ -116,6 +160,8 @@ window.__mpRuqCards=function(a,b,c){
   if(a==="w")return b?card(b):written();
   if(a==="audio")return audio();
   if(a==="privacy")return privacy();
+  if(a==="tafsir"||a==="ma3any")return b?qsurah(a,+b,+c||0):qlist(a);
+  if(a==="raseedy")return raseedy(b);
   if(AZT[a])return azflow(a);
   if(a==="g")return gitem(b,c);
   if(SRC[a])return glist(a);
