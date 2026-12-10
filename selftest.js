@@ -44,7 +44,11 @@ try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o){Object.assign(A,
 try{const pp=JSON.parse(localStorage.getItem('ruqyah-person')||'null');if(pp&&!P.email)Object.assign(P,pp)}catch(e){}
 if(COL.on&&COL.required&&!P.ok)step=0;
 else if(OPT.start&&step===0)step=1;
-function send(form,data){try{fetch(SITE+'/',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':form,...data}).toString()}).catch(()=>{})}catch(e){}}
+function fsSave(form,data){try{var FB=window.MR_FB;if(!FB)return;var f={form:{stringValue:String(form)},created_at:{timestampValue:new Date().toISOString()},source:{stringValue:'app'}};
+  Object.keys(data).forEach(function(k){var v=data[k];if(v!=null&&v!=='')f[k]={stringValue:String(v).slice(0,4000)}});
+  try{var u=window.MR_AUTH&&window.MR_AUTH.user&&window.MR_AUTH.user();if(u&&u.uid)f.uid={stringValue:u.uid}}catch(e){}
+  fetch('https://firestore.googleapis.com/v1/projects/'+FB.projectId+'/databases/(default)/documents/submissions?key='+encodeURIComponent(FB.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:f})}).catch(function(){})}catch(e){}}
+function send(form,data){fsSave(form,data);try{fetch(SITE+'/',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':form,...data}).toString()}).catch(()=>{})}catch(e){}}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let rec=null,recId=null;
 function stopRec(){if(rec){try{rec.stop()}catch(e){}}}
