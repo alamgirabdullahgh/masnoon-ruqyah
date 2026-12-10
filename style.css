@@ -748,3 +748,26 @@ body{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .qi-l{margin:0 0 10px}
 .qi-go{cursor:default}.qi-pn{flex:none;width:76px;height:42px;box-sizing:border-box;text-align:center;font:inherit;font-size:16px;color:var(--text-main);background:var(--bg);border:1.5px solid var(--border);border-radius:10px;outline:none}
 .qi-gb{flex:none;height:42px;padding:0 16px;font:inherit;font-weight:700;color:#fff;background:var(--primary);border:0;border-radius:10px;cursor:pointer}
+
+/* v168: তাসবীহ পাতায় আযকার (tools.js) */
+.tl-mode{display:flex;gap:8px;margin:0 0 10px}
+.tl-mb{flex:1;min-height:44px;font:inherit;font-size:15px;font-weight:800;color:var(--primary);background:var(--primary-light);border:1.5px solid color-mix(in srgb,var(--primary) 30%,transparent);border-radius:12px;cursor:pointer}
+.tl-mb.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.tl-azbar{display:flex;align-items:center;gap:10px;margin:2px 4px 8px;color:var(--text-muted);font-size:13px}
+.tl-azp{flex:1;height:6px;border-radius:99px;background:color-mix(in srgb,var(--primary) 18%,transparent);overflow:hidden}
+.tl-azp i{display:block;height:100%;background:var(--primary);border-radius:99px;transition:width .25s}
+.tl-azh{text-align:center;font-size:17px;font-weight:700;color:var(--primary);margin:0 4px 4px}
+.tl-azt{font-size:23px;line-height:2;text-align:center;padding:8px 8px;max-height:34vh;overflow-y:auto;color:var(--text,inherit);background:color-mix(in srgb,var(--primary) 5%,transparent);border-radius:14px}
+.tl-azv{font-size:13.5px;line-height:1.9;text-align:center;color:var(--text-muted);margin:8px 6px 0}
+.tl-azfoot{display:flex;align-items:center;justify-content:center;gap:14px;margin:10px 0 4px}
+.tl-azar{width:48px;height:48px;border-radius:50%;font:inherit;font-size:30px;line-height:1;color:var(--primary);background:var(--primary-light);border:1.5px solid color-mix(in srgb,var(--primary) 30%,transparent);cursor:pointer}
+.tl-azar:disabled{opacity:.35}
+.tl-azcnt{width:min(36vw,132px);aspect-ratio:1;border-radius:50%;border:0;background:var(--primary-light);color:var(--primary);font:inherit;cursor:pointer;touch-action:manipulation;box-shadow:0 5px 0 color-mix(in srgb,var(--primary) 35%,transparent);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.tl-azcnt:active{transform:translateY(3px);box-shadow:0 2px 0 color-mix(in srgb,var(--primary) 35%,transparent)}
+.tl-azcnt b{font-size:38px;font-weight:800;line-height:1}
+.tl-azcnt small{font-size:12px;opacity:.8;padding:0 10px;text-align:center}
+.tl-azcnt.fin{background:var(--primary);color:#fff}
+.tl-azmsg{text-align:center;color:var(--text-muted);margin:10px 4px}
+.tl-azdone{text-align:center;padding:14px 6px}
+.tl-azok{width:64px;height:64px;margin:0 auto 8px;border-radius:50%;background:var(--primary);color:#fff;font-size:34px;line-height:64px}
+.tl-azg{margin-bottom:6px}

@@ -153,7 +153,7 @@
     ["মুক্ত গণনা", ""]
   ];
   var TARGETS = [33, 99, 100, 0];
-  function tasbihPage(box) {
+  function counterPage(box) {
     var S = { i: 0, c: {}, l: {}, t: 33, v: true };
     try { var o = JSON.parse(store("mpTasbih") || "null"); if (o && typeof o === "object") { S.i = +o.i || 0; S.c = o.c || {}; S.l = o.l || {}; S.t = TARGETS.indexOf(+o.t) >= 0 ? +o.t : 33; S.v = o.v !== false; } } catch (e) { }
     if (S.i < 0 || S.i >= PRE.length) S.i = 0;
@@ -161,7 +161,6 @@
     var C = 2 * Math.PI * 112;
 
     box.innerHTML =
-      '<h2 class="tl-h">📿 তাসবীহ</h2>' +
       '<div class="tl-card">' +
       '<div class="tl-chips" id="tlChips"></div>' +
       '<div class="tl-ar ar" id="tlAr"></div>' +
@@ -208,6 +207,132 @@
       if (confirm("“" + PRE[S.i][0] + "”-এর গণনা ও চক্র শূন্য করবেন?")) { S.c[S.i] = 0; S.l[S.i] = 0; save(); render(); }
     };
     render();
+  }
+
+  /* ───────── আযকার (তাসবীহ কাউন্টারের ভেতরে): সকাল → সকালের, সন্ধ্যা → সন্ধ্যার, অন্য সময় → অন্যান্য সময়ের আযকার ───────── */
+  var HUB = null;
+  function hub(cb, fail) {
+    if (HUB) return cb(HUB);
+    fetch("data/ruqyah-hub.json?v=2").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { HUB = j; cb(j); }).catch(fail);
+  }
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function nl(s) { return esc(s).replace(/\n/g, "<br>"); }
+  var AZ_SB = "أذكار الصباح", AZ_MS = "أذكار المساء";
+  var GN = [
+    ["اليوم والليلة", "ঘুম-জাগরণ ও দিনরাত"], ["الوضوء والصلاة", "ওযু ও নামায"], ["أذكار المنزل", "ঘর ও টয়লেট"],
+    ["الصوم والطعام", "রোযা ও খাবার"], ["أذكار السفر", "সফর"], ["الحج والعمرة", "হজ্জ ও উমরাহ"], ["أذكار الثوب", "পোশাক"],
+    ["أدعية للمتزوج", "বিবাহ"], ["أدعية للمريض", "অসুস্থ"], ["أدعية للميت", "মৃত্যু ও জানাযা"],
+    ["فضل التسبيح", "তাসবীহ-তাহলীলের ফযীলত"], ["فضل الصلاة على النبي", "দরূদের ফযীলত"], ["أدعية لقاء العدو", "শত্রু ও শাসকের ভয়"],
+    ["أدعية الهم والكرب", "দুশ্চিন্তা ও কষ্ট"], ["أدعية آخرى", "আরও দোয়া"]
+  ];
+  function gName(ty) { for (var k = 0; k < GN.length; k++) if (ty.indexOf(GN[k][0]) === 0) return GN[k][1]; return ty; }
+  /* এখন কোন সেট: ভোর ৪টা–দুপুর ১২টার আগে সকাল; বিকাল ৩টা–রাত ৯টার আগে সন্ধ্যা; বাকি সময় অন্যান্য (রাতে ঘুমের দোয়া আগে) */
+  function autoSet() { var h = new Date().getHours(); return h >= 4 && h < 12 ? "sb" : (h >= 15 && h < 21 ? "ms" : "ot"); }
+
+  function azPage(box) {
+    var AS = autoSet(), cur = AS, sv = (store("mpAzTab") || "").split("|");
+    /* হাতে বাছা ট্যাব শুধু ওই সময়-পর্বেই মনে থাকে; পর্ব বদলালে (সকাল→সন্ধ্যা…) নিজে থেকে বদলে যায় */
+    if (sv[1] === AS && ["sb", "ms", "ot"].indexOf(sv[0]) >= 0) cur = sv[0];
+    var day = new Date().toDateString();
+    function vib(n) { try { navigator.vibrate && navigator.vibrate(n); } catch (e) { } }
+    box.innerHTML = '<div class="tl-card tl-az"><div class="tl-chips tl-azset" id="azSet"></div><div id="azBody"></div></div>';
+    var setBox = box.querySelector("#azSet"), body = box.querySelector("#azBody");
+    function drawSets() {
+      setBox.innerHTML = "";
+      [["sb", "☀️ সকালের আযকার"], ["ms", "🌙 সন্ধ্যার আযকার"], ["ot", "📖 অন্যান্য সময়ের"]].forEach(function (p) {
+        var b = el("button", "tl-chip" + (p[0] === cur ? " on" : ""), p[1] + (p[0] === AS ? " · এখন" : "")); b.type = "button";
+        b.onclick = function () { cur = p[0]; store("mpAzTab", cur + "|" + AS); drawSets(); show(); }; setBox.appendChild(b);
+      });
+    }
+    function show() {
+      body.innerHTML = '<p class="tl-azmsg">লোড হচ্ছে…</p>';
+      hub(function (H) { run(H); }, function () { body.innerHTML = '<p class="tl-azmsg">আযকার লোড করা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।</p>'; });
+    }
+    function run(H) {
+      if (cur === "ot") return other(H);
+      var ty = cur === "sb" ? AZ_SB : AZ_MS, SK = "mpAz_" + (cur === "sb" ? "azsabah" : "azmasa");
+      var L = H.azkar.filter(function (x) { return x.ty === ty; }), N = L.length, S = { i: 0, c: [], d: day };
+      try { var o = JSON.parse(store(SK) || "null"); if (o && o.d === day && o.c && o.c.length === N) S = o; } catch (e) { }
+      for (var k = 0; k < N; k++) if (typeof S.c[k] !== "number") S.c[k] = 0;
+      if (S.i < 0 || S.i >= N) S.i = 0;
+      var done = false, tm = 0;
+      function save() { store(SK, JSON.stringify(S)); }
+      function draw() {
+        clearTimeout(tm);
+        var title = cur === "sb" ? "সকালের আযকার" : "সন্ধ্যার আযকার";
+        if (done) {
+          body.innerHTML = '<div class="tl-azdone"><div class="tl-azok">✓</div><h3>আলহামদুলিল্লাহ</h3><p>আজকের ' + title + ' সম্পন্ন হয়েছে।</p>' +
+            '<div class="tl-row"><button type="button" class="tl-b" id="azAgain">🔄 আবার শুরু করুন</button><button type="button" class="tl-b" id="azBack">‹ শেষ দোয়াটি দেখুন</button></div></div>';
+          body.querySelector("#azAgain").onclick = function () { S = { i: 0, c: L.map(function () { return 0; }), d: day }; done = false; save(); draw(); };
+          body.querySelector("#azBack").onclick = function () { done = false; S.i = N - 1; draw(); };
+          return;
+        }
+        var x = L[S.i], n = +x.n || 1, c = Math.min(S.c[S.i], n), fin = c >= n;
+        body.innerHTML = counterUI(S.i + 1, N, (S.i + (fin ? 1 : c / n)) / N, x.z, x.i, "", c, n, fin, S.i <= 0, S.i >= N - 1);
+        wire(body, {
+          prev: function () { if (S.i > 0) { S.i--; save(); draw(); } },
+          next: function () { if (S.i < N - 1) { S.i++; save(); draw(); } },
+          tap: function () {
+            var q = S.c[S.i]; if (q >= n) q = 0; q++; S.c[S.i] = q; save();
+            if (q >= n) { vib(50); draw(); tm = setTimeout(function () { if (S.i < N - 1) { S.i++; save(); draw(); } else { done = true; draw(); } }, 450); } else { vib(12); draw(); }
+          }
+        });
+      }
+      draw();
+    }
+    function other(H) {
+      var groups = [], seen = {};
+      H.hisn.forEach(function (x) { if (seen[x.ty] === undefined) { seen[x.ty] = groups.length; groups.push(x.ty); } });
+      var S = { g: 0, i: {}, d: day };
+      try { var o = JSON.parse(store("mpAzO") || "null"); if (o && o.d === day && o.i) S = o; } catch (e) { }
+      if (!(S.g >= 0 && S.g < groups.length)) S.g = 0;
+      /* রাতে (রাত ৯টা–ভোর ৪টা) প্রথমবার খুললে ঘুমের দোয়া আগে */
+      if (!S.pick && AS === "ot") { var h = new Date().getHours(); if (h >= 21 || h < 4) { var sl = H.hisn.findIndex(function (x) { return x.t === "أذكار النوم"; }); if (sl >= 0) { S.g = seen[H.hisn[sl].ty]; S.i[S.g] = H.hisn.filter(function (x) { return x.ty === groups[S.g]; }).findIndex(function (x) { return x.t === "أذكار النوم"; }); } } }
+      function save() { store("mpAzO", JSON.stringify(S)); }
+      var tm = 0;
+      function draw() {
+        clearTimeout(tm);
+        var L = H.hisn.filter(function (x) { return x.ty === groups[S.g]; }), N = L.length, i = +S.i[S.g] || 0;
+        if (i < 0 || i >= N) i = 0;
+        var x = L[i];
+        var gs = '<div class="tl-chips tl-azg">' + groups.map(function (g, k) { return '<button type="button" class="tl-chip' + (k === S.g ? " on" : "") + '" data-g="' + k + '">' + esc(gName(g)) + '</button>'; }).join("") + '</div>';
+        body.innerHTML = gs + counterUI(i + 1, N, (i + 1) / N, x.z, "", x.t, 0, 1, false, i <= 0, i >= N - 1, true);
+        Array.prototype.forEach.call(body.querySelectorAll("[data-g]"), function (b) { b.onclick = function () { S.g = +b.getAttribute("data-g"); S.pick = 1; save(); draw(); }; });
+        wire(body, {
+          prev: function () { if (i > 0) { S.i[S.g] = i - 1; S.pick = 1; save(); draw(); } },
+          next: function () { if (i < N - 1) { S.i[S.g] = i + 1; S.pick = 1; save(); draw(); } },
+          tap: function () { vib(30); S.pick = 1; if (i < N - 1) { S.i[S.g] = i + 1; save(); draw(); } else { S.i[S.g] = 0; save(); body.querySelector(".tl-azt").insertAdjacentHTML("beforebegin", '<p class="tl-azmsg">এই বিভাগ শেষ। আলহামদুলিল্লাহ।</p>'); } }
+        });
+        var ab = body.querySelector(".tl-azg .on"); if (ab && ab.scrollIntoView) { try { ab.scrollIntoView({ block: "nearest", inline: "center" }); } catch (e) { } }
+      }
+      draw();
+    }
+    function counterUI(pos, N, frac, z, virtue, head, c, n, fin, first, last, once) {
+      return '<div class="tl-azbar"><b>' + bn(pos) + ' / ' + bn(N) + '</b><span class="tl-azp"><i style="width:' + Math.round(frac * 100) + '%"></i></span></div>' +
+        (head ? '<div class="tl-azh ar" dir="rtl" lang="ar">' + esc(head) + '</div>' : '') +
+        '<div class="tl-azt ar" dir="rtl" lang="ar">' + nl(z) + '</div>' +
+        (virtue ? '<p class="tl-azv ar" dir="rtl" lang="ar">' + esc(virtue) + '</p>' : '') +
+        '<div class="tl-azfoot"><button type="button" class="tl-azar" data-prev aria-label="আগের দোয়া"' + (first ? " disabled" : "") + '>‹</button>' +
+        '<button type="button" class="tl-azcnt' + (fin ? " fin" : "") + '" data-tap aria-label="গণনা">' +
+        (once ? '<b>✓</b><small>পড়লাম · পরেরটি</small>' : '<b>' + bn(c) + '</b><small>' + (n > 1 ? '/ ' + bn(n) + ' বার' : (fin ? 'পড়া হয়েছে · আবার চাপলে নতুন গণনা' : '১ বার')) + '</small>') + '</button>' +
+        '<button type="button" class="tl-azar" data-next aria-label="পরের দোয়া"' + (last ? " disabled" : "") + '>›</button></div>';
+    }
+    function wire(b, f) {
+      b.querySelector("[data-prev]").onclick = f.prev; b.querySelector("[data-next]").onclick = f.next; b.querySelector("[data-tap]").onclick = f.tap;
+    }
+    drawSets(); show();
+  }
+
+  function tasbihPage(box) {
+    var mode = store("mpTbMode") || "az";
+    box.innerHTML = '<h2 class="tl-h">📿 তাসবীহ ও আযকার</h2><div class="tl-mode"><button type="button" class="tl-mb" data-m="az">🕌 আযকার</button><button type="button" class="tl-mb" data-m="ct">📿 তাসবীহ গণনা</button></div><div id="tlTbBody"></div>';
+    var inner = box.querySelector("#tlTbBody");
+    function paint() {
+      Array.prototype.forEach.call(box.querySelectorAll(".tl-mb"), function (b) { b.classList.toggle("on", b.getAttribute("data-m") === mode); });
+      inner.innerHTML = ""; if (mode === "az") azPage(inner); else counterPage(inner);
+    }
+    Array.prototype.forEach.call(box.querySelectorAll(".tl-mb"), function (b) { b.onclick = function () { mode = b.getAttribute("data-m"); store("mpTbMode", mode); paint(); }; });
+    paint();
   }
 
   /* ───────── রাউটার ───────── */
