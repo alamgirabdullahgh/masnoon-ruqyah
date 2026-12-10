@@ -75,6 +75,8 @@ function view(tab){
 function viewMe(u){var b=sheet(),p=u.profile||{};
   b.appendChild(h("h3",null,p.name||"আমার অ্যাকাউন্ট"));b.appendChild(h("p",null,u.email+" · "+(ROLE[u.role]||u.role)));
   if(!u.profile)b.appendChild(h("p",null,"প্রোফাইলের তথ্য এখনো আনা যায়নি (ইন্টারনেট বা Rules যাচাই করুন)।"));
+  var adm=h("div");b.appendChild(adm);
+  if(window.MR_ADMIN)window.MR_ADMIN.probe().then(function(ok){if(!ok||!adm.isConnected)return;var x=h("button","b","🛠 অ্যাডমিন প্যানেল");x.type="button";x.onclick=function(){close();window.MR_ADMIN.open()};adm.appendChild(x)});
   var o=h("button","b","বের হোন");o.type="button";o.onclick=function(){api.signOut();close()};b.appendChild(o);
   var c=h("button","l","বন্ধ করুন");c.type="button";c.onclick=close;b.appendChild(c)}
 function linkFlow(){var q=new URLSearchParams(location.search),code=q.get("oobCode");if(!code||q.get("mode")!=="signIn")return;
