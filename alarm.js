@@ -272,4 +272,5 @@
       render();
     }
   };
+  if (host && !host.hidden) window.DRALARM.show();
 })();

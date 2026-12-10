@@ -1007,7 +1007,7 @@ function drShell(){
  setFs(+lsGet("drFs","26")||26);
  const side=$("drSide"),scrim=$("drScrim"),menu=$("drMenu"),box=$("rsBox"),rd=$("drReader");
  const open=on=>{side.classList.toggle("on",on);scrim.classList.toggle("on",on);document.body.classList.toggle("dr-lock",on);side.setAttribute("aria-hidden",on?"false":"true");menu.setAttribute("aria-expanded",on?"true":"false")};
- menu.onclick=()=>open(true);{const sb=document.querySelector(".dr-sbtn");if(sb)sb.addEventListener("click",()=>{const rb=$("rsBox");if(rb&&rb.classList.contains("dr-tonly")){rb.classList.remove("dr-tonly");const ro=$("rsOut"),ri=$("rsInfo"),rq=$("rsQ");if(ro)ro.innerHTML="";if(ri)ri.textContent="";if(rq)rq.value="";window.scrollTo(0,0)}})}$("drClose").onclick=scrim.onclick=()=>open(false);
+ menu.onclick=()=>open(true);{const sb=document.querySelector(".dr-sbtn");if(sb)sb.addEventListener("click",()=>{const rb=$("rsBox");if(rb&&rb.classList.contains("dr-tonly")){rb.classList.remove("dr-tonly");const ro=$("rsOut"),ri=$("rsInfo"),rq=$("rsQ");if(ro)ro.innerHTML="";if(ri)ri.textContent="";if(rq)rq.value="";window.scrollTo(0,0)}})}$("drClose").onclick=$("drClose2").onclick=scrim.onclick=()=>open(false);
  document.addEventListener("keydown",e=>{if(e.key==="Escape")open(false)});
  const navs=[...document.querySelectorAll(".dr-nav,.dr-hbtn")];
  let prev="";
