@@ -28,3 +28,4 @@
 - ২০:১৮: কনফিগ `firebase-config.js`-এ রাখা হয়েছে (এখনো index.html-এ যুক্ত নয়)। অপেক্ষা: Firestore তৈরি, লগইন ইউজার, Rules।
 - ২০:২৩: Firestore (default, production mode) তৈরি। পরের ধাপ: Email/Password লগইন + অ্যাডমিন ইউজার → UID → Rules।
 - রাকি খোঁজ এখন Supabase ও Firestore দুটোই বোঝে (`raqi.js`): Supabase চালু থাকলে সেটা, না থাকলে Firestore (REST)। Firestore মোডে তালিকা (`raqis`) ও নতুন রাকির আবেদন (`raqi_submissions`) চলে; রোগী-আইডি/সেশন/রিভিউ শুধু Supabase-এ, Firestore মোডে "শীঘ্রই চালু হবে" দেখায়। Rules: `backend/firestore.rules` (ADMIN_UID বসানো বাকি)। অ্যাপে লগইন নেই।
+- Firebase অটো-সেটআপ: `.github/workflows/firebase.yml` + `tools/firebase/deploy.js` — main-এ পুশ বা হাতে চালালে অ্যাডমিন UID নিজে খুঁজে Rules প্রকাশ করে। দরকার: GitHub সিক্রেট FIREBASE_SERVICE_ACCOUNT, ADMIN_EMAIL (ও ঐচ্ছিক ADMIN_PASSWORD)।
