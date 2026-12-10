@@ -758,7 +758,7 @@ body{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .tl-azp i{display:block;height:100%;background:var(--primary);border-radius:99px;transition:width .25s}
 .tl-azh{text-align:center;font-size:17px;font-weight:700;color:var(--primary);margin:0 4px 4px}
 .tl-azt{font-size:23px;line-height:2;text-align:center;padding:8px 8px;max-height:34vh;overflow-y:auto;color:var(--text,inherit);background:color-mix(in srgb,var(--primary) 5%,transparent);border-radius:14px}
-.tl-azv{font-size:13.5px;line-height:1.9;text-align:center;color:var(--text-muted);margin:8px 6px 0}
+.tl-azv{font-size:14.5px;line-height:1.8;text-align:center;color:var(--text-muted);margin:8px 6px 0}
 .tl-azfoot{display:flex;align-items:center;justify-content:center;gap:14px;margin:10px 0 4px}
 .tl-azar{width:48px;height:48px;border-radius:50%;font:inherit;font-size:30px;line-height:1;color:var(--primary);background:var(--primary-light);border:1.5px solid color-mix(in srgb,var(--primary) 30%,transparent);cursor:pointer}
 .tl-azar:disabled{opacity:.35}
