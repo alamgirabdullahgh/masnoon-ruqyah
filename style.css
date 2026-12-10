@@ -558,7 +558,7 @@ body.mq-fs .dr-bnav,body.mq-fs .dr-ufl{display:none!important}
 .dr-backbtn:active{background:color-mix(in srgb,var(--primary) 14%,var(--card-bg))}
 
 /* ===== নতুন হোম: ৪টি হেডিং-কার্ড, নিচে বড় বাটন ===== */
-#mpHome.rs-box{background:transparent!important;border:0!important;box-shadow:none!important;padding:6px 0 14px!important}
+#mpHome.rs-box,#mpHub.rs-box{background:transparent!important;border:0!important;box-shadow:none!important;padding:6px 0 14px!important}
 .mp-sec{scroll-margin-top:calc(var(--bar-h,56px) + env(safe-area-inset-top) + 8px);background:var(--card-bg);border:1px solid var(--border-light);border-radius:14px;box-shadow:var(--shadow-card);padding:0 8px 10px;margin:0 0 12px}
 .mp-h{margin:0;padding:10px 6px 8px;font-size:18px;color:var(--primary-dark,var(--primary))}
 .mp-g{display:grid;gap:8px}
@@ -651,17 +651,17 @@ button.mp-b{font-family:inherit;cursor:pointer}
 .dr-cnote{font-size:13px;line-height:1.7;color:var(--text-muted);margin-top:10px}
 
 /* হোম: কার্ড নেই। বাটন = প্রায় বর্গাকার টাইল (রেফারেন্স স্ক্রিনের মাপ: টাইল ২১.৯%, কলাম-ফাঁক ৯.৯%, সারি-ফাঁক ৩.৬%, দুই পাশে ৭.৪%); ওপরে আইকন, নিচে নাম। লিংক ও কাজ আগের মতোই। */
-#mpHome .mp-sec{background:none;border:0;border-radius:0;box-shadow:none;padding:0;margin:0 0 16px}
-#mpHome .mp-h{padding:4px 4px 10px;font-size:17px}
-#mpHome .mp-g{--w:min(100vw,480px);grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:calc(var(--w)*.099);row-gap:calc(var(--w)*.036);padding:0 calc(var(--w)*.074 - 12px)}
-#mpHome .mp-b{aspect-ratio:1/1;min-height:0;padding:calc(var(--w)*.02) 3px calc(var(--w)*.02);gap:2px;justify-content:space-between;border-width:1px;border-radius:calc(var(--w)*.018);
+#mpHome .mp-sec,#mpHub .mp-sec{background:none;border:0;border-radius:0;box-shadow:none;padding:0;margin:0 0 16px}
+#mpHome .mp-h,#mpHub .mp-h{padding:4px 4px 10px;font-size:17px}
+#mpHome .mp-g,#mpHub .mp-g{--w:min(100vw,480px);grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:calc(var(--w)*.099);row-gap:calc(var(--w)*.036);padding:0 calc(var(--w)*.074 - 12px)}
+#mpHome .mp-b,#mpHub .mp-b{aspect-ratio:1/1;min-height:0;padding:calc(var(--w)*.02) 3px calc(var(--w)*.02);gap:2px;justify-content:space-between;border-width:1px;border-radius:calc(var(--w)*.018);
  background:linear-gradient(112deg,rgba(255,255,255,.55) 0 24%,rgba(255,255,255,0) 24.4%),var(--primary-light);box-shadow:0 1px 0 color-mix(in srgb,var(--primary) 22%,transparent)}
-#mpHome .mp-b i{display:flex;width:calc(var(--w)*.116);height:calc(var(--w)*.116);align-items:center;justify-content:center;font-size:calc(var(--w)*.09)}
-#mpHome .mp-b i svg{width:100%;height:100%;display:block}
-#mpHome .mp-b b,#mpHome #mp-misc .mp-b b{font-size:calc(var(--w)*.031);line-height:1.25;font-weight:700}
-#mpHome .mp-b b small{display:block;font-size:.78em;font-weight:600;opacity:.75;line-height:1.15}
-#mpHome .mp-b{aspect-ratio:1/1.22}
-#mpHome .mp-g{row-gap:calc(var(--w)*.04)}
+#mpHome .mp-b i,#mpHub .mp-b i{display:flex;width:calc(var(--w)*.116);height:calc(var(--w)*.116);align-items:center;justify-content:center;font-size:calc(var(--w)*.09)}
+#mpHome .mp-b i svg,#mpHub .mp-b i svg{width:100%;height:100%;display:block}
+#mpHome .mp-b b,#mpHome #mp-misc .mp-b b,#mpHub .mp-b b{font-size:calc(var(--w)*.031);line-height:1.25;font-weight:700}
+#mpHome .mp-b b small,#mpHub .mp-b b small{display:block;font-size:.78em;font-weight:600;opacity:.75;line-height:1.15}
+#mpHome .mp-b,#mpHub .mp-b{aspect-ratio:1/1.22}
+#mpHome .mp-g,#mpHub .mp-g{row-gap:calc(var(--w)*.04)}
 
 /* ───── রাকি ডিরেক্টরি, প্রোফাইল, রিভিউ, টেস্টের শুরুর কার্ড ───── */
 .rq-page{max-width:660px;margin:0 auto;padding:4px 14px 90px}
