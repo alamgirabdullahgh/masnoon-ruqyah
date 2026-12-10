@@ -763,3 +763,7 @@ body{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .tl-azdone{text-align:center;padding:14px 6px}
 .tl-azok{width:64px;height:64px;margin:0 auto 8px;border-radius:50%;background:var(--primary);color:#fff;font-size:34px;line-height:64px}
 .tl-azg{margin-bottom:6px}
+
+/* গ্রুপ-পাতার হেডিং মাঝখানে */
+#mpHub .mp-h{text-align:center;justify-content:center}
+.tl-h,#mpRaqi h2,#mpRaqi h2+p,#mpRaqi h2+div{text-align:center;justify-content:center}
