@@ -3,7 +3,7 @@
    এবং অ্যাপ আগের মতোই চলে। অ্যাপে যা ঢোকে তা সবই textContent দিয়ে, তাই ডেটাবেসের লেখা থেকে স্ক্রিপ্ট চলার ভয় নেই। */
 (function(){
 "use strict";
-var C=window.MPRQ_CFG||{},ON=!!(C.url&&C.key),$=function(i){return document.getElementById(i)};
+var C=window.MPRQ_CFG||{},ON=!!(C.url&&C.key),FB=(window.MR_FB&&window.MR_FB.projectId&&window.MR_FB.apiKey)?window.MR_FB:null,DIR=ON||!!FB,$=function(i){return document.getElementById(i)};
 var MASNOON_WA="8801903554172";
 var bn=function(n){return String(n).replace(/\d/g,function(d){return"০১২৩৪৫৬৭৮৯"[d]})};
 var el=function(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -22,7 +22,7 @@ var DNAME={};DIV.forEach(function(d){d[1].forEach(function(z){DNAME[z[0]]=z[1]})
 var SERV=[["online","অনলাইনে রুকইয়াহ"],["hijama","হিজামা"],["child","শিশুর রুকইয়াহ"],["critical","ক্রিটিক্যাল রোগী"]];
 var SNAME={};SERV.forEach(function(s){SNAME[s[0]]=s[1]});
 var okPhone=function(n){return n.length>=10&&n.length<=15&&(n.slice(0,3)!=="880"||n.length===13)};
-var ERR={bad_phone:"ফোন নম্বর সঠিক নয় (বাংলাদেশি নম্বরে ১১ অঙ্ক, যেমন ০১৭১১১১১১১১)",bad_raqi:"এই রাকি এখন তালিকায় নেই",no_patient:"আইডি ও ফোন নম্বর মেলেনি",no_raqi:"এই আইডিতে কোনো রাকি বাছাই করা নেই, তাই রিভিউ দেওয়া যাবে না",bad_date:"তারিখ সঠিক নয় (আজকের পরের বা অনেক পুরোনো তারিখ চলবে না)",no_session:"এই সেশন পাওয়া যায়নি",dup_review:"এই সেশনের রিভিউ আগেই দেওয়া হয়েছে",bad_score:"রেটিং ১ থেকে ১০-এর মধ্যে দিন",need_comment:"“উপকার পাইনি” বা কম রেটিংয়ে কমপক্ষে ২০ শব্দের মন্তব্য লিখতে হবে",bad_name:"নাম লিখুন",bad_district:"জেলা বাছুন"};
+var ERR={bad_phone:"ফোন নম্বর সঠিক নয় (বাংলাদেশি নম্বরে ১১ অঙ্ক, যেমন ০১৭১১১১১১১১)",bad_raqi:"এই রাকি এখন তালিকায় নেই",no_patient:"আইডি ও ফোন নম্বর মেলেনি",no_raqi:"এই আইডিতে কোনো রাকি বাছাই করা নেই, তাই রিভিউ দেওয়া যাবে না",bad_date:"তারিখ সঠিক নয় (আজকের পরের বা অনেক পুরোনো তারিখ চলবে না)",no_session:"এই সেশন পাওয়া যায়নি",dup_review:"এই সেশনের রিভিউ আগেই দেওয়া হয়েছে",bad_score:"রেটিং ১ থেকে ১০-এর মধ্যে দিন",need_comment:"“উপকার পাইনি” বা কম রেটিংয়ে কমপক্ষে ২০ শব্দের মন্তব্য লিখতে হবে",bad_name:"নাম লিখুন",bad_district:"জেলা বাছুন",not_ready:"এই সুবিধা শীঘ্রই চালু হবে, ইনশাআল্লাহ"};
 var msg=function(e){var m=(e&&e.message)||"";return ERR[m]||(/Failed to fetch|NetworkError|Load failed/i.test(m)?"ইন্টারনেট সংযোগ নেই":"সমস্যা হয়েছে, আবার চেষ্টা করুন")};
 
 /* ───── সার্ভারের সঙ্গে যোগাযোগ ───── */
@@ -32,12 +32,37 @@ function api(path,body){
     return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null}catch(e){}
       if(!r.ok){var er=new Error((j&&(j.message||j.hint))||("HTTP "+r.status));er.status=r.status;throw er}return j})});
 }
-var rpc=function(fn,args){return api("rpc/"+fn,args)};
+
+/* ───── Firestore (REST, SDK ছাড়া) — Supabase না থাকলে এটা চলে ─────
+   রাকির তালিকা: সংগ্রহ raqis (শুধু অ্যাডমিন লেখে, সবাই পড়ে)।
+   নতুন রাকির আবেদন: সংগ্রহ raqi_submissions (সবাই জমা দেয়, শুধু অ্যাডমিন পড়ে; ফোন এখানেই থাকে, প্রকাশ্য নয়)। */
+var FSB=FB?"https://firestore.googleapis.com/v1/projects/"+FB.projectId+"/databases/(default)/documents":"";
+function fsVal(v){if(v==null)return null;if("stringValue"in v)return v.stringValue;if("integerValue"in v)return Number(v.integerValue);if("doubleValue"in v)return v.doubleValue;
+  if("booleanValue"in v)return v.booleanValue;if("timestampValue"in v)return v.timestampValue;
+  if(v.arrayValue)return(v.arrayValue.values||[]).map(fsVal);if(v.mapValue){var o={},f=v.mapValue.fields||{};for(var k in f)o[k]=fsVal(f[k]);return o}return null}
+function fsDoc(d){var o={},f=d.fields||{};for(var k in f)o[k]=fsVal(f[k]);o._id=(d.name||"").split("/").pop();return o}
+function fsEnc(x){if(typeof x==="boolean")return{booleanValue:x};if(typeof x==="number")return Number.isInteger(x)?{integerValue:String(x)}:{doubleValue:x};
+  if(Array.isArray(x))return{arrayValue:{values:x.map(fsEnc)}};return{stringValue:String(x)}}
+function fsList(){
+  return fetch(FSB+"/raqis?pageSize=300&key="+encodeURIComponent(FB.apiKey)).then(function(r){
+    return r.json().then(function(j){if(!r.ok)throw new Error((j&&j.error&&j.error.message)||("HTTP "+r.status));
+      var l=(j.documents||[]).map(fsDoc).filter(function(r){return r.code&&r.name});
+      l.forEach(function(r){r.reviews_n=r.reviews_n||0;r.avg_total=r.avg_total||0;r.rank_score=r.rank_score||0;r.services=r.services||[]});
+      l.sort(function(a,b){return(b.premium?1:0)-(a.premium?1:0)||(b.rank_score-a.rank_score)||String(a.code).localeCompare(b.code)});return l})});
+}
+function fsSubmit(a){
+  var f={status:{stringValue:"pending"},created_at:{timestampValue:new Date().toISOString()}};
+  ["name","district","division","upazila","area","address","chamber_time","phone","bio"].forEach(function(k){var v=a["p_"+k];if(v)f[k]=fsEnc(v)});
+  f.services=fsEnc(a.p_services||[]);f.female=fsEnc(!!a.p_female);f.submitted_by=fsEnc(a.p_by||"patient");
+  return fetch(FSB+"/raqi_submissions?key="+encodeURIComponent(FB.apiKey),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:f})}).then(function(r){
+    if(!r.ok)throw new Error("HTTP "+r.status);return r.json()});
+}
+var rpc=function(fn,args){if(!ON&&FB){return fn==="submit_raqi"?fsSubmit(args):Promise.reject(new Error("not_ready"))}return api("rpc/"+fn,args)};
 var LIST=null,LISTP=null;
 function loadList(force){
   if(LIST&&!force)return Promise.resolve(LIST);
   if(LISTP&&!force)return LISTP;
-  LISTP=api("raqi_public?select=*&order=rank_score.desc,created_at.asc&limit=1000").then(function(l){LIST=l||[];LS.set("mpRqList",LIST);return LIST})
+  LISTP=(ON?api("raqi_public?select=*&order=rank_score.desc,created_at.asc&limit=1000"):fsList()).then(function(l){LIST=l||[];LS.set("mpRqList",LIST);return LIST})
    .catch(function(e){var c=LS.get("mpRqList",null);if(c){LIST=c;LIST._offline=true;return LIST}throw e}).then(function(r){LISTP=null;return r},function(e){LISTP=null;throw e});
   return LISTP;
 }
@@ -181,7 +206,7 @@ function viewList(){
 function bar(label,v){var b=el("div","rq-bar"),t=el("div","rq-bar-t"),f=el("i");t.appendChild(el("span",null,label));t.appendChild(el("b",null,v!=null?bn(Number(v).toFixed(1)):"—"));f.style.width=(v!=null?Number(v)*10:0)+"%";var tr=el("div","rq-bar-tr");tr.appendChild(f);b.appendChild(t);b.appendChild(tr);return b}
 function viewProfile(code){
   var host=page();var ld=notice(host,"লোড হচ্ছে…");
-  Promise.all([loadList(),api("review_public?select=*&raqi_code=eq."+encodeURIComponent(code)+"&order=created_at.desc&limit=100")]).then(function(res){
+  Promise.all([loadList(),ON?api("review_public?select=*&raqi_code=eq."+encodeURIComponent(code)+"&order=created_at.desc&limit=100"):Promise.resolve([])]).then(function(res){
     ld.remove();var r=byCode(code),rv=res[1]||[];
     if(!r){head(host,"রাকি পাওয়া যায়নি");notice(host,"এই কোডের কোনো রাকি তালিকায় নেই: "+code);host.appendChild(btn("← তালিকায় ফিরুন",function(){go("#raqi")}));return}
     var top=el("div","rq-prof");top.appendChild(avatar(r));var t=el("div","rq-mid");t.appendChild(nameEl(r,"rq-nm rq-big"));t.appendChild(el("div","rq-code",r.code));if(where(r))t.appendChild(el("div","rq-sub",where(r)));top.appendChild(t);
@@ -265,7 +290,7 @@ function viewReview(code){
 /* ───── রাউটার থেকে ডাকা হয় ───── */
 window.__mpRaqi=function(a,b){
   var host=$("mpRaqi");if(!host)return;
-  if(!ON){host.innerHTML="";var h=el("div","rq-head");h.appendChild(el("h2",null,"রাকি খুঁজুন"));h.appendChild(el("p",null,"এই সুবিধা শীঘ্রই চালু হচ্ছে, ইনশাআল্লাহ।"));host.appendChild(h);return}
+  if(!DIR){host.innerHTML="";var h=el("div","rq-head");h.appendChild(el("h2",null,"রাকি খুঁজুন"));h.appendChild(el("p",null,"এই সুবিধা শীঘ্রই চালু হচ্ছে, ইনশাআল্লাহ।"));host.appendChild(h);return}
   if(a==="new")return viewNew();
   if(a==="review")return viewReview(b||"");
   if(a)return viewProfile(a);

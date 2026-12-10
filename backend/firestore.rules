@@ -1,0 +1,31 @@
+rules_version = '2';
+// Firebase কনসোল → Firestore → Rules-এ পুরোটা পেস্ট করে Publish।
+// নিচের ADMIN_UID-এর জায়গায় Authentication → Users থেকে আপনার User UID বসান।
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.uid == 'ADMIN_UID';
+    }
+
+    // রাকির প্রকাশ্য তালিকা: সবাই পড়বে, শুধু অ্যাডমিন লিখবে (ফোন নম্বর এখানে রাখবেন না)
+    match /raqis/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // নতুন রাকির আবেদন: সবাই জমা দেবে (লগইন ছাড়াই), শুধু অ্যাডমিন পড়বে/বদলাবে
+    match /raqi_submissions/{id} {
+      allow create: if request.resource.data.status == 'pending'
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 80
+        && request.resource.data.keys().hasOnly(['status','created_at','name','district','division','upazila','area','address','chamber_time','phone','bio','services','female','submitted_by']);
+      allow read, update, delete: if isAdmin();
+    }
+
+    // সেলফ টেস্ট/ডায়াগনোসিসের জমা: সবাই জমা দেবে, শুধু অ্যাডমিন পড়বে
+    match /submissions/{id} {
+      allow create: if request.resource.size() < 20000;
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}
