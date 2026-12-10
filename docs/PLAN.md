@@ -24,3 +24,4 @@
 - Firebase প্রজেক্ট "Masnoon ruqyah" (Spark) তৈরি আছে। মালিককে ধাপ দেওয়া হয়েছে: ওয়েব অ্যাপ রেজিস্টার, Firestore (production mode), Email/Password লগইন + অ্যাডমিন ইউজার, নিয়ম (সংগ্রহ `submissions`: সবাই জমা দেবে, শুধু অ্যাডমিন UID পড়বে)।
 - অপেক্ষা: মালিকের firebaseConfig এবং কোন কোন ফর্মের তথ্য জমা হবে।
 - এখনকার অবস্থা: সেলফ টেস্ট Netlify ফর্মে পাঠায় (`selftest.js`), বুকিং WhatsApp-এ, রাকি ডিরেক্টরির কোড Supabase-এর জন্য লেখা (`raqi.js`, `backend/`), এখনো চালু নয়।
+- ২০:১৭: ওয়েব অ্যাপ রেজিস্টার হয়েছে (projectId `masnoon-ruqyah`)। কনফিগ স্ক্রিনশটে পাওয়া গেছে, টেক্সট কপি চাওয়া হয়েছে। পরের ধাপ: Firestore তৈরি।
