@@ -767,3 +767,10 @@ body{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 /* গ্রুপ-পাতার হেডিং মাঝখানে */
 #mpHub .mp-h{text-align:center;justify-content:center}
 .tl-h,#mpRaqi h2,#mpRaqi h2+p,#mpRaqi h2+div{text-align:center;justify-content:center}
+/* সেশন বুকিং */
+.bk{margin:10px 12px;padding:12px 14px;border:1px solid #b8923a;border-radius:14px;background:#fff9e8;color:#0c2050}
+.bk summary{cursor:pointer;font-weight:700;text-align:center}
+.bk label{display:block;margin-top:10px;font-size:14px}
+.bk input:not([type=checkbox]),.bk select{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:9px;font:inherit;border:1px solid #9aa3b8;border-radius:9px;background:#fff;color:#0c2050}
+.bk-warn,.bk-err{color:#9b1c1c}
+.bk button{width:100%;margin-top:10px;padding:11px;font:inherit;font-weight:700;border:0;border-radius:10px;background:#0c2050;color:#fff}
