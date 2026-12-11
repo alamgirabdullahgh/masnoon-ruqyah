@@ -11,8 +11,8 @@ function get(u,k,cb){var v=k==="c"?CARDS:HUB;if(v)return cb(v);
   fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(k==="c")CARDS=j;else HUB=j;cb(j)}).catch(function(){root.innerHTML=shell("","",'<p class="rc-err">লোড করা যায়নি। আবার চেষ্টা করুন।</p>','#ruqcards')})}
 function shell(title,sub,body,back){
   return '<header class="rc-top">'+(title?'<h1 class="rc-pill" dir="rtl" lang="ar"><span>'+esc(title)+'</span></h1>':'')+(sub?'<p>'+sub+'</p>':'')+'</header><main class="rc-wrap">'+body+'</main>'}
-/* ১৫টি বাটন — অ্যাপের মতো ডান থেকে বামে সাজানো */
-var T=[["e53","#quran"],["e64","#ruqcards/tafsir"],["e56","#ruqcards/ma3any"],["e50","#ruqcards/w"],["e51","#ruqcards/audio"],["e52",null],["e57","#ruqcards/prog"],["e58","#ruqcards/raseedy"],["e59","#ruqcards/info"],["e54","#ruqcards/azsabah"],["e60","#ruqcards/azmasa"],["e61","#ruqcards/hisn"],["e65","theme"],["e63",null],["e68","#ruqcards/privacy"]];
+/* ১৪টি বাটন (কুরআন কার্ড সরানো — হোমের "কুরআন" বাটনেই আছে) — অ্যাপের মতো ডান থেকে বামে সাজানো */
+var T=[["e64","#ruqcards/tafsir"],["e56","#ruqcards/ma3any"],["e50","#ruqcards/w"],["e51","#ruqcards/audio"],["e52",null],["e57","#ruqcards/prog"],["e58","#ruqcards/raseedy"],["e59","#ruqcards/info"],["e54","#ruqcards/azsabah"],["e60","#ruqcards/azmasa"],["e61","#ruqcards/hisn"],["e65","theme"],["e63",null],["e68","#ruqcards/privacy"]];
 function fab(getText){
   var d=document.createElement("div");d.className="rc-fab";
   d.innerHTML='<button type="button" data-copy aria-label="Copy"><img src="icons/rq/ui-b8.png" alt=""></button><button type="button" data-share aria-label="Share"><img src="icons/rq/ui-b7.png" alt=""></button>';
