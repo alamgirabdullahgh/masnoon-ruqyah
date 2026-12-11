@@ -103,4 +103,7 @@ function closePanel(){if(BG){BG.remove();BG=null;BODY=null}}
 /* অ্যাডমিন কিনা: raqi_submissions পড়া যায় কি না দিয়ে যাচাই (Rules শুধু অ্যাডমিনকে দেয়) */
 function probe(){return call("GET","/raqi_submissions?pageSize=1").then(function(){return true},function(){return false})}
 window.MR_ADMIN={open:openPanel,probe:probe};
+/* সরাসরি লিংক: ঠিকানার শেষে #admin দিলে প্যানেল খোলে। অ্যাডমিন না হলে বা লগইন না থাকলে প্যানেলের ভেতরেই কারণ লেখা আসে। */
+function hashOpen(){if(location.hash!=="#admin")return;try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}openPanel()}
+window.addEventListener("hashchange",hashOpen);if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",hashOpen);else setTimeout(hashOpen,0);
 })();
