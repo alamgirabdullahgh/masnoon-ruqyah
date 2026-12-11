@@ -103,6 +103,15 @@ function closePanel(){if(BG){BG.remove();BG=null;BODY=null}}
 /* অ্যাডমিন কিনা: raqi_submissions পড়া যায় কি না দিয়ে যাচাই (Rules শুধু অ্যাডমিনকে দেয়) */
 function probe(){return call("GET","/raqi_submissions?pageSize=1").then(function(){return true},function(){return false})}
 window.MR_ADMIN={open:openPanel,probe:probe};
+/* অ্যাডমিন লগইন থাকলে হোমের কার্ড-তালিকায় "অ্যাডমিন প্যানেল" কার্ড */
+function homeCard(tries){var old=document.getElementById("mp-admin");
+  if(!A.user()){if(old)old.remove();return}
+  probe().then(function(ok){var g=document.querySelector("#mp-all .mp-g");
+    if(!ok){if(old)old.remove();return}
+    if(!g){if((tries||0)<12)setTimeout(function(){homeCard((tries||0)+1)},700);return}
+    if(document.getElementById("mp-admin"))return;
+    var b=h("a","mp-b");b.id="mp-admin";b.href="#admin";var i=h("i",null,"🛠");b.appendChild(i);b.appendChild(h("b",null,"অ্যাডমিন প্যানেল"));g.appendChild(b)})}
+window.addEventListener("mr-auth",function(){homeCard(0)});setTimeout(function(){homeCard(0)},1200);
 /* সরাসরি লিংক: ঠিকানার শেষে #admin দিলে প্যানেল খোলে। অ্যাডমিন না হলে বা লগইন না থাকলে প্যানেলের ভেতরেই কারণ লেখা আসে। */
 function hashOpen(){if(location.hash!=="#admin")return;try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}openPanel()}
 window.addEventListener("hashchange",hashOpen);if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",hashOpen);else setTimeout(hashOpen,0);

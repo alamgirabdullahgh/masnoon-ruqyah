@@ -244,6 +244,7 @@ function viewNew(){
   [["আপনি কে",who],["রাকির নাম *",nm],["বিভাগ *",dd.dv],["জেলা *",dd.ds],["উপজেলা",up],["এলাকা",ar],["চেম্বার",ad],["সময়",tm],["ফোন",ph],["পরিচয়",bio]].forEach(function(f){host.appendChild(field(f[0],f[1]))});
   var cb={},sv=el("div","rq-chips");SERV.forEach(function(s){var b=btn(s[1],function(){cb[s[0]]=!cb[s[0]];b.classList.toggle("on",!!cb[s[0]])},"rq-chip");sv.appendChild(b)});
   var fm=btn("নারী রাকি",function(){fm.classList.toggle("on")},"rq-chip");sv.appendChild(fm);host.appendChild(field("সেবা",sv));
+  if(window.__rqWho==="raqi"){who.value="raqi";window.__rqWho=""}
   var acc=el("div");var wf=who.parentNode;if(wf&&wf.parentNode===host)host.insertBefore(acc,wf.nextSibling);else host.appendChild(acc);
   function accUi(){acc.innerHTML="";if(who.value!=="raqi")return;var u=window.MR_AUTH&&window.MR_AUTH.user();
     if(u){notice(acc,"লগইন করা আছে: "+u.email+" — এই অ্যাকাউন্টেই আপনার আবেদন যুক্ত হবে।");return}

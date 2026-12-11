@@ -1028,6 +1028,7 @@ function drShell(){
     HUBS["s-"+k]=[t,"📜",SN[k].map(([i,l,sub])=>{const id="c-"+(++n);HUBS[id]=[l,i,sub.split("|").map(x=>[i,x,null])];return [i,l,"#grp/"+id]})]})}
   const SECS=[
     ["ruq","","",3,[["clip","রুকইয়াহ","#grp/ruq"],["📰","রুকইয়াহ রিসার্চ","#grp/research"],["quran","الرقية الشرعية الشاملة","#ruqcards"],["find","রাকি খুঁজুন",(window.MPRQ&&MPRQ.dir)?"#raqi":null]]],
+    ["acc","","",2,[["👤","রোগীর অ্যাকাউন্ট","#acc/patient"],["🧕","রাকির অ্যাকাউন্ট","#acc/raqi"]]],
     ["hij","","",1,[["🩸","হিজামা","#grp/hij"]]],
     ["oth","","",1,[["📜","সুন্নাহ লাইফ স্টাইল","#grp/oth"]]],
     ["misc","","",4,[["quran","কুরআন","#quran"],["alarm","অ্যালার্ম","#alarm"],["comp","কিবলা","#qibla"],["tasbih","তাসবীহ","#tasbih"]]]

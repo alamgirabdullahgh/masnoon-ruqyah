@@ -44,11 +44,13 @@ function close(){if(BG){BG.remove();BG=null}}
 function sheet(){close();if(!document.getElementById("mraCss")){var st=h("style");st.id="mraCss";st.textContent=CSS;document.head.appendChild(st)}
   BG=h("div","mra-bg");var b=h("div","mra");BG.appendChild(b);BG.addEventListener("click",function(e){if(e.target===BG)close()});document.body.appendChild(BG);return b}
 function run(btn,msg,fn){btn.disabled=true;msg.className="m";msg.textContent="অপেক্ষা করুন…";return fn().then(function(r){btn.disabled=false;return r},function(e){btn.disabled=false;msg.className="m e";msg.textContent=em(e)})}
-function view(tab){
-  var u=api.user();if(u)return viewMe(u);
+function goRaqi(){window.__rqWho="raqi";location.hash="#raqi/new"}
+function view(tab,as){
+  var u=api.user();if(u){if(as==="raqi"){close();return goRaqi()}return viewMe(u)}
   var b=sheet(),tabs=h("div","t"),body=h("div"),m=h("div","m");
-  b.appendChild(h("h3",null,"অ্যাকাউন্ট"));b.appendChild(h("p",null,"টেস্ট ও সুন্নাহ পড়তে অ্যাকাউন্ট লাগবে না। অ্যাকাউন্ট থাকলে ফলাফল সেভ থাকবে, বুকিং ও ফেভারিট মিলবে।"));
-  [["in","প্রবেশ"],["up","নতুন অ্যাকাউন্ট"]].forEach(function(x){var t=h("button",tab===x[0]?"on":"",x[1]);t.type="button";t.onclick=function(){view(x[0])};tabs.appendChild(t)});
+  if(as==="raqi"){b.appendChild(h("h3",null,"রাকির অ্যাকাউন্ট"));b.appendChild(h("p",null,"ধাপ ১: ইমেইল ও পাসওয়ার্ড দিয়ে অ্যাকাউন্ট খুলুন (আগে খোলা থাকলে \"প্রবেশ\")। ধাপ ২: নিজের রাকির তথ্য দিন। যাচাইয়ের পর আপনি রাকি তালিকায় উঠবেন।"))}
+  else{b.appendChild(h("h3",null,as==="patient"?"রোগীর অ্যাকাউন্ট":"অ্যাকাউন্ট"));b.appendChild(h("p",null,"টেস্ট ও সুন্নাহ পড়তে অ্যাকাউন্ট লাগবে না। অ্যাকাউন্ট থাকলে ফলাফল সেভ থাকবে, বুকিং ও ফেভারিট মিলবে।"))}
+  [["in","প্রবেশ"],["up","নতুন অ্যাকাউন্ট"]].forEach(function(x){var t=h("button",tab===x[0]?"on":"",x[1]);t.type="button";t.onclick=function(){view(x[0],as)};tabs.appendChild(t)});
   b.appendChild(tabs);b.appendChild(body);
   var e=inp("ইমেইল","email","email"),p=inp("পাসওয়ার্ড","password",tab==="up"?"new-password":"current-password");
   if(tab==="up"){
@@ -62,11 +64,11 @@ function view(tab){
       if(!/^01\d{9}$/.test(wa)){m.className="m e";m.textContent="WhatsApp নম্বর সঠিক নয় (১১ অঙ্ক)";return}
       if(!g.value){m.className="m e";m.textContent="লিঙ্গ বাছাই করুন";return}
       if(!ck.checked){m.className="m e";m.textContent="নীতিমালায় সম্মতি দিন";return}
-      run(s,m,function(){return api.signUp({email:e.value.trim(),password:p.value,name:n.value.trim(),whatsapp:wa,gender:g.value}).then(function(){close()})})};
+      run(s,m,function(){return api.signUp({email:e.value.trim(),password:p.value,name:n.value.trim(),whatsapp:wa,gender:g.value}).then(function(){close();if(as==="raqi")goRaqi()})})};
   }else{
     body.appendChild(e);body.appendChild(p);
     var s2=h("button","b","প্রবেশ করুন");s2.type="button";body.appendChild(s2);body.appendChild(m);
-    s2.onclick=function(){run(s2,m,function(){return api.signIn(e.value.trim(),p.value).then(close)})};
+    s2.onclick=function(){run(s2,m,function(){return api.signIn(e.value.trim(),p.value).then(function(){close();if(as==="raqi")goRaqi()})})};
     var r=h("button","l","পাসওয়ার্ড ভুলে গেছি");r.type="button";r.onclick=function(){if(!e.value.trim()){m.className="m e";m.textContent="আগে ইমেইল লিখুন";return}run(r,m,function(){return api.reset(e.value.trim()).then(function(){m.className="m o";m.textContent="রিসেটের লিংক ইমেইলে পাঠানো হয়েছে (স্প্যাম ফোল্ডারও দেখুন)"})})};
     var l=h("button","l","পাসওয়ার্ড ছাড়া, ইমেইলে লিংক পাঠান");l.type="button";l.onclick=function(){if(!e.value.trim()){m.className="m e";m.textContent="আগে ইমেইল লিখুন";return}run(l,m,function(){return api.sendLink(e.value.trim()).then(function(){m.className="m o";m.textContent="প্রবেশের লিংক ইমেইলে পাঠানো হয়েছে। এই ডিভাইসেই লিংকটি খুলুন (স্প্যাম ফোল্ডারও দেখুন)"})})};
     body.appendChild(r);body.appendChild(h("br"));body.appendChild(l);
@@ -86,6 +88,9 @@ function linkFlow(){var q=new URLSearchParams(location.search),code=q.get("oobCo
   var b=sheet(),e=inp("যে ইমেইলে লিংক এসেছে সেটি লিখুন","email","email"),m=h("div","m"),s=h("button","b","নিশ্চিত করুন");s.type="button";
   b.appendChild(h("h3",null,"প্রবেশ নিশ্চিত করুন"));b.appendChild(e);b.appendChild(s);b.appendChild(m);s.onclick=function(){if(e.value.trim())go(e.value.trim())}}
 api.open=view;
+/* হোমের কার্ড: #acc/patient ও #acc/raqi — শিট খোলে, ঠিকানা আবার #home করে দেয় */
+function accHash(){var m=/^#acc\/(patient|raqi)$/.exec(location.hash);if(!m)return;try{history.replaceState(null,"",location.pathname+location.search+"#home")}catch(e){}view("up",m[1])}
+window.addEventListener("hashchange",accHash);setTimeout(accHash,0);
 function boot(){var a=document.getElementById("drAcc");if(a)a.addEventListener("click",function(){var sd=document.getElementById("drClose");try{sd&&sd.click()}catch(e){}view("in")});
   S=ls(K);if(S){after()}linkFlow()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
