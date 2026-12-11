@@ -1095,7 +1095,7 @@ function drShell(){
   return true};
  navs.forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const sc=a.dataset.sec;if(sc){open(false);if((location.hash||"#home")!=="#home"){location.hash="#home";setTimeout(()=>window.__drSec&&window.__drSec(sc),160)}else window.__drSec&&window.__drSec(sc);return}const h=a.getAttribute("href");if(location.hash===h)route();else location.hash=h;open(false)}));
  addEventListener("hashchange",()=>{window.__drSubs.length=0;route()});
- route()}
+ route();document.documentElement.classList.add("dr-go")}
 init();drShell();
 // ---------- অ্যাপের নিজের আপডেট (শুধু ইনস্টল করা APK-তে; ওয়েবে ব্রাউজার নিজেই নতুন করে) ----------
 function drUpdater(){
