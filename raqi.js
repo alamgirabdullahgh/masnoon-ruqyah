@@ -249,7 +249,7 @@ function viewNew(){
   function accUi(){acc.innerHTML="";if(who.value!=="raqi")return;var u=window.MR_AUTH&&window.MR_AUTH.user();
     if(u){notice(acc,"লগইন করা আছে: "+u.email+" — এই অ্যাকাউন্টেই আপনার আবেদন যুক্ত হবে।");return}
     notice(acc,"রাকি হিসেবে আবেদন করতে আগে ইমেইল ও পাসওয়ার্ড দিয়ে সাইন আপ বা লগইন করুন।");
-    acc.appendChild(btn("সাইন আপ / লগইন",function(){if(window.MR_AUTH)window.MR_AUTH.open()},"rq-btn rq-main"))}
+    acc.appendChild(btn("সাইন আপ / লগইন",function(){if(window.MR_AUTH)window.MR_AUTH.open("up","raqi")},"rq-btn rq-main"))}
   who.onchange=accUi;accUi();window.addEventListener("mr-auth",function(){if(acc.isConnected)accUi()});
   var out=el("div");host.appendChild(out);
   var sb=btn("জমা দিন",function(){out.innerHTML="";var au=window.MR_AUTH&&window.MR_AUTH.user();

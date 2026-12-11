@@ -47,6 +47,10 @@ function run(btn,msg,fn){btn.disabled=true;msg.className="m";msg.textContent="�
 function goRaqi(){window.__rqWho="raqi";location.hash="#raqi/new"}
 function view(tab,as){
   var u=api.user();if(u){if(as==="raqi"){close();return goRaqi()}return viewMe(u)}
+  if(!as){var c=sheet();c.appendChild(h("h3",null,"অ্যাকাউন্ট"));c.appendChild(h("p",null,"আপনি কোনটি? বেছে নিন।"));
+    var r1=h("button","b","🧕  রাকি লগইন / সাইন আপ");r1.type="button";r1.onclick=function(){view(tab==="up"?"up":"in","raqi")};c.appendChild(r1);
+    var r2=h("button","b","👤  রোগী লগইন / সাইন আপ");r2.type="button";r2.onclick=function(){view(tab==="up"?"up":"in","patient")};c.appendChild(r2);
+    c.appendChild(h("p",null,"সেলফ টেস্ট ও সুন্নাহ পড়তে কোনো অ্যাকাউন্ট লাগে না।"));return}
   var b=sheet(),tabs=h("div","t"),body=h("div"),m=h("div","m");
   if(as==="raqi"){b.appendChild(h("h3",null,"রাকির অ্যাকাউন্ট"));b.appendChild(h("p",null,"ধাপ ১: ইমেইল ও পাসওয়ার্ড দিয়ে অ্যাকাউন্ট খুলুন (আগে খোলা থাকলে \"প্রবেশ\")। ধাপ ২: নিজের রাকির তথ্য দিন। যাচাইয়ের পর আপনি রাকি তালিকায় উঠবেন।"))}
   else{b.appendChild(h("h3",null,as==="patient"?"রোগীর অ্যাকাউন্ট":"অ্যাকাউন্ট"));b.appendChild(h("p",null,"টেস্ট ও সুন্নাহ পড়তে অ্যাকাউন্ট লাগবে না। অ্যাকাউন্ট থাকলে ফলাফল সেভ থাকবে, বুকিং ও ফেভারিট মিলবে।"))}
@@ -88,9 +92,7 @@ function linkFlow(){var q=new URLSearchParams(location.search),code=q.get("oobCo
   var b=sheet(),e=inp("যে ইমেইলে লিংক এসেছে সেটি লিখুন","email","email"),m=h("div","m"),s=h("button","b","নিশ্চিত করুন");s.type="button";
   b.appendChild(h("h3",null,"প্রবেশ নিশ্চিত করুন"));b.appendChild(e);b.appendChild(s);b.appendChild(m);s.onclick=function(){if(e.value.trim())go(e.value.trim())}}
 api.open=view;
-/* হোমের কার্ড: #acc/patient ও #acc/raqi — শিট খোলে, ঠিকানা আবার #home করে দেয় */
-function accHash(){var m=/^#acc\/(patient|raqi)$/.exec(location.hash);if(!m)return;try{history.replaceState(null,"",location.pathname+location.search+"#home")}catch(e){}view("up",m[1])}
-window.addEventListener("hashchange",accHash);setTimeout(accHash,0);
+
 function boot(){var a=document.getElementById("drAcc");if(a)a.addEventListener("click",function(){var sd=document.getElementById("drClose");try{sd&&sd.click()}catch(e){}view("in")});
   S=ls(K);if(S){after()}linkFlow()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
