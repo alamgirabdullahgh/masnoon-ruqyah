@@ -32,7 +32,7 @@ jobs:
       - name: Prepare web files
         run: |
           mkdir www
-          cp -r index.html app.js boot.js widget.js alarm.js tools.js routine.js mushaf.js raqi.js raqi-config.js selftest.js selftest-data.js selftest.css ruqyah-cards.js ruqyah-cards.css style.css sw.js manifest.webmanifest icons fonts data www/
+          cp -r index.html *.js *.css manifest.webmanifest icons fonts data www/
       - name: Create Android project
         run: |
           npm init -y >/dev/null
