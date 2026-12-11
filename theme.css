@@ -11,7 +11,7 @@
 body{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .dr-ufl{bottom:calc(var(--nav-h) + 14px + env(safe-area-inset-bottom))}
 @media(prefers-color-scheme:dark){#mpHome .mp-b,#mpHub .mp-b{background:var(--card-bg);border-color:var(--border);color:var(--text-main)}#mpHome .mp-b::before,#mpHome .mp-b::after,#mpHub .mp-b::before,#mpHub .mp-b::after{display:none}}
-#mpHome .mp-g .mp-b,#mpHub .mp-g .mp-b{aspect-ratio:1/1.34}
+#mpHub .mp-g .mp-b{aspect-ratio:1/1.34}#mpHome .mp-g .mp-b{aspect-ratio:1/1.005}
 /* লোডিং চাকা */
 .am-load::before{content:"";display:block;width:34px;height:34px;margin:0 auto 10px;border-radius:50%;border:3px solid var(--primary-light);border-top-color:var(--primary);animation:mr-spin .8s linear infinite}
 @keyframes mr-spin{to{transform:rotate(360deg)}}
