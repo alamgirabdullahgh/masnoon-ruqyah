@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - backend/firestore.rules
+      - backend/admins.txt
       - tools/firebase/**
       - .github/workflows/firebase.yml
 jobs:
