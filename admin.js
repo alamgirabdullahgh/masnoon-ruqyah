@@ -59,13 +59,13 @@ function tabApply(){loading();Promise.all([list("raqi_submissions"),list("raqis"
   if(!pend.length)BODY.appendChild(msgBox("কোনো নতুন আবেদন নেই।"));
   pend.forEach(function(s){var c=h("div","adm-card");c.appendChild(h("h4",null,s.name||"(নাম নেই)"));
     kv(c,"জমার সময়",when(s.created_at));kv(c,"বিভাগ/জেলা",[s.division,s.district].filter(Boolean).join(", "));kv(c,"উপজেলা/এলাকা",[s.upazila,s.area].filter(Boolean).join(", "));
-    kv(c,"ঠিকানা",s.address);kv(c,"সময়",s.chamber_time);kv(c,"ফোন",s.phone);kv(c,"পরিচিতি",s.bio);kv(c,"সেবা",s.services);kv(c,"নারী রাকি",s.female);kv(c,"কে জমা দিল",s.submitted_by);
+    kv(c,"ঠিকানা",s.address);kv(c,"সময়",s.chamber_time);kv(c,"ফোন",s.phone);kv(c,"পরিচিতি",s.bio);kv(c,"সেবা",s.services);kv(c,"নারী রাকি",s.female);kv(c,"কে জমা দিল",/^raqi:/.test(s.submitted_by||"")?"রাকি নিজে (অ্যাকাউন্টসহ, UID: "+s.submitted_by.slice(5)+")":s.submitted_by);
     var act=h("div","adm-act"),code=h("input","adm-in");code.value=nextCode(raqis);code.size=10;code.setAttribute("aria-label","রাকি কোড");act.appendChild(code);
     act.appendChild(btn("✔ অনুমোদন",function(){var cd=code.value.trim();if(!/^[A-Za-z0-9-]{3,20}$/.test(cd)){alert("কোড ইংরেজি অক্ষর, সংখ্যা ও - দিয়ে ৩–২০ অক্ষরের হতে হবে");return}
       if(raqis.some(function(r){return r.code===cd})){alert("এই কোড আগেই আছে");return}
       if(!confirm(s.name+" কে তালিকায় যোগ করবেন? কোড: "+cd))return;
       var o={code:cd,name:s.name,premium:false,female:!!s.female,services:s.services||[]};["division","district","upazila","area","address","chamber_time","bio"].forEach(function(k){if(s[k])o[k]=s[k]});
-      return guard(this,function(){return create("raqis",cd,o).then(function(){return patch("raqi_submissions",s._id,{status:"approved",raqi_code:cd})}).then(tabApply)})},"ok"));
+      return guard(this,function(){return create("raqis",cd,o).then(function(){return patch("raqi_submissions",s._id,{status:"approved",raqi_code:cd})}).then(function(){var m=/^raqi:(.+)$/.exec(s.submitted_by||"");return m?patch("users",m[1],{role:"practitioner"}).catch(function(){}):null}).then(tabApply)})},"ok"));
     act.appendChild(btn("✖ বাতিল",function(){if(!confirm("আবেদন বাতিল করবেন?"))return;return guard(this,function(){return patch("raqi_submissions",s._id,{status:"rejected"}).then(tabApply)})},"no"));
     c.appendChild(act);BODY.appendChild(c)});
   if(done.length){BODY.appendChild(msgBox("আগের সিদ্ধান্ত: "+done.length+" টি"));done.slice(0,30).forEach(function(s){var c=h("div","adm-card");c.appendChild(h("h4",null,(s.name||"")+" — "+(s.status==="approved"?"অনুমোদিত "+(s.raqi_code||""):"বাতিল")));kv(c,"জমার সময়",when(s.created_at));BODY.appendChild(c)})}

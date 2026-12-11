@@ -244,11 +244,18 @@ function viewNew(){
   [["আপনি কে",who],["রাকির নাম *",nm],["বিভাগ *",dd.dv],["জেলা *",dd.ds],["উপজেলা",up],["এলাকা",ar],["চেম্বার",ad],["সময়",tm],["ফোন",ph],["পরিচয়",bio]].forEach(function(f){host.appendChild(field(f[0],f[1]))});
   var cb={},sv=el("div","rq-chips");SERV.forEach(function(s){var b=btn(s[1],function(){cb[s[0]]=!cb[s[0]];b.classList.toggle("on",!!cb[s[0]])},"rq-chip");sv.appendChild(b)});
   var fm=btn("নারী রাকি",function(){fm.classList.toggle("on")},"rq-chip");sv.appendChild(fm);host.appendChild(field("সেবা",sv));
+  var acc=el("div");var wf=who.parentNode;if(wf&&wf.parentNode===host)host.insertBefore(acc,wf.nextSibling);else host.appendChild(acc);
+  function accUi(){acc.innerHTML="";if(who.value!=="raqi")return;var u=window.MR_AUTH&&window.MR_AUTH.user();
+    if(u){notice(acc,"লগইন করা আছে: "+u.email+" — এই অ্যাকাউন্টেই আপনার আবেদন যুক্ত হবে।");return}
+    notice(acc,"রাকি হিসেবে আবেদন করতে আগে ইমেইল ও পাসওয়ার্ড দিয়ে সাইন আপ বা লগইন করুন।");
+    acc.appendChild(btn("সাইন আপ / লগইন",function(){if(window.MR_AUTH)window.MR_AUTH.open()},"rq-btn rq-main"))}
+  who.onchange=accUi;accUi();window.addEventListener("mr-auth",function(){if(acc.isConnected)accUi()});
   var out=el("div");host.appendChild(out);
-  var sb=btn("জমা দিন",function(){out.innerHTML="";
+  var sb=btn("জমা দিন",function(){out.innerHTML="";var au=window.MR_AUTH&&window.MR_AUTH.user();
+    if(who.value==="raqi"&&!au){notice(out,"আগে সাইন আপ বা লগইন করুন (উপরের বাটন)","rq-err");return}
     if(nm.value.trim().length<2){notice(out,"রাকির নাম লিখুন","rq-err");return}if(!dd.ds.value){notice(out,"জেলা বাছুন","rq-err");return}
     sb.disabled=true;sb.textContent="পাঠানো হচ্ছে…";
-    rpc("submit_raqi",{p_name:nm.value.trim(),p_district:dd.ds.value,p_division:dd.dv.value||DIV.filter(function(d){return d[1].some(function(z){return z[0]===dd.ds.value})})[0][0],p_upazila:up.value.trim(),p_area:ar.value.trim(),p_address:ad.value.trim(),p_chamber_time:tm.value.trim(),p_phone:normPhone(ph.value),p_services:Object.keys(cb).filter(function(k){return cb[k]}),p_female:fm.classList.contains("on"),p_bio:bio.value.trim(),p_by:who.value})
+    rpc("submit_raqi",{p_name:nm.value.trim(),p_district:dd.ds.value,p_division:dd.dv.value||DIV.filter(function(d){return d[1].some(function(z){return z[0]===dd.ds.value})})[0][0],p_upazila:up.value.trim(),p_area:ar.value.trim(),p_address:ad.value.trim(),p_chamber_time:tm.value.trim(),p_phone:normPhone(ph.value),p_services:Object.keys(cb).filter(function(k){return cb[k]}),p_female:fm.classList.contains("on"),p_bio:bio.value.trim(),p_by:(who.value==="raqi"&&au)?"raqi:"+au.uid:who.value})
      .then(function(){host.innerHTML="";head(host,"ধন্যবাদ","রাকির তথ্য জমা হয়েছে। আমরা যাচাই করে তালিকায় যুক্ত করব, ইনশাআল্লাহ।");host.appendChild(btn("← তালিকায় ফিরুন",function(){go("#raqi")}))})
      .catch(function(e){notice(out,msg(e),"rq-err");sb.disabled=false;sb.textContent="জমা দিন"})},"rq-btn rq-main");host.appendChild(sb);
 }
