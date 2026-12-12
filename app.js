@@ -941,13 +941,13 @@ window.__drQIdx=function(kind,sub){
  if(mush&&!T){W.appendChild(el("div","rs-info","মুসহাফ লোড হচ্ছে… একটু পরে আবার খুলুন"));H.appendChild(W);return}
  /* সূচি: আলাদা পুরো পর্দায়, এক সারিতে দুটো (বাঁয়ে ১, ডানে ২) */
  if(sub){
-  const card=(n,ar,mean,name,info,fn)=>{const r=el("button","qc");r.type="button";r.append(el("i",null,bn2(n)));if(ar){const a=el("span","qc-ar",ar);a.lang="ar";a.dir="rtl";r.append(a)}if(name)r.append(el("b",null,name));if(info)r.append(el("small",null,info));r.append(el("em",null,mean));r.onclick=fn;return r};
+  const card=(n,name,isAr,info,fn)=>{const r=el("button","qc");r.type="button";const b=el("b",isAr?"qc-ar":null,name);if(isAr){b.lang="ar";b.dir="rtl"}r.append(el("i",null,bn2(n)),b);if(info)r.append(el("small",null,info));r.onclick=fn;return r};
   const grid=el("div","qg");
-  if(sub==="para"){for(let j=1;j<=30&&T;j++){const pg=T.JST[j-1],[s,a]=JAY[j-1];grid.appendChild(card(j,T.JN[j-1],"সূরা "+SBN[s-1],"",mush?"পৃ. "+bn2(pg+1):"",()=>goTo(s,pg,a)))}W.appendChild(grid)}
+  if(sub==="para"){for(let j=1;j<=30&&T;j++){const pg=T.JST[j-1],[s,a]=JAY[j-1];grid.appendChild(card(j,T.JN[j-1],true,mush?"পৃ. "+bn2(pg+1):"",()=>goTo(s,pg,a)))}W.appendChild(grid)}
   else{const f=document.createElement("input");f.className="dr-find";f.type="search";f.placeholder="সূরার নাম বা নম্বর লিখে খুঁজুন";f.autocomplete="off";W.append(f,grid);
    const draw=()=>{const q=f.value.trim().replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)),qa=nz(q),qb=fb(q);grid.innerHTML="";let c=0;
     SBN.forEach((n,i)=>{if(q&&!(String(i+1)===q||(qa&&nz(SN[i]).includes(qa))||(/[ঀ-৿]/.test(q)&&(fb(n).includes(qb)||fb(SMN[i]).includes(qb)))))return;c++;
-     grid.appendChild(card(i+1,T?T.SV[i+1]:SN[i],SMN[i],n,mush?"পৃ. "+bn2(pgOf(i+1)+1):"",()=>goTo(i+1,pgOf(i+1))))});
+     grid.appendChild(card(i+1,n,false,mush?"পৃ. "+bn2(pgOf(i+1)+1):"",()=>goTo(i+1,pgOf(i+1))))});
     if(!c)grid.appendChild(el("div","rs-info","কোনো সূরা পাওয়া যায়নি"))};f.oninput=draw;draw()}
   H.appendChild(W);return}
  /* পুনরায় শুরু (রিজিউম) */
