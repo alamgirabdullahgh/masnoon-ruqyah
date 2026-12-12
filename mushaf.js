@@ -263,7 +263,7 @@
   var rz;window.addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){if(box&&!box.hidden)fit(box.querySelector(".mq-cur"))},120)});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(box&&!box.hidden)fit(box.querySelector(".mq-cur"))});
  }
- window.__mqT={HS:HS,JST:JST,TOT:TOT,hsur:hsur,juz:juz};window.__mqStop=function(){stopAud()};
+ window.__mqT={SST:[1,2,50,77,106,128,151,177,187,208,221,235,249,255,261,267,282,293,305,312,322,331,342,350,359,366,376,385,396,404,411,415,418,428,434,440,445,452,458,467,477,483,489,495,498,502,506,511,515,518,520,523,526,528,531,534,537,542,545,549,551,553,554,556,558,560,562,564,567,569,571,573,576,578,580,582,584,586,587,589,590,591,592,594,595,596,597,597,598,600,600,601,602,602,603,603,604,604,605,605,606,606,607,607,607,608,608,608,608,609,609,609,610,610],SV:SV,JN:JN,HS:HS,JST:JST,TOT:TOT,hsur:hsur,juz:juz};window.__mqStop=function(){stopAud()};
  window.__drMushaf=function(sub){document.body.classList.add("mq-fs");init();if(!box)return;var n=parseInt(sub,10);if(n)PG=Math.max(1,Math.min(TOT,n));else{try{PG=+localStorage.getItem("mq-pg")||PG}catch(e){}}draw()};
  var m=/^#mushaf(?:\/(\d+))?/.exec(location.hash||"");if(m&&m[1])window.__drMushaf(m[1]);
 })();

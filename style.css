@@ -790,3 +790,11 @@ body{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .hj li.hj-today,.hj-res{background:#fff6d2;border-color:#b8923a}
 .hj-res.hj-bad{background:#fdecec;border-color:#9b1c1c;color:#9b1c1c;font-weight:700}
 .hj p{text-align:center;font-size:13px}
+
+/* কুরআন সূচি: দুই কলাম */
+.qg{display:grid;grid-template-columns:1fr 1fr;gap:10px;direction:ltr}.qg>.rs-info{grid-column:1/-1}
+.qc{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:10px 6px 12px;background:var(--card-bg);border:1px solid var(--border-light);border-radius:14px;box-shadow:var(--shadow-card);font:inherit;color:var(--text-main);text-align:center;cursor:pointer}
+.qc i{align-self:flex-start;min-width:26px;height:26px;border-radius:13px;background:var(--primary);color:#fff;font-style:normal;font-size:12px;font-weight:700;line-height:26px}
+.qc-ar{font-family:"IndoPak Waqf Lazim","Scheherazade New",serif;font-size:24px;line-height:2;margin-top:-14px;color:var(--primary);white-space:nowrap;max-width:100%}
+.qc em{font-style:normal;font-size:12px;opacity:.75;line-height:1.35}
+.qc b{font-size:15px}.qc small{font-size:11.5px;opacity:.7}

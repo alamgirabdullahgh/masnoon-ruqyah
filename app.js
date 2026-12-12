@@ -927,37 +927,42 @@ function surahList(body,mode){
    const r=el("div","dr-sl"),no=el("div","dr-no"),t=el("div","dr-sn");no.appendChild(el("span",null,bn2(i+1)));t.append(el("b",null,n),el("small",null,bn2(AC[i])+" আয়াত"));r.append(no,t,el("div","dr-sa",SN[i]));r.onclick=()=>{location.hash="#read/"+mode+"/"+(i+1)};list.appendChild(r)});
   if(!c)list.appendChild(el("div","rs-info","কোনো সূরা পাওয়া যায়নি"))};
  f.oninput=draw;draw()}
-window.__drQIdx=function(kind){
+/* সূরার নামের বাংলা অর্থ (উৎস: quran-json, CC-BY-4.0) ও প্রতিটি পারার প্রথম সূরা:আয়াত */
+const SMN=["সূচনা","বকনা-বাছুর","ইমরানের পরিবার","নারী","খাদ্য পরিবেশিত টেবিল","গৃহপালিত পশু","উচু স্থান","যুদ্ধ-লব্ধ ধনসম্পদ","অনুশোচনা","নবী ইউনুস","নবী হুদ","নবী ইউসুফ","বজ্রপাত","নবী ইবরাহীম","পাথুরে পাহাড়","মৌমাছি","ইহুদি জাতি","গুহা","মারইয়াম (ঈসা নবীর মা)","ত়া হা","নবীগণ","হ়াজ্জ","বিশ্বাসী","আলো","মানদণ্ড","কবি","পিঁপড়া","কাহিনি","মাকড়শা","রোমান জাতি","এক জ্ঞানী ব্যাক্তি","সিজদা","জোট","রানী সাবা/শেবা","আদি স্রষ্টা","ইয়াসীন","সারিবদ্ধভাবে দাঁড়ানো","আরবি বর্ণ সাদ","দলবদ্ধ জনতা","ক্ষমাকারী","সুস্পষ্ট বিবরণ","পরামর্শ","সোনাদানা","ধোঁয়া","নতজানু","বালুর পাহাড়","নবী মুহাম্মদ","বিজয়","আবাস","কাফ","বিক্ষেপকারী বাতাস","পাহাড়","তারা","চাঁদ","পরম করুণাময়","নিশ্চিত ঘটনা","লোহা","অনুযোগকারিণী","সমাবেশ","নারী, যাকে পরীক্ষা করা হবে","সারিবদ্ধ সৈন্যদল","সম্মেলন/শুক্রবার","ভণ্ড বিশ্বাসী","মোহ অপসারণ","তালাক","নিষিদ্ধকরণ","সার্বভৌম কর্তৃত্ব","কলম","নিশ্চিত সত্য","উন্নয়নের সোপান","নবী নূহ","জিন সম্প্রদায়","বস্ত্রাচ্ছাদনকারী","পোশাক পরিহিত","পুনরুত্থান","মানবজাতি","প্রেরিত পুরুষ","মহাসংবাদ","প্রচেষ্টাকারী","সে ভ্রু কুঁচকালো","অন্ধকারাচ্ছন্ন","বিদীর্ণ করা","প্রতারণা করা","খণ্ড-বিখণ্ডকরণ","নক্ষত্রপুঞ্জ","রাতের আগন্তুক","সর্বোন্নত","বিহ্বলকর ঘটনা","ভোরবেলা","নগর","সূর্য","রাত","পূর্বাহ্নের সুর্যকিরণ","বক্ষ প্রশস্তকরণ","ডুমুর","রক্তপিণ্ড","মহিমান্বিত","প্রমাণ","ভূমিকম্প","অভিযানকারী","মহাসংকট","প্রাচুর্যের প্রতিযোগিতা","সময়","পরনিন্দাকারী","হাতি","কুরাইশ গোত্র","সাহায্য সহায়তা","কাউসার/প্রাচুর্য","অবিশ্বাসী","সাহায্য","খেজুরের পাকানো (রশি)","আন্তরিকতা","নিশিভোর","মানুষ জাতি"];
+const JAY="1:1,2:142,2:253,3:92,4:24,4:148,5:83,6:111,7:88,8:41,9:94,11:6,12:53,15:2,17:1,18:75,21:1,23:1,25:21,27:60,29:45,33:31,36:22,39:32,41:47,46:1,51:31,58:1,67:1,78:1".split(",").map(x=>x.split(":").map(Number));
+window.__drQIdx=function(kind,sub){
  const H=$("mpQIdx");if(!H)return;H.innerHTML="";const T=window.__mqT,mush=kind==="mushaf";
- const pgOf=s=>{let p=1;if(T)for(const h of T.HS){if(h[1]<=s)p=h[0];else break}return p};
- const goTo=(s,p)=>{location.hash=mush?"#mushaf/"+p:"#read/arbn/"+s};
+ const pgOf=s=>T?T.SST[s-1]:1;
+ const goTo=(s,p,a)=>{location.hash=mush?"#mushaf/"+p:"#read/arbn/"+s+(a>1?"/"+a:"")},base=mush?"#mushaf/":"#read/arbn/";
  const ago=t=>{t=+t;if(!t)return"";const m=Math.floor((Date.now()-t)/6e4);if(m<1)return" · এইমাত্র";if(m<60)return" · "+bn2(m)+" মিনিট আগে";const h=Math.floor(m/60);if(h<24)return" · "+bn2(h)+" ঘণ্টা আগে";return" · "+bn2(Math.floor(h/24))+" দিন আগে"};
- const W=el("div","qi"),hd=el("div","qi-h");hd.append(el("b",null,"আল-কুরআনুল কারীম"),el("small",null,mush?"১৫ লাইনের হাফিজি কুরআন":"আরবি ও বাংলা অর্থসহ কুরআন"));W.appendChild(hd);
+ const W=el("div","qi"),hd=el("div","qi-h");
+ if(sub)hd.append(el("b",null,sub==="para"?"পারা সূচি":"সূরা সূচি"));else hd.append(el("b",null,"আল-কুরআনুল কারীম"),el("small",null,mush?"১৫ লাইনের হাফিজি কুরআন":"আরবি ও বাংলা অর্থসহ কুরআন"));W.appendChild(hd);
  const row=(ic,t,sub,fn,badge,cls)=>{const r=el("button","qi-r"+(cls?" "+cls:""));r.type="button";const i=el("i",null,ic);if(badge)i.appendChild(el("em",null,bn2(badge)));const d=el("span","qi-t");d.appendChild(el("b",null,t));if(sub)d.appendChild(el("small",null,sub));r.append(i,d);r.onclick=fn;return r};
  if(mush&&!T){W.appendChild(el("div","rs-info","মুসহাফ লোড হচ্ছে… একটু পরে আবার খুলুন"));H.appendChild(W);return}
+ /* সূচি: আলাদা পুরো পর্দায়, এক সারিতে দুটো (বাঁয়ে ১, ডানে ২) */
+ if(sub){
+  const card=(n,ar,mean,name,info,fn)=>{const r=el("button","qc");r.type="button";r.append(el("i",null,bn2(n)));if(ar){const a=el("span","qc-ar",ar);a.lang="ar";a.dir="rtl";r.append(a)}if(mean)r.append(el("em",null,mean));r.append(el("b",null,name),el("small",null,info));r.onclick=fn;return r};
+  const grid=el("div","qg");
+  if(sub==="para"){for(let j=1;j<=30&&T;j++){const pg=T.JST[j-1],[s,a]=JAY[j-1];grid.appendChild(card(j,T.JN[j-1],"","পারা "+bn2(j),(mush?"পৃষ্ঠা "+bn2(pg+1)+" · ":"")+"সূরা "+SBN[s-1],()=>goTo(s,pg,a)))}W.appendChild(grid)}
+  else{const f=document.createElement("input");f.className="dr-find";f.type="search";f.placeholder="সূরার নাম বা নম্বর লিখে খুঁজুন";f.autocomplete="off";W.append(f,grid);
+   const draw=()=>{const q=f.value.trim().replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)),qa=nz(q),qb=fb(q);grid.innerHTML="";let c=0;
+    SBN.forEach((n,i)=>{if(q&&!(String(i+1)===q||(qa&&nz(SN[i]).includes(qa))||(/[ঀ-৿]/.test(q)&&(fb(n).includes(qb)||fb(SMN[i]).includes(qb)))))return;c++;
+     grid.appendChild(card(i+1,T?T.SV[i+1]:SN[i],SMN[i],n,bn2(AC[i])+" আয়াত"+(mush?" · পৃষ্ঠা "+bn2(pgOf(i+1)+1):""),()=>goTo(i+1,pgOf(i+1))))});
+    if(!c)grid.appendChild(el("div","rs-info","কোনো সূরা পাওয়া যায়নি"))};f.oninput=draw;draw()}
+  H.appendChild(W);return}
  /* পুনরায় শুরু (রিজিউম) */
  if(mush){const pg=+lsGet("mq-pg","0");if(pg>=1&&pg<=T.TOT)W.appendChild(row("📖","পুনরায় শুরু করুন","পারা "+bn2(T.juz(pg))+" · পৃষ্ঠা "+bn2(pg+1)+" · সূরা "+SBN[T.hsur(pg)-1]+ago(lsGet("mq-pgt","0")),()=>goTo(0,pg),0,"hi"));
   const bm=+lsGet("mq-bm","0");if(bm>=1)W.appendChild(row("🔖","বুকমার্ক","পৃষ্ঠা "+bn2(bm+1)+" · সূরা "+SBN[T.hsur(bm)-1],()=>goTo(0,bm)))}
  else{const last=+lsGet("drLast","0");if(last>=1&&last<=114)W.appendChild(row("📖","পুনরায় শুরু করুন","সূরা "+SBN[last-1]+ago(lsGet("drLastT","0")),()=>goTo(last,0),0,"hi"))}
- /* পারা ও সূরা সূচি (ভাঁজ হয়) */
- const pBox=el("div","qi-l"),sBox=el("div","qi-l");pBox.hidden=sBox.hidden=true;
- const fold=(a,b)=>{b.hidden=true;a.hidden=!a.hidden};
- W.appendChild(row("☰","পারা সূচি","৩০টি পারা থেকে বেছে নিন",()=>fold(pBox,sBox),30));W.appendChild(pBox);
- W.appendChild(row("☰","সূরা সূচি","১১৪টি সূরা থেকে বেছে নিন",()=>{fold(sBox,pBox);if(!sBox.hidden){const f=sBox.querySelector("input");f&&f.focus()}},114));W.appendChild(sBox);
- for(let j=1;j<=30;j++){const pg=T?T.JST[j-1]:1,s=T?T.hsur(pg):1;if(!T&&mush)break;
-  const r=el("div","dr-sl"),no=el("div","dr-no"),t=el("div","dr-sn");no.appendChild(el("span",null,bn2(j)));t.append(el("b",null,"পারা "+bn2(j)),el("small",null,(mush?"পৃষ্ঠা "+bn2(pg+1)+" · ":"")+"সূরা "+SBN[s-1]+" থেকে"));r.append(no,t);r.onclick=()=>goTo(s,pg);pBox.appendChild(r)}
- const f=document.createElement("input");f.className="dr-find";f.type="search";f.placeholder="সূরার নাম বা নম্বর লিখে খুঁজুন";f.autocomplete="off";sBox.appendChild(f);const sl=el("div");sBox.appendChild(sl);
- const draw=()=>{const q=f.value.trim().replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)),qa=nz(q),qb=fb(q);sl.innerHTML="";let c=0;
-  SBN.forEach((n,i)=>{if(q&&!(String(i+1)===q||(qa&&nz(SN[i]).includes(qa))||(/[ঀ-৿]/.test(q)&&fb(n).includes(qb))))return;c++;
-   const r=el("div","dr-sl"),no=el("div","dr-no"),t=el("div","dr-sn");no.appendChild(el("span",null,bn2(i+1)));t.append(el("b",null,n),el("small",null,bn2(AC[i])+" আয়াত"+(mush?" · পৃষ্ঠা "+bn2(pgOf(i+1)+1):"")));r.append(no,t,el("div","dr-sa",SN[i]));r.onclick=()=>goTo(i+1,pgOf(i+1));sl.appendChild(r)});
-  if(!c)sl.appendChild(el("div","rs-info","কোনো সূরা পাওয়া যায়নি"))};f.oninput=draw;draw();
+ W.appendChild(row("☰","পারা সূচি","৩০টি পারা থেকে বেছে নিন",()=>{location.hash=base+"para"},30));
+ W.appendChild(row("☰","সূরা সূচি","১১৪টি সূরা থেকে বেছে নিন",()=>{location.hash=base+"sura"},114));
  /* পৃষ্ঠা নম্বরে যান (১৫ লাইন) */
  if(mush){const g=el("div","qi-r qi-go"),i=el("i",null,"📄"),t=el("span","qi-t");t.append(el("b",null,"পৃষ্ঠা নম্বরে যান"),el("small",null,"২ থেকে "+bn2(T.TOT+1)));
   const inp=document.createElement("input");inp.type="text";inp.inputMode="numeric";inp.className="qi-pn";inp.setAttribute("aria-label","পৃষ্ঠা নম্বর");const b=el("button","qi-gb","যান");b.type="button";
   const go=()=>{const v=parseInt(inp.value.replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)),10);if(v>=2&&v<=T.TOT+1)goTo(0,v-1);else inp.focus()};b.onclick=go;inp.onkeydown=e=>{if(e.key==="Enter")go()};
   g.append(i,t,inp,b);W.appendChild(g)}
  H.appendChild(W)};
-async function surahView(body,mode,s,g){
+async function surahView(body,mode,s,g,go){
  const N=AC[s-1];(lsSet("drLast",String(s),lsSet("drLastT",String(Date.now()))));SELV.clear();selChange();CURT=null;
  const hero=el("div","dr-hero");hero.append(el("span","ar",SN[s-1]),el("b",null,"সূরা "+SBN[s-1]),el("small",null,"সূরা নং "+bn2(s)+" · মোট "+bn2(N)+" আয়াত"));body.appendChild(hero);
  // আয়াত নম্বরে লাফ
@@ -998,11 +1003,12 @@ async function surahView(body,mode,s,g){
  if("IntersectionObserver"in window){io=new IntersectionObserver(es=>{if(g!==RG){io.disconnect();return}if(es[es.length-1].isIntersecting)add()},{rootMargin:"700px 0px"});io.observe(more)}
  add();
  const jump=()=>{const n=Math.round(+ji.value);if(!n||n<1||n>N)return alert("১ থেকে "+bn2(N)+"-এর মধ্যে আয়াত নম্বর দিন");add(n);const e=$("ay-"+n);e&&e.scrollIntoView({behavior:"smooth",block:"start"})};
+ if(go>1&&go<=N){add(go);const e=$("ay-"+go);e&&e.scrollIntoView({block:"start"})}
  jb.onclick=jump;ji.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();jump()}};
  const en=el("div","dr-end-nav"),pv=el("button",null,"‹ আগের সূরা"),nx=el("button",null,"পরের সূরা ›");pv.type=nx.type="button";pv.disabled=s<=1;nx.disabled=s>=114;
  pv.onclick=()=>{location.hash="#read/"+mode+"/"+(s-1)};nx.onclick=()=>{location.hash="#read/"+mode+"/"+(s+1)};en.append(pv,nx);body.appendChild(en)}
 let RG=0;
-function renderReader(mode,s){const g=++RG,rd=$("drReader");GEN++;rd.innerHTML="";rd.appendChild(readerTop(mode,s));const body=el("div","dr-rbody");rd.appendChild(body);if(!s)surahList(body,mode);else surahView(body,mode,s,g)}
+function renderReader(mode,s,a){const g=++RG,rd=$("drReader");GEN++;rd.innerHTML="";rd.appendChild(readerTop(mode,s));const body=el("div","dr-rbody");rd.appendChild(body);if(!s)surahList(body,mode);else surahView(body,mode,s,g,a)}
 function drShell(){
  setFs(+lsGet("drFs","26")||26);
  const side=$("drSide"),scrim=$("drScrim"),menu=$("drMenu"),box=$("rsBox"),rd=$("drReader");
@@ -1071,14 +1077,14 @@ function drShell(){
   else if(p[0]==="selftest"&&st){key="selftest";box.hidden=true;rd.hidden=true;st.hidden=false;window.__mpSelfTest&&window.__mpSelfTest(p[1],p[2]);window.scrollTo(0,0)}
   else if(p[0]==="raqi"&&rq){key="raqi";box.hidden=true;rd.hidden=true;rq.hidden=false;window.__mpRaqi&&window.__mpRaqi(p[1],p[2]);window.scrollTo(0,0)}
   else if(p[0]==="diag"&&hm){key="diag";box.hidden=true;rd.hidden=true;hm.hidden=false;window.__drHome&&window.__drHome();window.scrollTo(0,0)}
-  else if(p[0]==="mushaf"&&!p[1]&&qi){key="mushaf";box.hidden=true;rd.hidden=true;mf.hidden=true;qi.hidden=false;document.body.classList.remove("mq-fs");window.__mqStop&&window.__mqStop();window.__drQIdx("mushaf");window.scrollTo(0,0)}
-  else if(p[0]==="read"&&p[1]==="arbn"&&!p[2]&&qi){key="read/arbn";box.hidden=true;rd.hidden=true;qi.hidden=false;window.__drQIdx("arbn");window.scrollTo(0,0)}
+  else if(p[0]==="mushaf"&&(!p[1]||p[1]==="para"||p[1]==="sura")&&qi){key="mushaf";box.hidden=true;rd.hidden=true;mf.hidden=true;qi.hidden=false;document.body.classList.remove("mq-fs");window.__mqStop&&window.__mqStop();window.__drQIdx("mushaf",p[1]);window.scrollTo(0,0)}
+  else if(p[0]==="read"&&p[1]==="arbn"&&(!p[2]||p[2]==="para"||p[2]==="sura")&&qi){key="read/arbn";box.hidden=true;rd.hidden=true;qi.hidden=false;window.__drQIdx("arbn",p[2]);window.scrollTo(0,0)}
   else if(p[0]==="mushaf"&&mf){key="mushaf";box.hidden=true;rd.hidden=true;mf.hidden=false;window.__drMushaf&&window.__drMushaf(p[1]);window.scrollTo(0,0)}
   else if(p[0]==="amol"){key="amol";rd.hidden=true;box.hidden=false;RG++;window.scrollTo(0,0);setTimeout(()=>window.__drTreat&&window.__drTreat(),30)}
   else if((p[0]==="quran"||p[0]==="qibla"||p[0]==="tasbih")&&tl){key=p[0];box.hidden=true;rd.hidden=true;tl.hidden=false;window.__drTool&&window.__drTool(p[0]);window.scrollTo(0,0)}
   else if(p[0]==="routine"&&rt){key="routine";box.hidden=true;rd.hidden=true;rt.hidden=false;window.__drRoutine&&window.__drRoutine(p[1]);window.scrollTo(0,0)}
   else if(p[0]==="alarm"&&al){key="alarm";box.hidden=true;rd.hidden=true;al.hidden=false;window.DRALARM&&DRALARM.show();window.scrollTo(0,0)}
-  else if(p[0]==="read"&&RMODES.some(m=>m[0]===p[1])){key="read/"+p[1];const s=+p[2]||0;box.hidden=true;rd.hidden=false;renderReader(p[1],s>=1&&s<=114?s:0);window.scrollTo(0,0)}
+  else if(p[0]==="read"&&RMODES.some(m=>m[0]===p[1])){key="read/"+p[1];const s=+p[2]||0;box.hidden=true;rd.hidden=false;renderReader(p[1],s>=1&&s<=114?s:0,+p[3]||0);window.scrollTo(0,0)}
   else{rd.hidden=true;box.hidden=false;RG++;if(p[0]==="topics"){key="topics";SHOWT&&SHOWT(true);window.scrollTo(0,0)}else if(prev.startsWith("read/")||prev===""||prev==="home"||prev==="alarm"||prev==="routine"||prev==="mushaf")window.scrollTo(0,0)}
   prev=key;lastH=h;{const bk=$("drBackRow");if(bk)bk.hidden=key==="home";window.__drNav=(window.__drNav||0)+1}{const sh=key==="home"?"":"none";["drTimeCard","drSbox"].forEach(i=>{const x=$(i);if(x)x.style.display=sh})}navs.forEach(a=>a.classList.toggle("on",a.dataset.nav===key))};
  window.__drSubs=[];
