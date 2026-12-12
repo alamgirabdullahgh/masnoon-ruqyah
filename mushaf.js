@@ -9,13 +9,18 @@
  PA=null,PAP=null,AU=null,AK=null,SP=1,RP1=false,AUTO=false,
  box=null,PG=1,BM=0,TK=0,CH={},FONT=null,RM=false;
  var bn=function(n){return String(n).replace(/\d/g,function(d){return BD[d]})},ad=function(n){return String(n).replace(/\d/g,function(d){return AD[d]})};
+ var UD="۰۱۲۳۴۵۶۷۸۹",ur=function(n){return String(n).replace(/\d/g,function(d){return UD[d]})};
+ var SO=[5,87,89,92,112,55,39,88,113,51,52,53,96,72,54,70,50,69,44,45,73,103,74,102,42,47,48,49,85,84,57,75,90,58,43,41,56,38,59,60,61,62,63,64,65,66,95,111,106,34,67,76,23,37,97,46,94,105,101,91,109,110,104,108,99,107,77,2,78,79,71,40,3,4,31,98,33,80,81,24,7,82,86,83,27,36,8,68,10,35,26,9,11,12,28,1,25,100,93,14,30,16,13,32,19,29,17,15,18,114,6,22,20,21],SR=[1,40,20,24,16,20,24,10,16,11,10,12,6,7,6,16,12,12,6,8,7,10,6,9,6,11,7,8,7,6,3,3,9,6,5,5,5,5,8,9,6,5,7,3,4,4,4,4,2,3,3,2,3,3,3,3,4,3,3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],SM="100001100111011111111010111111110111111111111100011111010000000000111111111011111111111111111111100111111111101111";
+ var SV={3:"اٰلِ عِمْرٰنَ"};
+ var JN="الٓمّٓ|سَیَقُوْلُ|تِلْكَ الرُّسُلُ|لَنْ تَنَالُوا|وَالْمُحْصَنٰتُ|لَا یُحِبُّ اللّٰهُ|وَاِذَا سَمِعُوْا|وَلَوْ اَنَّنَا|قَالَ الْمَلَاُ|وَاعْلَمُوْا|یَعْتَذِرُوْنَ|وَمَا مِنْ دَآبَّةٍ|وَمَاۤ اُبَرِّئُ|رُبَمَا|سُبْحٰنَ الَّذِیْ|قَالَ اَلَمْ|اِقْتَرَبَ|قَدْ اَفْلَحَ|وَقَالَ الَّذِیْنَ|اَمَّنْ خَلَقَ|اُتْلُ مَاۤ اُوْحِیَ|وَمَنْ یَّقْنُتْ|وَمَالِیَ|فَمَنْ اَظْلَمُ|اِلَیْهِ یُرَدُّ|حٰمٓ|قَالَ فَمَا خَطْبُكُمْ|قَدْ سَمِعَ اللّٰهُ|تَبٰرَكَ الَّذِیْ|عَمَّ".split("|");
+ var MG={50:["وقف منزل  وقف لازم","وقف النبي صلى الله عليه وسلم"]};
  var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
  var $=function(i){return document.getElementById(i)};
  function hsur(p){var s=1;for(var i=0;i<HS.length;i++){if(HS[i][0]<=p)s=HS[i][1];else break}return s}
  function juz(p){var j=1;for(var i=0;i<JST.length;i++){if(JST[i]<=p)j=i+1;else break}return j}
  function paP(){return PAP||(PAP=fetch(new URL("data/quran-mushaf15-pa.json?v=1",location.href).href).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(a){PA=a}).catch(function(){PAP=null;PA=null}))}
  function manzil(s){return s<=4?1:s<=9?2:s<=16?3:s<=25?4:s<=36?5:s<=49?6:7}
- function chunk(k){return CH[k]||(CH[k]=fetch(new URL("data/quran-mushaf15-"+k+".json?v=1",location.href).href).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(e){delete CH[k];throw e}))}
+ function chunk(k){return CH[k]||(CH[k]=fetch(new URL("data/quran-mushaf15-"+k+".json?v=2",location.href).href).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(e){delete CH[k];throw e}))}
  /* ১৫টা স্থির সারি সাজানো: ডেটার ফাঁকা সারিতে ব্যানার (ও বিসমিল্লাহ) বসে; ডেটায় ফাঁক না থাকলে (৫টা পাতা) নিচের লাইন সরে যায়; সূরা মাঝ-লাইনে শুরু হলে লাইন ভেঙে দেয় */
  function mk(t){return /[\uf500-\uf5ff]/.exec(t)}
  function layout(L){
@@ -31,22 +36,34 @@
   return R;
  }
  function words(t){var o=[];t.split(/\s+/).forEach(function(w){if(!w)return;if(o.length&&!/[\u0621-\u064A\u066E-\u06D3\u0671]/.test(w))o[o.length-1]+=" "+w;else o.push(w)});return o}
- function spans(a){return a.map(function(w){return"<span>"+esc(w)+"</span>"}).join("")}
+ function glyph(w){return esc(w.replace(/[\u0614\uf651]/g,"")).replace(/[\uf500-\uf5ff]/g,'<i class="mq-ay">$&</i>').replace(/\u06d8/g,'<small class="mq-wl">م</small>')}
+ function spans(a){return a.map(function(w){return"<span>"+glyph(w)+"</span>"}).join("")}
  function ayspans(a,ck,pf,st){var all=a.length>0,h=a.map(function(w){var k=ck?ck[0]+":"+ck[1]:"",ip=!!pf,end=ck&&/\u06df/.test(w.replace(/\u06ec\u06df/g,""));
    if(!ip)all=false;
-   var s='<span'+(k?' data-a="'+k+'"':"")+(ip?' class="mq-pf"':"")+">"+esc(w)+"</span>";
+   var s='<span'+(k?' data-a="'+k+'"':"")+(ip?' class="mq-pf"':"")+">"+glyph(w)+"</span>";
    if(end){ck[1]++;if(ck[1]>CNT[ck[0]-1]){ck[0]++;ck[1]=1}}return s}).join("");st.pf=all;return h}
  function sheetHTML(n,L){
   var R=L?layout(L):[],h="",s=hsur(n),ck=PA&&PA[n]?[Math.floor(PA[n]/1000),PA[n]%1000]:null,pf=ck&&JST.indexOf(n)>=0?"1":"",st={};  /* পারার শুরু: শুধু পাতার প্রথম লাইন চিহ্নিত (আগে প্রথম আয়াতের সব লাইন হতো) */
   for(var i=1;i<=15;i++){var r=R[i];
    if(!r)h+='<div class="mq-r mq-e"></div>';
-   else if(r.ban)h+='<div class="mq-r mq-ban"><span lang="ar" dir="rtl">سورة '+esc(SAR[r.ban-1])+'</span></div>';
-   else if(r.bis)h+='<div class="mq-r mq-c mq-bis" dir="rtl" lang="ar">'+spans(words(BIS))+'</div>';
+   else if(r.ban)h+=ban(r.ban);
+   else if(r.bis)h+='<div class="mq-r mq-c mq-bis" dir="rtl" lang="ar">'+cart('mq-wide','<b>'+BIS+'</b><i class="mq-dot"></i>')+'</div>';
    else{var sp=ck?ayspans(words(r.t),ck,pf,st):spans(words(r.t));pf="";h+='<div class="mq-r'+(st.pf?' mq-pfr':'')+'" dir="rtl" lang="ar">'+sp+'</div>'}}
-  return '<div class="mq-hd" dir="rtl"><span lang="ar">الجزء '+ad(juz(n))+'</span><button type="button" class="mq-pn" data-pj="1" aria-label="পাতা নম্বর">'+bn(n)+'</button><span lang="ar">'+esc(SAR[s-1])+' '+ad(s)+'</span></div>'
-   +'<button type="button" class="mq-bm'+(BM===n?' on':'')+'" data-bm="1" aria-label="বুকমার্ক"><svg viewBox="0 0 22 30" width="22" height="30"><path d="M2 1h18v27l-9-7-9 7z"/></svg></button>'
-   +'<div class="mq-fr">'+h+'</div><div class="mq-ft"><span lang="ar">منزل '+ad(manzil(s))+'</span><span class="mq-pj">পারা:'+bn(juz(n))+' পৃ:'+bn(n-JST[juz(n)-1]+1)+'</span></div>';
+  var z=juz(n),mg=MG[n]||(/[\u06d8\uf651]/.test(JSON.stringify(L||{}))?["وقف لازم"]:[]);
+  return '<div class="mq-hd" dir="rtl" lang="ar"><span>'+esc(JN[z-1])+' '+ur(z)+'</span><button type="button" class="mq-pn" data-pj="1" aria-label="পাতা নম্বর">'+(n+1)+'/'+ur(n+1)+'</button><span>'+esc(SV[s]||SAR[s-1])+' '+ur(s)+'</span></div>'
+   +'<button type="button" class="mq-bm'+(BM===n?' on':'')+'" data-bm="1" aria-label="বুকমার্ক"><svg viewBox="0 0 22 34"><path d="M2 1h18v31l-9-8-9 8z"/></svg></button>'
+   +(mg.length?'<div class="mq-mg" lang="ar" dir="rtl">'+mg.map(function(x){return'<span>'+esc(x)+'</span>'}).join('')+'</div>':'')
+   +'<div class="mq-fr">'+h+'</div><div class="mq-ft"><span lang="ar" dir="rtl">منزل '+ur(manzil(s))+'</span><span class="mq-pj">পারা:'+bn(z)+' পৃ:'+bn(n-JST[z-1]+1)+'</span></div>';
  }
+ var SHAPE="M36 1H264C276 1 278 14 284 24C291 24 292 33 289 37C293 42 297 47 299 50C297 53 293 58 289 63C292 67 291 76 284 76C278 86 276 99 264 99H36C24 99 22 86 16 76C9 76 8 67 11 63C7 58 3 53 1 50C3 47 7 42 11 37C8 33 9 24 16 24C22 14 24 1 36 1Z";
+ function par(x){return '<u>(</u>'+x+'<u>)</u>'}
+ function cart(c,inner){return '<span class="mq-ct '+c+'"><svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="'+SHAPE+'"/></svg><span>'+inner+'</span></span>'}
+ function ban(s){return '<div class="mq-r mq-ban" dir="rtl" lang="ar">'
+   +cart('mq-side','<em>اٰیَاتُهَا</em><em>'+ur(CNT[s-1])+'</em>')
+   +cart('mq-mid','<b>'+par(ur(s))+' سُوْرَةُ '+esc(SV[s]||SAR[s-1])+' '+(SM[s-1]==="1"?"مَكِّیَّةٌ":"مَدَنِیَّةٌ")+' '+par(ur(SO[s-1]))+'</b>')
+   +cart('mq-side','<em>رُكُوْعَاتُهَا</em><em>'+ur(SR[s-1])+'</em>')+'</div>'}
+ /* ছবির মতো: সূরার শিরোনামের লম্বা লেখা ঘরে ধরানো */
+ function squeeze(fr){[].forEach.call(fr.querySelectorAll(".mq-ct>span"),function(x){x.style.transform="";var w=x.parentNode.clientWidth*.86,n=x.scrollWidth;if(n>w)x.style.transform="scaleX("+w/n+")"})}
  /* প্রতি পাতায় সবচেয়ে চওড়া লাইন ঠিক ফ্রেমে ধরে এমন ফন্ট-সাইজ; বাকি লাইন দু-পাশে সমান করে ছড়ানো (justify); ছোট লাইন (সূরার শেষ) মাঝখানে */
  function fit(sh){
   var fr=sh&&sh.querySelector(".mq-fr");if(!fr||!fr.clientWidth)return;
@@ -55,14 +72,14 @@
   if(!rows.length||av<=0)return;
   fr.style.fontSize=F0+"px";
   rows.forEach(function(r){var w=0,n=r.children.length;[].forEach.call(r.children,function(c){w+=c.offsetWidth});r.__w=w;if(!r.classList.contains("mq-bis")){var need=(w+Math.max(0,n-1)*F0*.16)/av;if(need>worst)worst=need}});
-  var fs=Math.min(F0/(worst||1),fr.clientHeight/15*.8);fs=Math.floor(fs*10)/10;
-  fr.style.fontSize=fs+"px";
+  var fs=Math.min(F0/(worst||1),fr.clientHeight/15*.66);fs=Math.floor(fs*10)/10;
+  fr.style.fontSize=fs+"px";squeeze(fr);
   rows.forEach(function(r){var nx=r.nextElementSibling,end=!nx||nx.classList.contains("mq-e")||nx.classList.contains("mq-ban"),nat=r.__w*fs/F0;r.classList.toggle("mq-c",r.classList.contains("mq-bis")||(nat<av*.7&&end)||nat<av*.4)});
  }
  function foot(){
   var f=$("mqFoot");if(!f)return;
   var on=!!(BM&&BM!==PG);f.hidden=!on;
-  f.innerHTML=on?'<button type="button" data-jump="1" aria-label="বুকমার্কে যান">🔖 '+bn(BM)+'</button>':'';
+  f.innerHTML=on?'<button type="button" data-jump="1" aria-label="বুকমার্কে যান">🔖 '+bn(BM+1)+'</button>':'';
  }
  function mount(n,L,dir){
   var st=$("mqStage");if(!st)return;
@@ -81,7 +98,7 @@
   a.onfinish=done;a.oncancel=function(){if(cur.parentNode)cur.remove()};
  }
  function show(n,dir){
-  PG=n;try{localStorage.setItem("mq-pg",n);localStorage.setItem("mq-pgt",Date.now())}catch(e){}try{history.replaceState(null,"","#mushaf/"+n)}catch(e){}
+  PG=n;["mqNote","mqMenu"].forEach(function(i){if($(i))$(i).hidden=true});try{localStorage.setItem("mq-pg",n);localStorage.setItem("mq-pgt",Date.now())}catch(e){}try{history.replaceState(null,"","#mushaf/"+n)}catch(e){}
   foot();
   var tk=++TK,k=Math.floor((n-1)/30);
   Promise.all([chunk(k),FONT,paP()]).then(function(a){if(tk!==TK)return;mount(n,a[0][n],dir);
@@ -134,7 +151,10 @@
  function cycleSpeed(b){var L=[.75,1,1.25,1.5,2];SP=L[(L.indexOf(SP)+1)%L.length];if(AU)AU.playbackRate=SP;b.textContent=SP+"x"}
  function draw(){
   if(!box)return;
-  box.innerHTML='<div class="mq-stage" id="mqStage"><div class="mq-sheet mq-cur"><div class="am-load">লোড হচ্ছে…</div></div></div><span class="mq-foot" id="mqFoot" hidden></span>';
+  box.innerHTML='<div class="mq-stage" id="mqStage"><div class="mq-sheet mq-cur"><div class="am-load">লোড হচ্ছে…</div></div></div><button type="button" class="mq-note" data-note="1" aria-label="নোট"><svg viewBox="0 0 24 24"><path d="M5 4h13v7M5 4v16h8M8 2v4M15 2v4M8 10h7M8 14h4M14 20l1-3 5-5 2 2-5 5z"/></svg></button><span class="mq-foot" id="mqFoot" hidden></span>'
+   +'<div class="mq-pop" id="mqMenu" hidden><button type="button" data-goto="1">পাতায় যান</button><button type="button" data-jump="1">বুকমার্কে যান</button></div>'
+   +'<div class="mq-nbox" id="mqNote" hidden><textarea placeholder="এই পাতার নোট লিখুন"></textarea><button type="button" data-nsave="1">সেভ</button></div>'
+   +'<div class="mq-bar"><button type="button" data-sp="1"><b>'+SP+'x</b><small>Speed</small></button><button type="button" data-pl="1"><i class="mq-play"><span id="mqPl">▶</span></i><small>Play</small></button><button type="button" data-rp="1" id="mqRp" aria-pressed="'+RP1+'"><i class="mq-rp"><svg viewBox="0 0 30 26"><path d="M3 11V5h23M22 1l4 4-4 4M27 15v6H4M8 17l-4 4 4 4"/></svg>1</i><small>Repeat</small></button><button type="button" data-menu="1" class="mq-more" aria-label="আরো">⋮</button></div>';
   show(PG,0);
  }
  function init(){
@@ -146,8 +166,14 @@
    if(!t.closest)return;
    if(b=t.closest("[data-g]")){go(PG+ +b.dataset.g)}
    else if(t.closest("[data-bm]")){BM=(BM===PG)?0:PG;try{localStorage.setItem("mq-bm",BM)}catch(x){}var r=box.querySelector(".mq-cur .mq-bm");if(r)r.classList.toggle("on",BM===PG);foot()}
-   else if(t.closest("[data-jump]")){go(BM)}
-   else if(t.closest("[data-pj]")){var v=prompt("পাতা নম্বর (১–"+bn(TOT)+")",bn(PG));if(v!=null){v=parseInt(String(v).replace(/[০-৯]/g,function(c){return BD.indexOf(c)}),10);if(v)go(v)}}});
+   else if(t.closest("[data-jump]")){$("mqMenu").hidden=true;if(BM)go(BM)}
+   else if(b=t.closest("[data-sp]")){cycleSpeed(b.querySelector("b"))}
+   else if(t.closest("[data-pl]")){togglePlay()}
+   else if(b=t.closest("[data-rp]")){RP1=!RP1;b.setAttribute("aria-pressed",RP1)}
+   else if(t.closest("[data-menu]")){var mn=$("mqMenu");mn.hidden=!mn.hidden}
+   else if(t.closest("[data-note]")){var nb=$("mqNote");nb.hidden=!nb.hidden;if(!nb.hidden){nb.dataset.p=PG;try{nb.querySelector("textarea").value=localStorage.getItem("mq-note-"+PG)||""}catch(x){}}}
+   else if(t.closest("[data-nsave]")){var nx=$("mqNote");try{localStorage.setItem("mq-note-"+nx.dataset.p,nx.querySelector("textarea").value)}catch(x){}nx.hidden=true}
+   else if(t.closest("[data-pj],[data-goto]")){$("mqMenu").hidden=true;var v=prompt("পাতা নম্বর (২–"+bn(TOT+1)+")",bn(PG+1));if(v!=null){v=parseInt(String(v).replace(/[০-৯]/g,function(c){return BD.indexOf(c)}),10);if(v)go(v-1)}}});
   window.addEventListener("hashchange",function(){if(!/^#mushaf/.test(location.hash||"")){stopAud();document.body.classList.remove("mq-fs")}});
   
   var sx=0,sy=0;
