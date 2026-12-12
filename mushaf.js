@@ -69,17 +69,21 @@
    +cart('mq-side','<em>رُكُوْعَاتُهَا</em><em>'+ur(SR[s-1])+'</em>')+'</div>'}
  /* ছবির মতো: সূরার শিরোনামের লম্বা লেখা ঘরে ধরানো */
  function squeeze(fr){[].forEach.call(fr.querySelectorAll(".mq-ct>span"),function(x){x.style.transform="";var w=x.parentNode.clientWidth*.86,n=x.scrollWidth;if(n>w)x.style.transform="scaleX("+w/n+")"})}
- /* প্রতি পাতায় সবচেয়ে চওড়া লাইন ঠিক ফ্রেমে ধরে এমন ফন্ট-সাইজ; বাকি লাইন দু-পাশে সমান করে ছড়ানো (justify); ছোট লাইন (সূরার শেষ) মাঝখানে */
+ /* ছবির মতো লম্বাটে বড় অক্ষর: মাঝারি লাইন পুরো ফ্রেম ভরে এমন ফন্ট-সাইজ; যে লাইন তাতে ধরে না সেটা পাশাপাশি চাপা হয়; বাকি লাইন দু-পাশে সমান ছড়ানো; ছোট লাইন (সূরার শেষ) মাঝখানে */
  function fit(sh){
   var fr=sh&&sh.querySelector(".mq-fr");if(!fr||!fr.clientWidth)return;
   var cs=getComputedStyle(fr),av=fr.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
-  var rows=[].slice.call(fr.querySelectorAll(".mq-r:not(.mq-e):not(.mq-ban)")),F0=40,worst=0;
+  var rows=[].slice.call(fr.querySelectorAll(".mq-r:not(.mq-e):not(.mq-ban)")),F0=40,needs=[];
   if(!rows.length||av<=0)return;
   fr.style.fontSize=F0+"px";
-  rows.forEach(function(r){var w=0,n=r.children.length;[].forEach.call(r.children,function(c){w+=c.offsetWidth});r.__w=w;if(!r.classList.contains("mq-bis")){var need=(w+Math.max(0,n-1)*F0*.16)/av;if(need>worst)worst=need}});
-  var fs=Math.min(F0/(worst||1),fr.clientHeight/15*.66);fs=Math.floor(fs*10)/10;
+  rows.forEach(function(r){r.style.width=r.style.transform="";var w=0,n=r.children.length;[].forEach.call(r.children,function(c){w+=c.offsetWidth});r.__w=w;r.__n=(w+Math.max(0,n-1)*F0*.1)/av;if(!r.classList.contains("mq-bis"))needs.push(r.__n)});
+  needs.sort(function(a,b){return a-b});
+  var worst=needs[needs.length-1]||1,mid=needs[Math.floor(needs.length*.4)]||worst;
+  var fs=Math.min(F0/Math.max(mid,worst*.82),fr.clientHeight/15*.7);fs=Math.floor(fs*10)/10;
   fr.style.fontSize=fs+"px";squeeze(fr);
-  rows.forEach(function(r){var nx=r.nextElementSibling,end=!nx||nx.classList.contains("mq-e")||nx.classList.contains("mq-ban"),nat=r.__w*fs/F0;r.classList.toggle("mq-c",r.classList.contains("mq-bis")||(nat<av*.7&&end)||nat<av*.4)});
+  rows.forEach(function(r){var nx=r.nextElementSibling,end=!nx||nx.classList.contains("mq-e")||nx.classList.contains("mq-ban"),nat=r.__w*fs/F0,bis=r.classList.contains("mq-bis"),k=r.__n*fs/F0;
+   r.classList.toggle("mq-c",bis||(nat<av*.7&&end)||nat<av*.4);
+   if(!bis&&k>1){var sx=1/k;r.style.width=100/sx+"%";r.style.transform="scaleX("+sx+")"}});
  }
  function foot(){
   var f=$("mqFoot");if(!f)return;
