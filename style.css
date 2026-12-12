@@ -792,9 +792,11 @@ body{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .hj p{text-align:center;font-size:13px}
 
 /* কুরআন সূচি: দুই কলাম */
-.qg{display:grid;grid-template-columns:1fr 1fr;gap:10px;direction:ltr}.qg>.rs-info{grid-column:1/-1}
-.qc{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:10px 6px 12px;background:var(--card-bg);border:1px solid var(--border-light);border-radius:14px;box-shadow:var(--shadow-card);font:inherit;color:var(--text-main);text-align:center;cursor:pointer}
-.qc i{align-self:flex-start;min-width:26px;height:26px;border-radius:13px;background:var(--primary);color:#fff;font-style:normal;font-size:12px;font-weight:700;line-height:26px}
-.qc-ar{font-family:"IndoPak Waqf Lazim","Scheherazade New",serif;font-size:24px;line-height:2;margin-top:-14px;color:var(--primary);white-space:nowrap;max-width:100%}
-.qc em{font-style:normal;font-size:12px;opacity:.75;line-height:1.35}
-.qc b{font-size:15px}.qc small{font-size:11.5px;opacity:.7}
+.qg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;direction:ltr}.qg>.rs-info{grid-column:1/-1}
+.qc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"n name ar" "info mean mean";grid-template-rows:30px minmax(16px,auto);align-items:center;column-gap:5px;min-width:0;padding:3px 8px 4px;background:var(--card-bg);border:1px solid var(--border-light);border-radius:10px;font:inherit;color:var(--text-main);text-align:left;cursor:pointer}
+.qc>*{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.qc i{grid-area:n;min-width:20px;height:20px;padding:0 3px;border-radius:10px;background:var(--primary);color:#fff;font-style:normal;font-size:11px;font-weight:700;line-height:20px;text-align:center}
+.qc-ar{grid-area:ar;font-family:"IndoPak Waqf Lazim","Scheherazade New",serif;font-size:19px;color:var(--primary);max-width:96px}
+.qc>.qc-ar{line-height:30px}
+.qc>b{grid-area:name;overflow-wrap:anywhere;font-size:12px;line-height:1.15;white-space:normal}.qc small{grid-area:info;font-size:10.5px;opacity:.6}
+.qc>em{grid-area:mean;white-space:normal;font-style:normal;font-size:11px;opacity:.75;text-align:right}
