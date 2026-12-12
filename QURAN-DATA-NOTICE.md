@@ -24,3 +24,5 @@ Root assignments are research data, not a fatwa/tafsir source; verify against cl
 - `data/quran-mushaf15-N.json` (৬১০ পাতা, প্রতি পাতার লাইন-ভাগসহ): `tools/build-mushaf15.py` দিয়ে তৈরি, উৎস
   [ShakesVision/quran-archive](https://github.com/ShakesVision/quran-archive) (`qurancom/comprehensive-15Lines`, Quran.com API mushaf=6)।
 - ফন্ট `fonts/indopak-waqf-lazim.woff2`: "IndoPak Nastaleeq Waqf Lazim" v4.2.1 (ShakesVision/quran রিপো থেকে)। প্রকাশের আগে ফন্ট ও ডেটার লাইসেন্স/অনুমতি নিজে যাচাই করুন।
+
+- হরকতসহ সূরার নাম: fawazahmed0/quran-api (info.json, Unlicense)।
