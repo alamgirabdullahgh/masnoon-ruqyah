@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var BD = "০১২৩৪৫৬৭৮৯";
-  function bn(n) { return String(n).replace(/[0-9]/g, function (d) { return BD.charAt(+d); }); }
+  function bn(n) { return String(n); }
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   function rad(x) { return x * Math.PI / 180; }
   function deg(x) { return x * 180 / Math.PI; }
@@ -15,9 +15,9 @@
   /* ───────── কুরআন ───────── */
   function quranPage(box) {
     box.innerHTML =
-      '<h2 class="tl-h">📖 কুরআন</h2>' +
-      '<a class="tl-opt" href="#mushaf"><i class="ar">قرآن</i><span><b>আরবি কুরআন</b><small>১৫ লাইনের মুসহাফ</small></span><em>›</em></a>' +
-      '<a class="tl-opt" href="#read/arbn"><i class="ar">عب</i><span><b>আরবি ও বাংলা অনুবাদসহ</b><small>সূরা ধরে পড়ুন</small></span><em>›</em></a>';
+      '<h2 class="tl-h">📖 Quran</h2>' +
+      '<a class="tl-opt" href="#mushaf"><i class="ar">قرآن</i><span><b>Arabic Quran</b><small>15-line Mushaf</small></span><em>›</em></a>' +
+      '<a class="tl-opt" href="#read/arbn"><i class="ar">عب</i><span><b>Arabic with Bengali translation</b><small>Read surah by surah</small></span><em>›</em></a>';
   }
 
   /* ───────── কিবলা ───────── */
@@ -64,25 +64,25 @@
       T += '<line x1="' + (150 + r1 * Math.sin(rad(a))).toFixed(1) + '" y1="' + (150 - r1 * Math.cos(rad(a))).toFixed(1) + '" x2="' + (150 + r2 * Math.sin(rad(a))).toFixed(1) + '" y2="' + (150 - r2 * Math.cos(rad(a))).toFixed(1) + '" stroke="currentColor" stroke-width="' + (big ? 2.4 : 1.2) + '" opacity="' + (big ? 0.9 : 0.5) + '"/>';
     }
     box.innerHTML =
-      '<h2 class="tl-h">🧭 কিবলা</h2>' +
+      '<h2 class="tl-h">🧭 Qibla</h2>' +
       '<div class="tl-card">' +
-      '<div class="tl-qinfo" id="tlQInfo">লোকেশন নেওয়া হচ্ছে…</div>' +
+      '<div class="tl-qinfo" id="tlQInfo">Getting location…</div>' +
       '<div class="tl-comp" id="tlComp">' +
-      '<svg viewBox="0 0 300 300" class="tl-svg" aria-label="কিবলা কম্পাস">' +
+      '<svg viewBox="0 0 300 300" class="tl-svg" aria-label="Qibla compass">' +
       '<circle cx="150" cy="150" r="140" class="tl-ring" id="tlRing"/>' +
       '<g id="tlRose" style="transform-origin:150px 150px">' + T +
-      '<text x="150" y="80" text-anchor="middle" class="tl-n">উ</text>' +
-      '<text x="224" y="158" text-anchor="middle" class="tl-d">পূ</text>' +
-      '<text x="150" y="238" text-anchor="middle" class="tl-d">দ</text>' +
-      '<text x="76" y="158" text-anchor="middle" class="tl-d">প</text>' +
+      '<text x="150" y="80" text-anchor="middle" class="tl-n">N</text>' +
+      '<text x="224" y="158" text-anchor="middle" class="tl-d">E</text>' +
+      '<text x="150" y="238" text-anchor="middle" class="tl-d">S</text>' +
+      '<text x="76" y="158" text-anchor="middle" class="tl-d">W</text>' +
       '<g id="tlK" style="transform-origin:150px 150px"><line x1="150" y1="150" x2="150" y2="44" class="tl-kl"/><text x="150" y="40" text-anchor="middle" class="tl-kaaba">🕋</text></g>' +
       '</g>' +
       '<polygon points="150,6 140,28 160,28" class="tl-ptr"/>' +
       '<circle cx="150" cy="150" r="6" class="tl-hub"/>' +
       '</svg></div>' +
-      '<div class="tl-qstat" id="tlQStat">কম্পাস সেন্সর খোঁজা হচ্ছে…</div>' +
-      '<div class="tl-row"><button type="button" class="tl-b" id="tlQSens">🧭 কম্পাস চালু করুন</button><button type="button" class="tl-b" id="tlQLoc">📍 লোকেশন আপডেট</button></div>' +
-      '<p class="tl-note">ফোনটি সমতলে ধরুন এবং কাছে চুম্বক/ধাতব জিনিস রাখবেন না। কম্পাস ঠিকমতো না চললে ফোন ৮-এর মতো করে ঘুরিয়ে ক্যালিব্রেট করুন। উপরের ত্রিভুজ বরাবর ফোনের মাথা ধরে 🕋 চিহ্ন ঠিক ত্রিভুজের নিচে এলে সেটাই কিবলার দিক।</p>' +
+      '<div class="tl-qstat" id="tlQStat">Looking for the compass sensor…</div>' +
+      '<div class="tl-row"><button type="button" class="tl-b" id="tlQSens">🧭 Start compass</button><button type="button" class="tl-b" id="tlQLoc">📍 Update location</button></div>' +
+      '<p class="tl-note">Hold the phone flat and keep magnets or metal objects away. If the compass seems off, calibrate it by moving the phone in a figure 8. Point the top of the phone along the triangle; when 🕋 sits right under the triangle, that is the Qibla direction.</p>' +
       '</div>';
 
     var rose = box.querySelector("#tlRose"), kEl = box.querySelector("#tlK"), ring = box.querySelector("#tlRing");
@@ -91,20 +91,20 @@
 
     function showInfo() {
       qb = qiblaBearing(loc);
-      info.innerHTML = '<b>কিবলার দিক: ' + bn(Math.round(qb)) + '°</b> <span>(উত্তর থেকে ডানে)</span><br><small>কাবা থেকে প্রায় ' + bn(Math.round(distKm(loc)).toLocaleString("en-US")) + ' কিমি' + (loc.auto ? "" : " · সংরক্ষিত/ডিফল্ট অবস্থান (ঢাকা) — সঠিক দিকের জন্য ‘লোকেশন আপডেট’ চাপুন") + '</small>';
+      info.innerHTML = '<b>Qibla direction: ' + bn(Math.round(qb)) + '°</b> <span>(clockwise from north)</span><br><small>About ' + bn(Math.round(distKm(loc)).toLocaleString("en-US")) + ' km from the Kaaba' + (loc.auto ? "" : " · saved/default location (Dhaka) — tap “Update location” for an accurate direction") + '</small>';
       kEl.style.transform = "rotate(" + qb + "deg)";
       draw();
     }
     function draw() {
       if (heading == null) {
         rose.style.transform = "rotate(0deg)";
-        stat.textContent = got ? "" : "কম্পাস সেন্সর পাওয়া যায়নি — দিকটি উত্তর (উ) থেকে " + bn(Math.round(qb)) + "° ডানে।";
+        stat.textContent = got ? "" : "No compass sensor found — the direction is " + bn(Math.round(qb)) + "° clockwise from north (N).";
         ring.classList.remove("ok"); return;
       }
       rose.style.transform = "rotate(" + (-heading) + "deg)";
       var diff = ((qb - heading + 540) % 360) - 180, ok = Math.abs(diff) <= 4;
       ring.classList.toggle("ok", ok);
-      stat.innerHTML = ok ? '<b class="tl-ok">✅ আপনি কিবলার দিকে আছেন</b>' : "কিবলা আপনার " + (diff > 0 ? "ডানে" : "বামে") + " " + bn(Math.round(Math.abs(diff))) + "° ঘুরে";
+      stat.innerHTML = ok ? '<b class="tl-ok">✅ You are facing the Qibla</b>' : "The Qibla is to your " + (diff > 0 ? "right" : "left") + " " + bn(Math.round(Math.abs(diff))) + "° away";
       if (ok && !wasOk) { try { navigator.vibrate && navigator.vibrate(40); } catch (e) { } }
       wasOk = ok;
     }
@@ -125,18 +125,18 @@
         window.addEventListener("deviceorientationabsolute", onOri, true);
         window.addEventListener("deviceorientation", onOri, true);
         stopFns.push(function () { window.removeEventListener("deviceorientationabsolute", onOri, true); window.removeEventListener("deviceorientation", onOri, true); });
-        setTimeout(function () { if (!got) { stat.textContent = "কম্পাস সেন্সর থেকে কোনো তথ্য আসছে না। ‘কম্পাস চালু করুন’ চাপুন বা ফোনটি একটু নাড়ান।"; } }, 2500);
+        setTimeout(function () { if (!got) { stat.textContent = "No data from the compass sensor. Tap “Start compass” or shake the phone a little."; } }, 2500);
       };
       try {
         if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
-          DeviceOrientationEvent.requestPermission().then(function (s) { if (s === "granted") go(); else stat.textContent = "কম্পাসের অনুমতি দেওয়া হয়নি।"; }).catch(function () { stat.textContent = "কম্পাসের অনুমতি পাওয়া যায়নি।"; });
+          DeviceOrientationEvent.requestPermission().then(function (s) { if (s === "granted") go(); else stat.textContent = "Compass permission was not granted."; }).catch(function () { stat.textContent = "Compass permission is not available."; });
         } else go();
       } catch (e) { go(); }
     }
-    box.querySelector("#tlQSens").onclick = function () { stopAll(); stopFns.length = 0; got = false; heading = null; stat.textContent = "কম্পাস সেন্সর খোঁজা হচ্ছে…"; startSensor(); };
+    box.querySelector("#tlQSens").onclick = function () { stopAll(); stopFns.length = 0; got = false; heading = null; stat.textContent = "Looking for the compass sensor…"; startSensor(); };
     box.querySelector("#tlQLoc").onclick = function () {
-      var b = this; b.disabled = true; b.textContent = "⏳ লোকেশন নেওয়া হচ্ছে…";
-      getLoc(true).then(function (l) { loc = l; if (l.auto) store("drw_loc", JSON.stringify({ lat: l.lat, lng: l.lng, auto: true })); showInfo(); b.disabled = false; b.textContent = "📍 লোকেশন আপডেট"; });
+      var b = this; b.disabled = true; b.textContent = "⏳ Getting location…";
+      getLoc(true).then(function (l) { loc = l; if (l.auto) store("drw_loc", JSON.stringify({ lat: l.lat, lng: l.lng, auto: true })); showInfo(); b.disabled = false; b.textContent = "📍 Update location"; });
     };
     showInfo(); startSensor();
     getLoc(false).then(function (l) { loc = l; showInfo(); });
@@ -144,17 +144,17 @@
 
   /* ───────── ডিজিটাল তাসবীহ ───────── */
   var PRE = [
-    ["সুবহানাল্লাহ", "سُبْحَانَ ٱللَّٰهِ", 2],
-    ["আলহামদুলিল্লাহ", "ٱلْحَمْدُ لِلَّٰهِ", -1],
-    ["আল্লাহু আকবার", "ٱللَّٰهُ أَكْبَرُ", -1],
-    ["লা ইলাহা ইল্লাল্লাহ", "لَا إِلَٰهَ إِلَّا ٱللَّٰهُ", 0],
-    ["আস্তাগফিরুল্লাহ", "أَسْتَغْفِرُ ٱللَّٰهَ", -1],
-    ["দরূদ শরীফ", "ٱللَّٰهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ", 1],
-    ["মুক্ত গণনা", "", -1],
-    ["সুবহানাল্লাহি ওয়া বিহামদিহি", "سبحان الله وبحمده", 3],
-    ["…বিহামদিহি, সুবহানাল্লাহিল আযীম", "سبحان الله وبحمده، سبحان الله العظيم", 4],
-    ["চার তাসবীহ একসাথে", "سبحان الله والحمد لله ولا إله إلا الله والله أكبر", 5],
-    ["ইউনুস (আ.)-এর দোয়া", "لا إله إلا أنت سبحانك إني كنت من الظالمين", 6]
+    ["SubhanAllah", "سُبْحَانَ ٱللَّٰهِ", 2],
+    ["Alhamdulillah", "ٱلْحَمْدُ لِلَّٰهِ", -1],
+    ["Allahu Akbar", "ٱللَّٰهُ أَكْبَرُ", -1],
+    ["La ilaha illallah", "لَا إِلَٰهَ إِلَّا ٱللَّٰهُ", 0],
+    ["Astaghfirullah", "أَسْتَغْفِرُ ٱللَّٰهَ", -1],
+    ["Durood Sharif", "ٱللَّٰهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ", 1],
+    ["Free count", "", -1],
+    ["SubhanAllahi wa bihamdihi", "سبحان الله وبحمده", 3],
+    ["…bihamdihi, SubhanAllahil Azim", "سبحان الله وبحمده، سبحان الله العظيم", 4],
+    ["Four tasbih together", "سبحان الله والحمد لله ولا إله إلا الله والله أكبر", 5],
+    ["Dua of Yunus (AS)", "لا إله إلا أنت سبحانك إني كنت من الظالمين", 6]
   ];
   var ORD = [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 6];
   var TARGETS = [33, 99, 100, 0];
@@ -181,14 +181,14 @@
       '<div class="tl-dev"><img src="icons/tasbih-counter.png?v=1" alt="" draggable="false">' +
       '<span class="tl-dttl">Digital Tasbih</span>' +
       '<span class="tl-lcd"><i class="tl-ghost">888888</i><b id="tlCnt">0</b><small id="tlTg"></small></span>' +
-      '<button type="button" class="tl-tap" id="tlTap" aria-label="গণনা করতে চাপুন"></button>' +
-      '<button type="button" class="tl-rst" id="tlRst" aria-label="রিসেট"></button></div>' +
+      '<button type="button" class="tl-tap" id="tlTap" aria-label="Tap to count"></button>' +
+      '<button type="button" class="tl-rst" id="tlRst" aria-label="Reset"></button></div>' +
       '<div class="tl-meta"><span id="tlLap"></span><span id="tlTot"></span></div>' +
       '</div>' +
       '<div class="tl-chips" id="tlChips"></div>' +
       '<div class="tl-ar ar" id="tlAr"></div>' +
       '<div class="tl-tgs" id="tlTgs"></div>' +
-      '<div class="tl-row"><button type="button" class="tl-b" id="tlUndo">↩ একটি কমান</button><button type="button" class="tl-b" id="tlVib"></button><button type="button" class="tl-b tl-bad" id="tlReset">🔄 রিসেট</button></div>' +
+      '<div class="tl-row"><button type="button" class="tl-b" id="tlUndo">↩ Undo one</button><button type="button" class="tl-b" id="tlVib"></button><button type="button" class="tl-b tl-bad" id="tlReset">🔄 Reset</button></div>' +
       '<div class="tl-row"><button type="button" class="tl-b" id="tlAdd">➕ Add number</button></div>' +
       '<div id="tlVt"></div>' +
       '</div>';
@@ -206,13 +206,13 @@
       ar.textContent = PRE[S.i][1]; ar.style.display = PRE[S.i][1] ? "" : "none";
       var c = n(); cnt.textContent = String(c);
       tg.textContent = S.t ? "/ " + S.t : "∞";
-      lap.textContent = "চক্র সম্পন্ন: " + bn(+S.l[S.i] || 0);
-      tot.textContent = window.MR_AMAL ? "আজ: " + bn(MR_AMAL.today(key())) + " · মোট: " + bn(MR_AMAL.total(key())) : "";
+      lap.textContent = "Rounds completed: " + bn(+S.l[S.i] || 0);
+      tot.textContent = window.MR_AMAL ? "Today: " + bn(MR_AMAL.today(key())) + " · Total: " + bn(MR_AMAL.total(key())) : "";
       tgs.innerHTML = ""; TARGETS.forEach(function (t) {
         var b = el("button", "tl-chip" + (t === S.t ? " on" : ""), t ? bn(t) : "∞"); b.type = "button";
         b.onclick = function () { S.t = t; save(); render(); }; tgs.appendChild(b);
       });
-      vib.textContent = S.v ? "📳 কম্পন: চালু" : "📴 কম্পন: বন্ধ";
+      vib.textContent = S.v ? "📳 Vibration: on" : "📴 Vibration: off";
       var vi = PRE[S.i][2];
       if (vi >= 0 && VIRT && VIRT[vi]) {
         vt.innerHTML = '<h3 style="margin:16px 0 6px;font-size:15px">Virtue</h3><div class="ar" dir="rtl" lang="ar" style="white-space:pre-line;line-height:2;font-size:17px;padding:12px;border:1px solid var(--border);border-radius:14px;background:var(--card-bg)"></div>';
@@ -240,7 +240,7 @@
     box.querySelector("#tlRst").onclick = function () { box.querySelector("#tlReset").click(); };
     box.querySelector("#tlReset").onclick = function () {
       if (!n() && !(+S.l[S.i])) return;
-      if (confirm("“" + PRE[S.i][0] + "”-এর বর্তমান গণনা ও চক্র শূন্য করবেন? (মোট ও ইতিহাস থাকবে)")) { S.c[S.i] = 0; S.l[S.i] = 0; save(); render(); }
+      if (confirm("“" + PRE[S.i][0] + "” — reset the current count and rounds? (Total and history are kept.)")) { S.c[S.i] = 0; S.l[S.i] = 0; save(); render(); }
     };
     render();
     if (!VIRT) fetch("data/raseedy.json?v=1").then(function (r) { return r.json(); }).then(function (H) { VIRT = H; if (box.isConnected) render(); }).catch(function () { });
@@ -279,14 +279,14 @@
     var setBox = box.querySelector("#azSet"), body = box.querySelector("#azBody");
     function drawSets() {
       setBox.innerHTML = "";
-      [["sb", "☀️ সকালের আযকার"], ["ms", "🌙 সন্ধ্যার আযকার"], ["ot", "📖 হিসনুল মুসলিম"]].forEach(function (p) {
-        var b = el("button", "tl-chip" + (p[0] === cur ? " on" : ""), p[1] + (p[0] === AS ? " · এখন" : "")); b.type = "button";
+      [["sb", "☀️ Morning Adhkar"], ["ms", "🌙 Evening Adhkar"], ["ot", "📖 Hisnul Muslim"]].forEach(function (p) {
+        var b = el("button", "tl-chip" + (p[0] === cur ? " on" : ""), p[1] + (p[0] === AS ? " · now" : "")); b.type = "button";
         b.onclick = function () { cur = p[0]; store("mpAzTab", cur + "|" + AS); drawSets(); show(); }; setBox.appendChild(b);
       });
     }
     function show() {
-      body.innerHTML = '<p class="tl-azmsg">লোড হচ্ছে…</p>';
-      hub(function (H) { run(H); }, function () { body.innerHTML = '<p class="tl-azmsg">আযকার লোড করা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।</p>'; });
+      body.innerHTML = '<p class="tl-azmsg">Loading…</p>';
+      hub(function (H) { run(H); }, function () { body.innerHTML = '<p class="tl-azmsg">Could not load the adhkar. Check your internet and try again.</p>'; });
     }
     function run(H) {
       if (cur === "ot") return other(H);
@@ -299,10 +299,10 @@
       function save() { store(SK, JSON.stringify(S)); }
       function draw() {
         clearTimeout(tm);
-        var title = cur === "sb" ? "সকালের আযকার" : "সন্ধ্যার আযকার";
+        var title = cur === "sb" ? "morning adhkar" : "evening adhkar";
         if (done) {
-          body.innerHTML = '<div class="tl-azdone"><div class="tl-azok">✓</div><h3>আলহামদুলিল্লাহ</h3><p>আজকের ' + title + ' সম্পন্ন হয়েছে।</p>' +
-            '<div class="tl-row"><button type="button" class="tl-b" id="azAgain">🔄 আবার শুরু করুন</button><button type="button" class="tl-b" id="azBack">‹ শেষ দোয়াটি দেখুন</button></div></div>';
+          body.innerHTML = '<div class="tl-azdone"><div class="tl-azok">✓</div><h3>Alhamdulillah</h3><p>Today’s ' + title + ' is complete.</p>' +
+            '<div class="tl-row"><button type="button" class="tl-b" id="azAgain">🔄 Start again</button><button type="button" class="tl-b" id="azBack">‹ See the last dua</button></div></div>';
           body.querySelector("#azAgain").onclick = function () { S = { i: 0, c: L.map(function () { return 0; }), d: day }; done = false; save(); draw(); };
           body.querySelector("#azBack").onclick = function () { done = false; S.i = N - 1; draw(); };
           return;
@@ -342,11 +342,11 @@
         if (!cur) S.h = null;
         var gs = '<div class="tl-chips tl-azg">' + groups.map(function (g, k) { return '<button type="button" class="tl-chip' + (k === S.g ? " on" : "") + '" data-g="' + k + '">' + esc(gName(g)) + '</button>'; }).join("") + '</div>';
         if (!cur) {
-          body.innerHTML = gs + '<div class="tl-hl">' + hs.map(function (h, k) { return '<button type="button" class="tl-hrow" data-h="' + k + '"><span>' + esc(hname(h)) + '</span>' + (h.items.length > 1 ? '<small>' + bn(h.items.length) + 'টি দোয়া</small>' : '') + '<em>›</em></button>'; }).join("") + '</div>';
+          body.innerHTML = gs + '<div class="tl-hl">' + hs.map(function (h, k) { return '<button type="button" class="tl-hrow" data-h="' + k + '"><span>' + esc(hname(h)) + '</span>' + (h.items.length > 1 ? '<small>' + bn(h.items.length) + ' duas</small>' : '') + '<em>›</em></button>'; }).join("") + '</div>';
           Array.prototype.forEach.call(body.querySelectorAll("[data-h]"), function (b) { b.onclick = function () { S.h = hs[+b.getAttribute("data-h")].t; save(); draw(); try { window.scrollTo(0, 0); } catch (e) { } }; });
         } else {
           var N = cur.items.length;
-          body.innerHTML = gs + '<div class="tl-hd"><button type="button" class="tl-b" data-back>‹ সব শিরোনাম</button></div><div class="tl-azh">' + esc(hname(cur)) + '</div>' +
+          body.innerHTML = gs + '<div class="tl-hd"><button type="button" class="tl-b" data-back>‹ All headings</button></div><div class="tl-azh">' + esc(hname(cur)) + '</div>' +
             cur.items.map(function (x, k) {
               return '<div class="tl-hit">' + (N > 1 ? '<div class="tl-azbar"><b>' + bn(k + 1) + ' / ' + bn(N) + '</b></div>' : '') +
                 '<div class="tl-azt ar" dir="rtl" lang="ar" style="max-height:none">' + nl(x.z) + '</div>' +
@@ -368,10 +368,10 @@
         (zb ? '<div class="tl-azb" dir="ltr" lang="bn" style="margin:10px 0;line-height:1.75;font-size:15px">' + nl(zb) + '</div>' : '') +
         (virtue ? (ib ? '<p class="tl-azv ar" dir="rtl" lang="ar">' + esc(virtue) + '</p><p class="tl-azv" dir="ltr" lang="bn">' + esc(ib) + '</p>' : '<p class="tl-azv">' + esc(BNI[virtue] || virtue) + '</p>') : '') +
         (zb ? '<p class="tl-azv" style="font-size:11.5px;opacity:.7">Bengali translation: not yet reviewed by a scholar.</p>' : '') +
-        '<div class="tl-azfoot"><button type="button" class="tl-azar" data-prev aria-label="আগের দোয়া"' + (first ? " disabled" : "") + '>‹</button>' +
-        '<button type="button" class="tl-azcnt' + (fin ? " fin" : "") + '" data-tap aria-label="গণনা">' +
-        (once ? '<b>✓</b><small>পড়লাম · পরেরটি</small>' : '<b>' + bn(c) + '</b><small>' + (n > 1 ? '/ ' + bn(n) + ' বার' : (fin ? 'পড়া হয়েছে · আবার চাপলে নতুন গণনা' : '১ বার')) + '</small>') + '</button>' +
-        '<button type="button" class="tl-azar" data-next aria-label="পরের দোয়া"' + (last ? " disabled" : "") + '>›</button></div>';
+        '<div class="tl-azfoot"><button type="button" class="tl-azar" data-prev aria-label="Previous dua"' + (first ? " disabled" : "") + '>‹</button>' +
+        '<button type="button" class="tl-azcnt' + (fin ? " fin" : "") + '" data-tap aria-label="Count">' +
+        (once ? '<b>✓</b><small>Read · next</small>' : '<b>' + bn(c) + '</b><small>' + (n > 1 ? '/ ' + bn(n) + ' times' : (fin ? 'Done · tap again to restart' : '1 time')) + '</small>') + '</button>' +
+        '<button type="button" class="tl-azar" data-next aria-label="Next dua"' + (last ? " disabled" : "") + '>›</button></div>';
     }
     function wire(b, f) {
       b.querySelector("[data-prev]").onclick = f.prev; b.querySelector("[data-next]").onclick = f.next; b.querySelector("[data-tap]").onclick = f.tap;
@@ -381,7 +381,7 @@
 
   function tasbihPage(box) {
     var mode = store("mpTbMode") || "az";
-    box.innerHTML = '<h2 class="tl-h">📿 Digital Tasbih</h2><div class="tl-mode"><button type="button" class="tl-mb" data-m="az">🕌 আযকার</button><button type="button" class="tl-mb" data-m="ct">📿 তাসবীহ গণনা</button><button type="button" class="tl-mb" data-m="tr">📊 Tracker</button></div><div id="tlTbBody"></div>';
+    box.innerHTML = '<h2 class="tl-h">📿 Digital Tasbih</h2><div class="tl-mode"><button type="button" class="tl-mb" data-m="az">🕌 Adhkar</button><button type="button" class="tl-mb" data-m="ct">📿 Counter</button><button type="button" class="tl-mb" data-m="tr">📊 Tracker</button></div><div id="tlTbBody"></div>';
     var inner = box.querySelector("#tlTbBody");
     function paint() {
       Array.prototype.forEach.call(box.querySelectorAll(".tl-mb"), function (b) { b.classList.toggle("on", b.getAttribute("data-m") === mode); });
