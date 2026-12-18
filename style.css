@@ -798,3 +798,24 @@ body{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .qc>b{flex:1;min-width:0;font-size:12.5px;line-height:1.2;overflow-wrap:anywhere}
 .qc>b.qc-ar{font-family:"IndoPak Waqf Lazim","Scheherazade New",serif;font-size:18px;font-weight:400;line-height:28px;text-align:right;color:var(--primary);white-space:nowrap;overflow:hidden}
 .qc small{flex:none;font-size:10px;opacity:.6}
+/* তাসবীহ: কাউন্টার ফিক্সড, লেখা নিচ দিয়ে স্ক্রল; হিসনুল মুসলিম শিরোনাম-তালিকা */
+.tl-fix{position:sticky;top:calc(var(--bar-h) + env(safe-area-inset-top));z-index:8;margin:-14px -12px 6px;padding:8px 12px 4px;background:var(--card-bg);border-bottom:1px solid var(--border-light);border-radius:16px 16px 0 0}
+.tl-fix .tl-meta{margin:0 6px 4px}
+.tl-hl{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.tl-hrow{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:10px 14px;font:inherit;font-size:15px;font-weight:700;text-align:left;color:var(--primary);background:var(--primary-light);border:1.5px solid color-mix(in srgb,var(--primary) 30%,transparent);border-radius:12px;cursor:pointer}
+.tl-hrow span{flex:1}.tl-hrow small{font-size:12px;font-weight:600;color:var(--text-muted)}.tl-hrow em{font-style:normal;font-size:20px;opacity:.6}
+.tl-hd{margin:2px 0 8px}.tl-hd .tl-b{flex:none;min-height:38px;font-size:13.5px}
+.tl-hit{margin:0 0 14px}
+/* ডিজিটাল তাসবীহ ছবি: বড় বোতাম = গণনা, ছোট বোতাম = রিসেট */
+.tl-dev{position:relative;width:min(62vw,250px);margin:2px auto 4px;container-type:inline-size;-webkit-user-select:none;user-select:none}
+.tl-dev img{display:block;width:100%;height:auto;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.28))}
+.tl-dttl{position:absolute;left:19%;right:19%;top:11.6%;text-align:center;font:600 7.4cqw/1 "Times New Roman",Georgia,serif;color:#fff;pointer-events:none;white-space:nowrap}
+.tl-lcd{position:absolute;left:15.6%;width:70.6%;top:17.9%;height:21%;display:flex;align-items:center;justify-content:flex-end;padding:0 3%;box-sizing:border-box;font-family:"Courier New",ui-monospace,monospace;pointer-events:none;overflow:hidden}
+.tl-lcd b,.tl-ghost{font-size:17cqw;font-weight:800;line-height:1;letter-spacing:-.02em;font-style:normal}.tl-lcd b{position:relative;color:#111}
+.tl-ghost{position:absolute;right:3%;color:rgba(0,0,0,.09)}
+.tl-lcd small{position:absolute;left:4%;top:5%;font-size:4.4cqw;color:#333;opacity:.75}
+.tl-dev .tl-tap{position:absolute;left:29%;top:59%;width:43%;height:34%;margin:0;border-radius:50%;background:transparent;box-shadow:none;aspect-ratio:auto}
+.tl-dev .tl-tap:active{background:rgba(0,0,0,.12);transform:none;box-shadow:none}
+.tl-rst{position:absolute;left:66%;top:51.5%;width:18%;height:14%;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tl-rst:active{background:rgba(0,0,0,.18)}
+.tl-fix .tl-dev{width:min(54vw,215px)}
