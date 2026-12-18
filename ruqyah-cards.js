@@ -65,38 +65,6 @@ function gitem(key,i){get("data/ruqyah-hub.json?v=6","h",function(H){var s=SRC[k
   if(m.s)b+='<h3 dir="rtl" lang="ar">الشرح</h3><div class="rc-sub" dir="rtl" lang="ar">'+br(m.s)+'</div>';
   b+='</article><nav class="rc-nav">'+(+i>0?'<a href="#ruqcards/g/'+key+'/'+(+i-1)+'">→ Previous</a>':'<span></span>')+(+i<a.length-1?'<a href="#ruqcards/g/'+key+'/'+(+i+1)+'">Next ←</a>':'<span></span>')+'</nav>';
   root.innerHTML=shell(s.t,"",b,"#ruqcards/"+key);fab(function(){return (x.t||m.g)+"\n\n"+(m.x||"")})})}
-/* সকাল-সন্ধ্যার আযকার: ফুল স্ক্রিন, একটি একটি করে দোয়া + গণনা (তাসবীহ কাউন্টার); শেষ হলে পরেরটি; তীর চিহ্নে আগে-পরে */
-var AZT={azsabah:["أذكار الصباح","Morning Adhkar"],azmasa:["أذكار المساء","Evening Adhkar"]};
-function azflow(key){get("data/ruqyah-hub.json?v=6","h",function(H){
-  var ty=AZT[key][0],L=H.azkar.filter(function(x){return x.ty===ty}),N=L.length,day=new Date().toDateString(),SK="mpAz_"+key;
-  var S={i:0,c:[],d:day};try{var o=JSON.parse(localStorage.getItem(SK)||"null");if(o&&o.d===day&&o.c&&o.c.length===N){S=o}}catch(e){}
-  for(var k=0;k<N;k++)if(typeof S.c[k]!=="number")S.c[k]=0;
-  var done=false,tm=0;
-  function save(){try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}}
-  function vib(n){try{if(navigator.vibrate)navigator.vibrate(n)}catch(e){}}
-  document.body.classList.add("rc-azlock");
-  if(!window.__rcAzW){window.__rcAzW=1;window.addEventListener("hashchange",function(){if(!/^#ruqcards\/az/.test(location.hash))document.body.classList.remove("rc-azlock")})}
-  function draw(){
-    clearTimeout(tm);
-    if(done){root.innerHTML='<div class="rc-az"><div class="rc-az-bar"><button type="button" class="rc-az-x" data-x aria-label="Close">✕</button><b>'+AZT[key][1]+'</b><span></span></div><div class="rc-az-done"><div class="rc-az-ok">✓</div><h2>Alhamdulillah</h2><p>Today\'s '+AZT[key][1]+' completed.</p><button type="button" class="rc-az-b" data-again>Start again</button><button type="button" class="rc-az-b rc-az-b2" data-back>View last dua</button></div></div>';
-      root.querySelector("[data-x]").onclick=function(){go("")};root.querySelector("[data-again]").onclick=function(){S={i:0,c:L.map(function(){return 0}),d:day};done=false;save();draw()};root.querySelector("[data-back]").onclick=function(){done=false;S.i=N-1;draw()};return}
-    var x=L[S.i],n=x.n||1,c=Math.min(S.c[S.i],n),fin=c>=n;
-    var h='<div class="rc-az"><div class="rc-az-bar"><button type="button" class="rc-az-x" data-x aria-label="Close">✕</button><b>'+AZT[key][1]+'</b><span class="rc-az-p">'+bn(S.i+1)+' / '+bn(N)+'</span></div>'
-     +'<div class="rc-az-prog"><i style="width:'+Math.round((S.i+(fin?1:c/n))/N*100)+'%"></i></div>'
-     +'<div class="rc-az-body"><div class="rc-az-card">'+(x.i?'<p class="rc-az-i" dir="rtl" lang="ar">'+esc(x.i)+'</p>'+(x.ib?'<p class="rc-az-ib">'+esc(x.ib)+'</p>':''):'')+'<div class="rc-az-t" dir="rtl" lang="ar">'+br(x.z)+'</div>'+(x.zb?'<div class="rc-az-bn">'+br(x.zb)+'</div>':'')+'</div></div>'
-     +'<div class="rc-az-foot"><button type="button" class="rc-az-ar" data-prev aria-label="Previous dua"'+(S.i<=0?' disabled':'')+'>‹</button>'
-     +'<button type="button" class="rc-az-cnt'+(fin?' fin':'')+'" data-cnt aria-label="Count"><b>'+bn(c)+'</b><small>'+(n>1?'/ '+bn(n)+' times':(fin?'Done · tap to read again':'1 time'))+'</small></button>'
-     +'<button type="button" class="rc-az-ar" data-next aria-label="Next dua"'+(S.i>=N-1?' disabled':'')+'>›</button></div></div>';
-    root.innerHTML=h;
-    var body=root.querySelector(".rc-az-body");if(body)body.scrollTop=0;
-    root.querySelector("[data-x]").onclick=function(){go("")};
-    root.querySelector("[data-prev]").onclick=function(){if(S.i>0){S.i--;save();draw()}};
-    root.querySelector("[data-next]").onclick=function(){if(S.i<N-1){S.i++;save();draw()}};
-    root.querySelector("[data-cnt]").onclick=function(){
-      var cur=S.c[S.i];if(cur>=n){cur=0}  /* পড়া শেষ দোয়া আবার চাপলে নতুন করে গোনা শুরু */
-      cur++;S.c[S.i]=cur;save();
-      if(cur>=n){vib(50);draw();tm=setTimeout(function(){if(S.i<N-1){S.i++;save();draw()}else{done=true;try{window.MR_AMAL&&MR_AMAL.mark("az:"+key)}catch(e){}draw()}},450)}else{vib(12);draw()}}}
-  draw()})}
 /* তাফসীর (التفسير الميسر) ও মা'আনী (শব্দার্থ) — সূরা বেছে আয়াত ধরে */
 var QI=null,QT={tafsir:["التفسير الميسر","তাফসীর (আল-মুয়াসসার)"],ma3any:["معاني الكلمات","কুরআনের শব্দার্থ (মা'আনী)"]};
 function qidx(cb){if(QI)return cb(QI);fetch("data/tafsir/index.json?v=1").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){QI=j;cb(j)}).catch(function(){root.innerHTML=shell("","",'<p class="rc-err">Could not load. Please try again.</p>')})}
@@ -134,7 +102,7 @@ window.__mpRuqCards=function(a,b,c){
   if(a==="privacy")return privacy();
   if(a==="tafsir"||a==="ma3any")return b?qsurah(a,+b,+c||0):qlist(a);
   if(a==="raseedy"){location.replace("#tasbih");return}
-  if(AZT[a])return azflow(a);
+  if(a==="azsabah"||a==="azmasa"){try{var hr=new Date().getHours();localStorage.setItem("mpTbMode","az");localStorage.setItem("mpAzTab",(a==="azsabah"?"sb":"ms")+"|"+(hr>=4&&hr<12?"sb":(hr>=15&&hr<21?"ms":"ot")))}catch(e){}location.replace("#tasbih");return}
   if(a==="g")return gitem(b,c);
   if(SRC[a])return glist(a);
   if(/^\d+$/.test(a))return card(a); // পুরনো লিংক

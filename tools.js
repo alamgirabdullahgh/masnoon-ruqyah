@@ -305,13 +305,13 @@
           return;
         }
         var x = L[S.i], n = +x.n || 1, c = Math.min(S.c[S.i], n), fin = c >= n;
-        body.innerHTML = counterUI(S.i + 1, N, (S.i + (fin ? 1 : c / n)) / N, x.z, x.i, "", c, n, fin, S.i <= 0, S.i >= N - 1);
+        body.innerHTML = counterUI(S.i + 1, N, (S.i + (fin ? 1 : c / n)) / N, x.z, x.i, "", c, n, fin, S.i <= 0, S.i >= N - 1, false, x.zb, x.ib);
         wire(body, {
           prev: function () { if (S.i > 0) { S.i--; save(); draw(); } },
           next: function () { if (S.i < N - 1) { S.i++; save(); draw(); } },
           tap: function () {
             var q = S.c[S.i]; if (q >= n) q = 0; q++; S.c[S.i] = q; save();
-            if (q >= n) { vib(50); draw(); tm = setTimeout(function () { if (S.i < N - 1) { S.i++; save(); draw(); } else { done = true; draw(); } }, 450); } else { vib(12); draw(); }
+            if (q >= n) { vib(50); draw(); tm = setTimeout(function () { if (S.i < N - 1) { S.i++; save(); draw(); } else { done = true; try { window.MR_AMAL && MR_AMAL.mark("az:" + (cur === "sb" ? "azsabah" : "azmasa")); } catch (e) { } draw(); } }, 450); } else { vib(12); draw(); }
           }
         });
       }
@@ -333,7 +333,7 @@
         if (i < 0 || i >= N) i = 0;
         var x = L[i];
         var gs = '<div class="tl-chips tl-azg">' + groups.map(function (g, k) { return '<button type="button" class="tl-chip' + (k === S.g ? " on" : "") + '" data-g="' + k + '">' + esc(gName(g)) + '</button>'; }).join("") + '</div>';
-        body.innerHTML = gs + counterUI(i + 1, N, (i + 1) / N, x.z, "", x.t, 0, 1, false, i <= 0, i >= N - 1, true);
+        body.innerHTML = gs + counterUI(i + 1, N, (i + 1) / N, x.z, "", x.t, 0, 1, false, i <= 0, i >= N - 1, true, x.zb, "", x.tb);
         Array.prototype.forEach.call(body.querySelectorAll("[data-g]"), function (b) { b.onclick = function () { S.g = +b.getAttribute("data-g"); S.pick = 1; save(); draw(); }; });
         wire(body, {
           prev: function () { if (i > 0) { S.i[S.g] = i - 1; S.pick = 1; save(); draw(); } },
@@ -344,11 +344,13 @@
       }
       draw();
     }
-    function counterUI(pos, N, frac, z, virtue, head, c, n, fin, first, last, once) {
+    function counterUI(pos, N, frac, z, virtue, head, c, n, fin, first, last, once, zb, ib, hb) {
       return '<div class="tl-azbar"><b>' + bn(pos) + ' / ' + bn(N) + '</b><span class="tl-azp"><i style="width:' + Math.round(frac * 100) + '%"></i></span></div>' +
-        (head ? '<div class="tl-azh">' + esc(BNT[head] || head) + '</div>' : '') +
+        (head ? '<div class="tl-azh">' + esc(hb || BNT[head] || head) + '</div>' : '') +
         '<div class="tl-azt ar" dir="rtl" lang="ar">' + nl(z) + '</div>' +
-        (virtue ? '<p class="tl-azv">' + esc(BNI[virtue] || virtue) + '</p>' : '') +
+        (zb ? '<div class="tl-azb" dir="ltr" lang="bn" style="margin:10px 0;line-height:1.75;font-size:15px">' + nl(zb) + '</div>' : '') +
+        (virtue ? (ib ? '<p class="tl-azv ar" dir="rtl" lang="ar">' + esc(virtue) + '</p><p class="tl-azv" dir="ltr" lang="bn">' + esc(ib) + '</p>' : '<p class="tl-azv">' + esc(BNI[virtue] || virtue) + '</p>') : '') +
+        (zb ? '<p class="tl-azv" style="font-size:11.5px;opacity:.7">Bengali translation: not yet reviewed by a scholar.</p>' : '') +
         '<div class="tl-azfoot"><button type="button" class="tl-azar" data-prev aria-label="আগের দোয়া"' + (first ? " disabled" : "") + '>‹</button>' +
         '<button type="button" class="tl-azcnt' + (fin ? " fin" : "") + '" data-tap aria-label="গণনা">' +
         (once ? '<b>✓</b><small>পড়লাম · পরেরটি</small>' : '<b>' + bn(c) + '</b><small>' + (n > 1 ? '/ ' + bn(n) + ' বার' : (fin ? 'পড়া হয়েছে · আবার চাপলে নতুন গণনা' : '১ বার')) + '</small>') + '</button>' +
