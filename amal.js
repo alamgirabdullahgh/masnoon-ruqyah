@@ -5,8 +5,8 @@
    ডেটা: {"YYYY-MM-DD":{"t0":33,"az:azsabah":1,...}}  t0..t6 = তাসবীহ কাউন্টারের যিকির (ক্রম tools.js-এর PRE-এর মতো)। */
 (function(){"use strict";
 var K="mpAmal",FB=window.MR_FB,AU=function(){return window.MR_AUTH||null};
-var NAMES={t0:"SubhanAllah",t1:"Alhamdulillah",t2:"Allahu Akbar",t3:"La ilaha illallah",t4:"Astaghfirullah",t5:"Durood Sharif",t6:"Free count","az:azsabah":"Morning Adhkar","az:azmasa":"Evening Adhkar"};
-var ORDER=["az:azsabah","az:azmasa","t0","t1","t2","t3","t4","t5","t6"];
+var NAMES={t0:"SubhanAllah",t1:"Alhamdulillah",t2:"Allahu Akbar",t3:"La ilaha illallah",t4:"Astaghfirullah",t5:"Durood Sharif",t6:"Free count",t7:"SubhanAllahi wa bihamdihi",t8:"SubhanAllahi wa bihamdihi, SubhanAllahil Azeem",t9:"SubhanAllah, Alhamdulillah, La ilaha illallah, Allahu Akbar",t10:"La ilaha illa anta subhanaka (Yunus)","az:azsabah":"Morning Adhkar","az:azmasa":"Evening Adhkar"};
+var ORDER=["az:azsabah","az:azmasa","t0","t1","t2","t3","t4","t5","t7","t8","t9","t10","t6"];var OPEN="0000-00-00";
 var D=load(),synced=null,state="local",tm=0,pulled=null,subs=[];
 function load(){try{var o=JSON.parse(localStorage.getItem(K)||"{}");return o&&typeof o==="object"?o:{}}catch(e){return{}}}
 function persist(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
@@ -40,7 +40,7 @@ function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
 function active(r){return r&&Object.keys(r).length>0}
-function firstDay(){var k=Object.keys(D).filter(function(d){return active(D[d])}).sort();return k[0]||null}
+function firstDay(){var k=Object.keys(D).filter(function(d){return d!==OPEN&&active(D[d])}).sort();return k[0]||null}
 function streak(){var n=0,d=new Date();if(!active(D[dk(d)]))d.setDate(d.getDate()-1);while(active(D[dk(d)])){n++;d.setDate(d.getDate()-1)}return n}
 function cnt(v,k){return k.indexOf("az:")===0?"Done":String(v)}
 function page(box){css();var cur=new Date();cur.setDate(1);var sel=dk();
@@ -76,5 +76,8 @@ function page(box){css();var cur=new Date();cur.setDate(1);var sel=dk();
     Array.prototype.forEach.call(box.querySelectorAll("[data-d]"),function(b){b.onclick=function(){sel=b.getAttribute("data-d");draw()}});
     var bi=box.querySelector("[data-in]");if(bi)bi.onclick=function(){try{AU().open("in")}catch(e){}}}
   var f=function(){if(!box.isConnected){var i=subs.indexOf(f);if(i>=0)subs.splice(i,1);return}draw()};subs.push(f);draw()}
-window.MR_AMAL={log:log,mark:mark,page:page,all:function(){return D},sync:pull};
+function total(key){var n=0;Object.keys(D).forEach(function(d){n+=+(D[d]&&D[d][key])||0});return n}
+function today(key){return+(D[dk()]&&D[dk()][key])||0}
+function openAdd(key,n){if(!(n>0))return;var r=D[OPEN]||(D[OPEN]={});r[key]=(+r[key]||0)+n;persist();push();note()}
+window.MR_AMAL={log:log,mark:mark,page:page,total:total,today:today,openAdd:openAdd,all:function(){return D},sync:pull};
 })();

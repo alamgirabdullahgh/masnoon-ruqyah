@@ -144,16 +144,32 @@
 
   /* ───────── ডিজিটাল তাসবীহ ───────── */
   var PRE = [
-    ["সুবহানাল্লাহ", "سُبْحَانَ ٱللَّٰهِ"],
-    ["আলহামদুলিল্লাহ", "ٱلْحَمْدُ لِلَّٰهِ"],
-    ["আল্লাহু আকবার", "ٱللَّٰهُ أَكْبَرُ"],
-    ["লা ইলাহা ইল্লাল্লাহ", "لَا إِلَٰهَ إِلَّا ٱللَّٰهُ"],
-    ["আস্তাগফিরুল্লাহ", "أَسْتَغْفِرُ ٱللَّٰهَ"],
-    ["দরূদ শরীফ", "ٱللَّٰهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ"],
-    ["মুক্ত গণনা", ""]
+    ["সুবহানাল্লাহ", "سُبْحَانَ ٱللَّٰهِ", 2],
+    ["আলহামদুলিল্লাহ", "ٱلْحَمْدُ لِلَّٰهِ", -1],
+    ["আল্লাহু আকবার", "ٱللَّٰهُ أَكْبَرُ", -1],
+    ["লা ইলাহা ইল্লাল্লাহ", "لَا إِلَٰهَ إِلَّا ٱللَّٰهُ", 0],
+    ["আস্তাগফিরুল্লাহ", "أَسْتَغْفِرُ ٱللَّٰهَ", -1],
+    ["দরূদ শরীফ", "ٱللَّٰهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ", 1],
+    ["মুক্ত গণনা", "", -1],
+    ["সুবহানাল্লাহি ওয়া বিহামদিহি", "سبحان الله وبحمده", 3],
+    ["…বিহামদিহি, সুবহানাল্লাহিল আযীম", "سبحان الله وبحمده، سبحان الله العظيم", 4],
+    ["চার তাসবীহ একসাথে", "سبحان الله والحمد لله ولا إله إلا الله والله أكبر", 5],
+    ["ইউনুস (আ.)-এর দোয়া", "لا إله إلا أنت سبحانك إني كنت من الظالمين", 6]
   ];
+  var ORD = [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 6];
   var TARGETS = [33, 99, 100, 0];
+  var VIRT = null;
+  /* পুরনো রাসিদীর (My Dhikr Count) জমা সংখ্যা একবার "আগের জমা" হিসেবে নতুন মোটে ঢোকে */
+  function migrateRaseedy() {
+    if (!window.MR_AMAL || store("mpRaseedyMig")) return;
+    try {
+      var a = JSON.parse(store("mpRaseedy") || "[]"), map = [3, 5, 0, 7, 8, 9, 10];
+      for (var i = 0; i < 7; i++) { var v = +a[i] || 0; if (v > 0) MR_AMAL.openAdd("t" + map[i], v); }
+    } catch (e) { }
+    store("mpRaseedyMig", "1");
+  }
   function counterPage(box) {
+    migrateRaseedy();
     var S = { i: 0, c: {}, l: {}, t: 33, v: true };
     try { var o = JSON.parse(store("mpTasbih") || "null"); if (o && typeof o === "object") { S.i = +o.i || 0; S.c = o.c || {}; S.l = o.l || {}; S.t = TARGETS.indexOf(+o.t) >= 0 ? +o.t : 33; S.v = o.v !== false; } } catch (e) { }
     if (S.i < 0 || S.i >= PRE.length) S.i = 0;
@@ -170,15 +186,18 @@
       '<div class="tl-meta"><span id="tlLap"></span><span id="tlTot"></span></div>' +
       '<div class="tl-tgs" id="tlTgs"></div>' +
       '<div class="tl-row"><button type="button" class="tl-b" id="tlUndo">↩ একটি কমান</button><button type="button" class="tl-b" id="tlVib"></button><button type="button" class="tl-b tl-bad" id="tlReset">🔄 রিসেট</button></div>' +
+      '<div class="tl-row"><button type="button" class="tl-b" id="tlAdd">➕ Add number</button></div>' +
+      '<div id="tlVt"></div>' +
       '</div>';
 
     var chips = box.querySelector("#tlChips"), ar = box.querySelector("#tlAr"), cnt = box.querySelector("#tlCnt"), tg = box.querySelector("#tlTg"),
-      fg = box.querySelector("#tlFg"), lap = box.querySelector("#tlLap"), tot = box.querySelector("#tlTot"), tgs = box.querySelector("#tlTgs"), vib = box.querySelector("#tlVib");
+      fg = box.querySelector("#tlFg"), lap = box.querySelector("#tlLap"), tot = box.querySelector("#tlTot"), tgs = box.querySelector("#tlTgs"), vib = box.querySelector("#tlVib"), vt = box.querySelector("#tlVt");
 
     function n() { return +S.c[S.i] || 0; }
+    function key() { return "t" + S.i; }
     function render() {
-      chips.innerHTML = ""; PRE.forEach(function (p, k) {
-        var b = el("button", "tl-chip" + (k === S.i ? " on" : ""), p[0]); b.type = "button";
+      chips.innerHTML = ""; ORD.forEach(function (k) {
+        var b = el("button", "tl-chip" + (k === S.i ? " on" : ""), PRE[k][0]); b.type = "button";
         b.onclick = function () { S.i = k; save(); render(); }; chips.appendChild(b);
       });
       ar.textContent = PRE[S.i][1]; ar.style.display = PRE[S.i][1] ? "" : "none";
@@ -186,27 +205,42 @@
       tg.textContent = S.t ? "লক্ষ্য: " + bn(S.t) : "লক্ষ্য: অসীম";
       fg.style.strokeDashoffset = (S.t ? C * (1 - Math.min(1, c / S.t)) : C).toFixed(1);
       lap.textContent = "চক্র সম্পন্ন: " + bn(+S.l[S.i] || 0);
-      var all = 0; Object.keys(S.c).forEach(function (k) { all += +S.c[k] || 0; }); tot.textContent = "মোট (সব যিকির): " + bn(all + Object.keys(S.l).reduce(function (a, k) { return a + (+S.l[k] || 0) * (S.t || 0); }, 0));
+      tot.textContent = window.MR_AMAL ? "আজ: " + bn(MR_AMAL.today(key())) + " · মোট: " + bn(MR_AMAL.total(key())) : "";
       tgs.innerHTML = ""; TARGETS.forEach(function (t) {
         var b = el("button", "tl-chip" + (t === S.t ? " on" : ""), t ? bn(t) : "∞"); b.type = "button";
         b.onclick = function () { S.t = t; save(); render(); }; tgs.appendChild(b);
       });
       vib.textContent = S.v ? "📳 কম্পন: চালু" : "📴 কম্পন: বন্ধ";
+      var vi = PRE[S.i][2];
+      if (vi >= 0 && VIRT && VIRT[vi]) {
+        vt.innerHTML = '<h3 style="margin:16px 0 6px;font-size:15px">Virtue</h3><div class="ar" dir="rtl" lang="ar" style="white-space:pre-line;line-height:2;font-size:17px;padding:12px;border:1px solid var(--border);border-radius:14px;background:var(--card-bg)"></div>';
+        vt.lastChild.textContent = VIRT[vi];
+      } else vt.innerHTML = "";
     }
     function buzz(p) { if (S.v) { try { navigator.vibrate && navigator.vibrate(p); } catch (e) { } } }
     box.querySelector("#tlTap").onclick = function () {
       var c = n() + 1;
-      if (S.t && c >= S.t) { if (window.MR_AMAL) MR_AMAL.log("t" + S.i, 1); S.c[S.i] = 0; S.l[S.i] = (+S.l[S.i] || 0) + 1; buzz([70, 50, 70]); cnt.textContent = bn(S.t); fg.style.strokeDashoffset = "0"; setTimeout(render, 220); }
+      if (window.MR_AMAL) MR_AMAL.log(key(), 1);
+      if (S.t && c >= S.t) { S.c[S.i] = 0; S.l[S.i] = (+S.l[S.i] || 0) + 1; buzz([70, 50, 70]); cnt.textContent = bn(S.t); fg.style.strokeDashoffset = "0"; setTimeout(render, 220); }
       else { S.c[S.i] = c; buzz(18); render(); }
-      save(); if (window.MR_AMAL) MR_AMAL.log("t" + S.i, 1);
+      save();
     };
-    box.querySelector("#tlUndo").onclick = function () { var c = n(); if (c > 0) { S.c[S.i] = c - 1; save(); render(); if (window.MR_AMAL) MR_AMAL.log("t" + S.i, -1); } };
+    box.querySelector("#tlUndo").onclick = function () {
+      var c = n();
+      if (c > 0) { S.c[S.i] = c - 1; save(); if (window.MR_AMAL) MR_AMAL.log(key(), -1); render(); }
+    };
+    box.querySelector("#tlAdd").onclick = function () {
+      var v = prompt("How many to add?", ""); if (v == null) return;
+      v = parseInt(String(v).replace(/[০-৯]/g, function (d) { return BD.indexOf(d); }), 10);
+      if (v > 0 && window.MR_AMAL) { MR_AMAL.log(key(), v); render(); }
+    };
     vib.onclick = function () { S.v = !S.v; save(); render(); if (S.v) buzz(30); };
     box.querySelector("#tlReset").onclick = function () {
       if (!n() && !(+S.l[S.i])) return;
-      if (confirm("“" + PRE[S.i][0] + "”-এর গণনা ও চক্র শূন্য করবেন?")) { S.c[S.i] = 0; S.l[S.i] = 0; save(); render(); }
+      if (confirm("“" + PRE[S.i][0] + "”-এর বর্তমান গণনা ও চক্র শূন্য করবেন? (মোট ও ইতিহাস থাকবে)")) { S.c[S.i] = 0; S.l[S.i] = 0; save(); render(); }
     };
     render();
+    if (!VIRT) fetch("data/raseedy.json?v=1").then(function (r) { return r.json(); }).then(function (H) { VIRT = H; if (box.isConnected) render(); }).catch(function () { });
   }
 
   /* ───────── আযকার (তাসবীহ কাউন্টারের ভেতরে): সকাল → সকালের, সন্ধ্যা → সন্ধ্যার, অন্য সময় → অন্যান্য সময়ের আযকার ───────── */

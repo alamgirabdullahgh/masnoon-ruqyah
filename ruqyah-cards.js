@@ -121,26 +121,6 @@ function qsurah(mode,n,ay){qidx(function(I){var S=I[n-1];if(!S)return go(mode);
    var sel=document.getElementById("rcQs");sel.onchange=function(){var e=document.getElementById("rcay"+sel.value);if(e)e.scrollIntoView({behavior:"smooth",block:"start"})};
    if(ay){var e=document.getElementById("rcay"+ay);if(e){sel.value=String(ay);setTimeout(function(){e.scrollIntoView()},60)}}
   }).catch(function(){root.innerHTML=shell("","",'<p class="rc-err">Could not load. Please try again.</p>')})})}
-/* রাসিদী (رصيدي) — ৭টি যিকিরের গণনা ও ফযীলত; সংখ্যা ফোনেই জমা থাকে */
-var RZ=[["لا إله إلا الله","লা ইলাহা ইল্লাল্লাহ"],["الصلاة على النبي ﷺ","নবী ﷺ-এর ওপর দরূদ"],["سبحان الله","সুবহানাল্লাহ"],["سبحان الله وبحمده","সুবহানাল্লাহি ওয়া বিহামদিহি"],["سبحان الله وبحمده، سبحان الله العظيم","সুবহানাল্লাহি ওয়া বিহামদিহি, সুবহানাল্লাহিল আযীম"],["سبحان الله والحمد لله ولا إله إلا الله والله أكبر","সুবহানাল্লাহি ওয়াল হামদুলিল্লাহি ওয়া লা ইলাহা ইল্লাল্লাহু ওয়াল্লাহু আকবার"],["لا إله إلا أنت سبحانك إني كنت من الظالمين","লা ইলাহা ইল্লা আনতা সুবহানাকা ইন্নী কুনতু মিনায যালিমীন"]];
-function rzGet(){var a=[];try{a=JSON.parse(localStorage.getItem("mpRaseedy")||"[]")}catch(e){}for(var i=0;i<7;i++)a[i]=+a[i]||0;return a}
-function rzSet(a){try{localStorage.setItem("mpRaseedy",JSON.stringify(a))}catch(e){}}
-function raseedy(i){
-  var C=rzGet();
-  if(i===undefined||i===""||i===null){var h='<div class="rc-list">';RZ.forEach(function(z,k){h+='<a class="rc-row rc-rz" href="#ruqcards/raseedy/'+(k+1)+'"><span class="rc-n">'+bn(C[k])+'</span><span class="rc-rzt"><b dir="rtl" lang="ar">'+esc(z[0])+'</b><small>'+esc(z[1])+'</small></span></a>'});h+='</div><p class="rc-info rc-rzn">Tap a dhikr name to open its counter and virtue hadith. Counts are stored on your phone.</p>';
-    root.innerHTML=shell("رصيدي","My Dhikr Count (Rasidi)",h,"#ruqcards");return}
-  var k=(+i)-1,z=RZ[k];if(!z)return go("raseedy");
-  fetch("data/raseedy.json?v=1").then(function(r){return r.json()}).then(function(H){
-    var vib=true;try{vib=localStorage.getItem("mpRaseedyVib")!=="0"}catch(e){}
-    function draw(){var C=rzGet();
-      root.innerHTML=shell("رصيدي",esc(z[1]),'<div class="rc-rzc"><div class="rc-rzh" dir="rtl" lang="ar">'+esc(z[0])+'</div><button type="button" class="rc-rzb" id="rzTap" aria-label="Increase count"><b>'+bn(C[k])+'</b><small>Tap to count</small></button>'
-       +'<div class="rc-rzr"><button type="button" id="rzVib" class="'+(vib?"on":"")+'">📳 Vibration '+(vib?"On":"Off")+'</button><button type="button" id="rzAdd">➕ Add number</button><button type="button" id="rzRst">⟲ Reset to 0</button></div>'
-       +'<h3 class="rc-rzf">Virtue</h3><div class="rc-tf" dir="rtl" lang="ar">'+br(H[k]||"")+'</div></div><nav class="rc-nav">'+(k>0?'<a href="#ruqcards/raseedy/'+k+'">→ Previous</a>':'<span></span>')+(k<6?'<a href="#ruqcards/raseedy/'+(k+2)+'">Next ←</a>':'<span></span>')+'</nav>',"#ruqcards/raseedy");
-      document.getElementById("rzTap").onclick=function(){var A=rzGet();A[k]++;rzSet(A);try{if(vib&&navigator.vibrate)navigator.vibrate(12)}catch(e){}document.querySelector("#rzTap b").textContent=bn(A[k])};
-      document.getElementById("rzVib").onclick=function(){vib=!vib;try{localStorage.setItem("mpRaseedyVib",vib?"1":"0")}catch(e){}draw()};
-      document.getElementById("rzAdd").onclick=function(){var v=prompt("How many to add?","");if(v==null)return;v=parseInt(String(v).replace(/[০-৯]/g,function(d){return "০১২৩৪৫৬৭৮৯".indexOf(d)}),10);if(v>0){var A=rzGet();A[k]+=v;rzSet(A);draw()}};
-      document.getElementById("rzRst").onclick=function(){if(confirm("Reset the count of this dhikr to 0?")){var A=rzGet();A[k]=0;rzSet(A);draw()}}}
-    draw()}).catch(function(){root.innerHTML=shell("","",'<p class="rc-err">Could not load.</p>')})}
 function privacy(){root.innerHTML=shell("Privacy Notice","",'<article class="rc-full"><div class="rc-sub">This section does not collect or send any personal information. The texts are inside the app. Files are downloaded from the archive server only when you play audio, so the internet is needed then. Your theme choice is stored on your phone only.</div></article>',"#ruqcards")}
 function go(h){location.hash="#ruqcards"+(h?"/"+h:"")}
 window.__mpRuqCards=function(a,b,c){
@@ -153,7 +133,7 @@ window.__mpRuqCards=function(a,b,c){
   if(a==="audio")return audio();
   if(a==="privacy")return privacy();
   if(a==="tafsir"||a==="ma3any")return b?qsurah(a,+b,+c||0):qlist(a);
-  if(a==="raseedy")return raseedy(b);
+  if(a==="raseedy"){location.replace("#tasbih");return}
   if(AZT[a])return azflow(a);
   if(a==="g")return gitem(b,c);
   if(SRC[a])return glist(a);
