@@ -196,11 +196,11 @@
     function buzz(p) { if (S.v) { try { navigator.vibrate && navigator.vibrate(p); } catch (e) { } } }
     box.querySelector("#tlTap").onclick = function () {
       var c = n() + 1;
-      if (S.t && c >= S.t) { S.c[S.i] = 0; S.l[S.i] = (+S.l[S.i] || 0) + 1; buzz([70, 50, 70]); cnt.textContent = bn(S.t); fg.style.strokeDashoffset = "0"; setTimeout(render, 220); }
+      if (S.t && c >= S.t) { if (window.MR_AMAL) MR_AMAL.log("t" + S.i, 1); S.c[S.i] = 0; S.l[S.i] = (+S.l[S.i] || 0) + 1; buzz([70, 50, 70]); cnt.textContent = bn(S.t); fg.style.strokeDashoffset = "0"; setTimeout(render, 220); }
       else { S.c[S.i] = c; buzz(18); render(); }
-      save();
+      save(); if (window.MR_AMAL) MR_AMAL.log("t" + S.i, 1);
     };
-    box.querySelector("#tlUndo").onclick = function () { var c = n(); if (c > 0) { S.c[S.i] = c - 1; save(); render(); } };
+    box.querySelector("#tlUndo").onclick = function () { var c = n(); if (c > 0) { S.c[S.i] = c - 1; save(); render(); if (window.MR_AMAL) MR_AMAL.log("t" + S.i, -1); } };
     vib.onclick = function () { S.v = !S.v; save(); render(); if (S.v) buzz(30); };
     box.querySelector("#tlReset").onclick = function () {
       if (!n() && !(+S.l[S.i])) return;
@@ -328,11 +328,11 @@
 
   function tasbihPage(box) {
     var mode = store("mpTbMode") || "az";
-    box.innerHTML = '<h2 class="tl-h">📿 তাসবীহ ও আযকার</h2><div class="tl-mode"><button type="button" class="tl-mb" data-m="az">🕌 আযকার</button><button type="button" class="tl-mb" data-m="ct">📿 তাসবীহ গণনা</button></div><div id="tlTbBody"></div>';
+    box.innerHTML = '<h2 class="tl-h">📿 তাসবীহ ও আযকার</h2><div class="tl-mode"><button type="button" class="tl-mb" data-m="az">🕌 আযকার</button><button type="button" class="tl-mb" data-m="ct">📿 তাসবীহ গণনা</button><button type="button" class="tl-mb" data-m="tr">📊 Tracker</button></div><div id="tlTbBody"></div>';
     var inner = box.querySelector("#tlTbBody");
     function paint() {
       Array.prototype.forEach.call(box.querySelectorAll(".tl-mb"), function (b) { b.classList.toggle("on", b.getAttribute("data-m") === mode); });
-      inner.innerHTML = ""; if (mode === "az") azPage(inner); else counterPage(inner);
+      inner.innerHTML = ""; if (mode === "az") azPage(inner); else if (mode === "tr" && window.MR_AMAL) MR_AMAL.page(inner); else counterPage(inner);
     }
     Array.prototype.forEach.call(box.querySelectorAll(".tl-mb"), function (b) { b.onclick = function () { mode = b.getAttribute("data-m"); store("mpTbMode", mode); paint(); }; });
     paint();

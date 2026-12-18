@@ -95,7 +95,7 @@ function azflow(key){get("data/ruqyah-hub.json?v=6","h",function(H){
     root.querySelector("[data-cnt]").onclick=function(){
       var cur=S.c[S.i];if(cur>=n){cur=0}  /* পড়া শেষ দোয়া আবার চাপলে নতুন করে গোনা শুরু */
       cur++;S.c[S.i]=cur;save();
-      if(cur>=n){vib(50);draw();tm=setTimeout(function(){if(S.i<N-1){S.i++;save();draw()}else{done=true;draw()}},450)}else{vib(12);draw()}}}
+      if(cur>=n){vib(50);draw();tm=setTimeout(function(){if(S.i<N-1){S.i++;save();draw()}else{done=true;try{window.MR_AMAL&&MR_AMAL.mark("az:"+key)}catch(e){}draw()}},450)}else{vib(12);draw()}}}
   draw()})}
 /* তাফসীর (التفسير الميسر) ও মা'আনী (শব্দার্থ) — সূরা বেছে আয়াত ধরে */
 var QI=null,QT={tafsir:["التفسير الميسر","তাফসীর (আল-মুয়াসসার)"],ma3any:["معاني الكلمات","কুরআনের শব্দার্থ (মা'আনী)"]};

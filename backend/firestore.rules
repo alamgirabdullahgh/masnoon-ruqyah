@@ -20,6 +20,14 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // আমল ট্র্যাকার: শুধু নিজের (users/{uid}/amal/log); একটি স্ট্রিং ফিল্ড d (JSON) ও u (সময়)
+    match /users/{uid}/amal/{doc} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['d','u'])
+        && request.resource.data.d is string && request.resource.data.d.size() < 300000;
+    }
+
     // রাকির প্রকাশ্য তালিকা: সবাই পড়বে, শুধু অ্যাডমিন লিখবে (ফোন নম্বর এখানে রাখবেন না)
     match /raqis/{id} {
       allow read: if true;
