@@ -134,3 +134,5 @@ body.rc-azlock{overflow:hidden}
 #mpRuqCards .rc-rzr{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
 #mpRuqCards .rc-rzr button{padding:9px 14px;border:0;border-radius:12px;background:rgba(255,255,255,.14);color:#eef4f1;font:inherit;font-size:14px;cursor:pointer}#mpRuqCards .rc-rzr button.on{background:#e0b45a;color:#10241f}
 #mpRuqCards .rc-rzf{margin:18px 0 6px;color:#e0b45a;font-size:16px}
+
+#mpRuqCards .rc-az-ib{margin:-6px 0 12px;padding:0 4px;color:#b7c8c0;font:400 14.5px/1.7 system-ui,"Noto Sans Bengali",sans-serif;text-align:left}#mpRuqCards .rc-az-bn{margin-top:14px;padding-top:12px;border-top:1px dashed rgba(224,180,90,.35);color:#d9e4de;font:400 16px/1.85 system-ui,"Noto Sans Bengali",sans-serif;text-align:left}

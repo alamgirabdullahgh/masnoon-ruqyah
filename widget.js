@@ -166,8 +166,10 @@
     return { lat: PLACES[0][1], lng: PLACES[0][2], auto: false };
   }
   function inBd(lat, lng) { return lat >= 20.5 && lat <= 26.7 && lng >= 87.9 && lng <= 92.8; }
+  var PLACE_EN = {"ঢাকা": "Dhaka", "চট্টগ্রাম": "Chattogram", "রাজশাহী": "Rajshahi", "খুলনা": "Khulna", "বরিশাল": "Barishal", "সিলেট": "Sylhet", "রংপুর": "Rangpur", "ময়মনসিংহ": "Mymensingh", "কুমিল্লা": "Cumilla", "নারায়ণগঞ্জ": "Narayanganj", "গাজীপুর": "Gazipur", "ফরিদপুর": "Faridpur", "বগুড়া": "Bogura", "যশোর": "Jashore", "কক্সবাজার": "Cox's Bazar", "নোয়াখালী": "Noakhali", "দিনাজপুর": "Dinajpur", "টাঙ্গাইল": "Tangail", "পাবনা": "Pabna", "বর্তমান অবস্থান": "Current location"};
+  function enPlace(n) { n = String(n || ""); return PLACE_EN[n] || n; }
   function placeName(loc) {
-    if (CFG) return CFG.place + (CFG.auto && !CFG.located ? " 📍" : "");
+    if (CFG) return enPlace(CFG.place) + (CFG.auto && !CFG.located ? " 📍" : "");
     var best = -1, bd = 1e9, i;
     for (i = 0; i < PLACES.length; i++) {
       var dx = (loc.lat - PLACES[i][1]) * 111.2, dy = (loc.lng - PLACES[i][2]) * 111.2 * Math.cos(rad(loc.lat));

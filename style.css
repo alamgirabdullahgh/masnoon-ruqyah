@@ -22,7 +22,7 @@ button,input,select{font-family:inherit}
 .dr-menu{flex:none;width:44px;height:44px;border:0;border-radius:14px;background:rgba(255,255,255,.08);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s}
 .dr-menu:active{background:rgba(255,255,255,.2)}
 .dr-brand{flex:1;display:flex;align-items:center;justify-content:flex-start;gap:10px;min-width:0;padding-left:4px;text-decoration:none;color:inherit}
-.dr-logo{position:relative;flex:none;width:34px;height:34px;display:block}.dr-logo img{width:34px;height:34px;border-radius:9px;display:block;box-shadow:none}.dr-logo-home{position:absolute;right:-3px;bottom:-3px;width:16px;height:16px;border-radius:50%;background:#0a3d30;color:#f6e9c4;display:flex;align-items:center;justify-content:center}.dr-logo-home svg{width:11px;height:11px}
+.dr-logo{position:relative;flex:none;width:44px;height:44px;display:block;color:#f6e9c4}.dr-house{position:absolute;inset:0;width:44px;height:44px}.dr-logo img{position:absolute;left:9px;top:16px;width:26px;height:26px;border-radius:8px;display:block;box-shadow:none}
 .dr-brand .dr-bname{font-family:var(--font-display);font-size:20px;letter-spacing:.07em;font-weight:700;color:#f6e9c4;white-space:nowrap;text-shadow:0 1px 0 rgba(0,0,0,.25)}
 .dr-bar-sp{flex:none;width:44px}
 /* ---------- সাইডবার ---------- */
@@ -724,8 +724,8 @@ body.rq-lock{overflow:hidden}
 .dr-sbox input{flex:1;min-width:0;height:44px;box-sizing:border-box;padding:0 16px;font:inherit;font-size:16px;text-align:center;color:var(--primary);background:var(--card-bg);border:1.5px solid var(--border);border-radius:12px;outline:none}
 .dr-sbox input:focus{border-color:var(--accent)}
 .dr-sbox button{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#fff;background:var(--primary);border:0;border-radius:12px;cursor:pointer}
-.dr-nav2{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:12px 16px;font:inherit;color:inherit;background:none;border:0;border-top:1px solid var(--border-light);text-align:left;cursor:pointer}
-.dr-nav2 i{display:flex;font-style:normal}
+.dr-nav2{display:flex;align-items:center;gap:13px;width:calc(100% - 20px);box-sizing:border-box;margin:10px 10px 2px;padding:10px 12px;font:inherit;font-size:15.5px;font-weight:700;color:var(--primary);background:linear-gradient(90deg,var(--accent-light),transparent);border:1px solid var(--border-light);border-radius:14px;text-align:left;cursor:pointer;position:relative}.dr-nav2:active{background:var(--primary-light)}.dr-nav2 span{flex:1}.dr-nav2::after{content:"›";font-size:22px;line-height:1;color:var(--accent);font-weight:700}
+.dr-nav2 i{flex:none;width:38px;height:38px;border-radius:12px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal}
 html.kb .dr-sbox,body.mq-fs .dr-sbox{display:none}
 #mpHub .mp-sec{background:none;border:0;box-shadow:none;padding:0;margin:0 0 16px}
 #mpHub .mp-g{grid-template-columns:repeat(3,minmax(0,1fr))}
