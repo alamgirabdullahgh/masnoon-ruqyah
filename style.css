@@ -22,7 +22,7 @@ button,input,select{font-family:inherit}
 .dr-menu{flex:none;width:44px;height:44px;border:0;border-radius:14px;background:rgba(255,255,255,.08);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s}
 .dr-menu:active{background:rgba(255,255,255,.2)}
 .dr-brand{flex:1;display:flex;align-items:center;justify-content:flex-start;gap:10px;min-width:0;padding-left:4px;text-decoration:none;color:inherit}
-.dr-logo{position:relative;flex:none;width:44px;height:44px;display:block;color:#f6e9c4}.dr-house{position:absolute;inset:0;width:44px;height:44px}.dr-logo img{position:absolute;left:9px;top:16px;width:26px;height:26px;border-radius:8px;display:block;box-shadow:none}
+.dr-logo{position:relative;flex:none;width:34px;height:34px;display:block;color:#f6e9c4}.dr-house{position:absolute;inset:0;width:34px;height:34px}.dr-logo img{position:absolute;left:8px;top:12px;width:18px;height:auto;display:block;box-shadow:none}
 .dr-brand .dr-bname{font-family:var(--font-display);font-size:20px;letter-spacing:.07em;font-weight:700;color:#f6e9c4;white-space:nowrap;text-shadow:0 1px 0 rgba(0,0,0,.25)}
 .dr-bar-sp{flex:none;width:44px}
 /* ---------- সাইডবার ---------- */
