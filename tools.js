@@ -176,7 +176,7 @@
       '<span class="tl-ml"></span>' +
       '<div class="tl-dev"><img src="icons/tasbih-counter.png?v=1" alt="" draggable="false">' +
       '<span class="tl-dttl">Digital Tasbih</span>' +
-      '<span class="tl-lcd"><i class="tl-ghost">888888</i><b>0</b><small></small></span>' +
+      '<span class="tl-lcd"><b>0</b></span>' +
       '<button type="button" class="tl-lcdb" aria-label="Change target"></button>' +
       '<button type="button" class="tl-tap" aria-label="Tap to count"></button>' +
       '<button type="button" class="tl-rst" aria-label="Reset"></button></div>' +
@@ -196,7 +196,6 @@
       if (!C) return; clearTimeout(hold);
       var v = C.get();
       q(".tl-lcd b").textContent = String(v.c);
-      q(".tl-lcd small").textContent = v.t == null ? "" : (v.t ? "/ " + v.t : "∞");
       q(".tl-ml").innerHTML = v.l || ""; q(".tl-mr").innerHTML = v.r || "";
       q(".tl-lcdb").style.display = C.tgt ? "" : "none";
     };
@@ -237,7 +236,7 @@
     D.bind({
       get: function () {
         return { c: n(), t: S.t, l: "Rounds<br><b>" + (+S.l[S.i] || 0) + "</b>",
-          r: window.MR_AMAL ? "Today<br><b>" + MR_AMAL.today(key()) + "</b><br>Total<br><b>" + MR_AMAL.total(key()) + "</b>" : "" };
+          r: "Target<br><b>" + (S.t ? S.t : "∞") + "</b>" + (window.MR_AMAL ? "Today<br><b>" + MR_AMAL.today(key()) + "</b><br>Total<br><b>" + MR_AMAL.total(key()) + "</b>" : "") };
       },
       tap: function () {
         var c = n() + 1;
@@ -310,7 +309,7 @@
       D.bind({
         get: function () {
           if (done) return { c: N, t: null, l: "Done<br><b>✓</b>", r: "" };
-          return { c: Math.min(S.c[S.i], need()), t: need(), l: "Dua<br><b>" + (S.i + 1) + "/" + N + "</b>", r: "" };
+          return { c: Math.min(S.c[S.i], need()), t: need(), l: "Dua<br><b>" + (S.i + 1) + "/" + N + "</b>", r: "Read<br><b>" + Math.min(S.c[S.i], need()) + " / " + need() + "</b>" };
         },
         tap: function () {
           if (done || tm || !N) return;
