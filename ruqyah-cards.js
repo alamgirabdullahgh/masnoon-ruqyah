@@ -101,8 +101,8 @@ window.__mpRuqCards=function(a,b,c){
   if(a==="privacy")return privacy();
   if(a==="tafsir"||a==="ma3any")return b?qsurah(a,+b,+c||0):qlist(a);
   if(a==="raseedy"){location.replace("#tasbih");return}
-  if(a==="azsabah"||a==="azmasa"){try{var hr=new Date().getHours();localStorage.setItem("mpTbMode","az");localStorage.setItem("mpAzTab",(a==="azsabah"?"sb":"ms")+"|"+(hr>=4&&hr<12?"sb":(hr>=15&&hr<21?"ms":"ot")))}catch(e){}location.replace("#tasbih");return}
-  if(a==="hisn"||(a==="g"&&b==="hisn")){try{var hr2=new Date().getHours();localStorage.setItem("mpTbMode","az");localStorage.setItem("mpAzTab","ot|"+(hr2>=4&&hr2<12?"sb":(hr2>=15&&hr2<21?"ms":"ot")))}catch(e){}location.replace("#tasbih");return}
+  if(a==="azsabah"||a==="azmasa"){try{localStorage.setItem("mpTbMode",a==="azsabah"?"sb":"ms")}catch(e){}location.replace("#tasbih");return}
+  if(a==="hisn"||(a==="g"&&b==="hisn")){try{localStorage.setItem("mpTbMode","ot")}catch(e){}location.replace("#tasbih");return}
   if(a==="g")return gitem(b,c);
   if(SRC[a])return glist(a);
   if(/^\d+$/.test(a))return card(a); // পুরনো লিংক

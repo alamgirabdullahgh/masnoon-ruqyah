@@ -168,33 +168,57 @@
     } catch (e) { }
     store("mpRaseedyMig", "1");
   }
-  function counterPage(box) {
-    migrateRaseedy();
-    var S = { i: 0, c: {}, l: {}, t: 33, v: true };
-    try { var o = JSON.parse(store("mpTasbih") || "null"); if (o && typeof o === "object") { S.i = +o.i || 0; S.c = o.c || {}; S.l = o.l || {}; S.t = TARGETS.indexOf(+o.t) >= 0 ? +o.t : 33; S.v = o.v !== false; } } catch (e) { }
-    if (S.i < 0 || S.i >= PRE.length) S.i = 0;
-    var save = function () { store("mpTasbih", JSON.stringify(S)); };
 
-    box.innerHTML =
-      '<div class="tl-card">' +
-      '<div class="tl-fix"><span class="tl-ml" id="tlLap"></span>' +
+  /* ───────── নিচে স্থির কাউন্টার: তাসবীহের সব পাতায় একটাই; বড় বোতাম = গণনা, ছোট বোতাম = রিসেট, পর্দা চাপলে লক্ষ্য বদলায় ───────── */
+  function buzz(p) { try { navigator.vibrate && navigator.vibrate(p); } catch (e) { } }
+  function makeDock(box, bodyId) {
+    var d = el("div", "tl-fix",
+      '<span class="tl-ml"></span>' +
       '<div class="tl-dev"><img src="icons/tasbih-counter.png?v=1" alt="" draggable="false">' +
       '<span class="tl-dttl">Digital Tasbih</span>' +
-      '<span class="tl-lcd"><i class="tl-ghost">888888</i><b id="tlCnt">0</b><small id="tlTg"></small></span>' +
-      '<button type="button" class="tl-tap" id="tlTap" aria-label="Tap to count"></button>' +
-      '<button type="button" class="tl-rst" id="tlRst" aria-label="Reset"></button></div><span class="tl-mr" id="tlTot"></span>' +
-      '</div>' +
-      '<div class="tl-chips" id="tlChips"></div>' +
-      '<div class="tl-ar ar" id="tlAr"></div>' +
-      '<div class="tl-tgs" id="tlTgs"></div>' +
-      '<div class="tl-row"><button type="button" class="tl-b" id="tlUndo">↩ Undo one</button><button type="button" class="tl-b" id="tlVib"></button><button type="button" class="tl-b tl-bad" id="tlReset">🔄 Reset</button></div>' +
-      '<div class="tl-row"><button type="button" class="tl-b" id="tlAdd">➕ Add number</button></div>' +
-      '<div id="tlVt"></div>' +
-      '</div>';
+      '<span class="tl-lcd"><i class="tl-ghost">888888</i><b>0</b><small></small></span>' +
+      '<button type="button" class="tl-lcdb" aria-label="Change target"></button>' +
+      '<button type="button" class="tl-tap" aria-label="Tap to count"></button>' +
+      '<button type="button" class="tl-rst" aria-label="Reset"></button></div>' +
+      '<span class="tl-mr"></span>');
+    var C = null, api = { el: d }, hold = 0;
+    function q(s) { return d.querySelector(s); }
+    function fit() {
+      if (!d.isConnected) return;
+      var nb = document.querySelector(".dr-bnav"), off = nb && nb.offsetHeight > 0 ? nb.offsetHeight : 0;
+      d.style.bottom = off + "px";
+      var body = box.querySelector("#" + bodyId); if (body) body.style.paddingBottom = d.hidden ? "0" : (d.offsetHeight + 16) + "px";
+    }
+    api.fit = fit;
+    api.bind = function (c) { C = c; api.refresh(); };
+    api.show = function (on) { d.hidden = !on; fit(); };
+    api.refresh = function () {
+      if (!C) return; clearTimeout(hold);
+      var v = C.get();
+      q(".tl-lcd b").textContent = String(v.c);
+      q(".tl-lcd small").textContent = v.t == null ? "" : (v.t ? "/ " + v.t : "∞");
+      q(".tl-ml").innerHTML = v.l || ""; q(".tl-mr").innerHTML = v.r || "";
+      q(".tl-lcdb").style.display = C.tgt ? "" : "none";
+    };
+    api.hold = function (txt, ms) { q(".tl-lcd b").textContent = String(txt); clearTimeout(hold); hold = setTimeout(api.refresh, ms || 220); };
+    q(".tl-tap").onclick = function () { if (C && C.tap) C.tap(); };
+    q(".tl-rst").onclick = function () { if (C && C.reset) C.reset(); };
+    q(".tl-lcdb").onclick = function () { if (C && C.tgt) C.tgt(); };
+    window.addEventListener("resize", fit);
+    q("img").addEventListener("load", fit); setTimeout(fit, 0); setTimeout(fit, 400);
+    box.appendChild(d);
+    return api;
+  }
 
-    var chips = box.querySelector("#tlChips"), ar = box.querySelector("#tlAr"), cnt = box.querySelector("#tlCnt"), tg = box.querySelector("#tlTg"),
-      lap = box.querySelector("#tlLap"), tot = box.querySelector("#tlTot"), tgs = box.querySelector("#tlTgs"), vib = box.querySelector("#tlVib"), vt = box.querySelector("#tlVt");
-
+  /* ───────── যিকির (তাসবীহ গণনা): যিকির বাছাই + আরবি + ফযীলত; গণনা নিচের কাউন্টারে ───────── */
+  function dhikrPage(box, D) {
+    migrateRaseedy();
+    var S = { i: 0, c: {}, l: {}, t: 33 };
+    try { var o = JSON.parse(store("mpTasbih") || "null"); if (o && typeof o === "object") { S.i = +o.i || 0; S.c = o.c || {}; S.l = o.l || {}; S.t = TARGETS.indexOf(+o.t) >= 0 ? +o.t : 33; } } catch (e) { }
+    if (S.i < 0 || S.i >= PRE.length) S.i = 0;
+    function save() { store("mpTasbih", JSON.stringify(S)); }
+    box.innerHTML = '<div class="tl-card"><div class="tl-chips" id="tlChips"></div><div class="tl-ar ar" id="tlAr"></div><div id="tlVt"></div></div>';
+    var chips = box.querySelector("#tlChips"), ar = box.querySelector("#tlAr"), vt = box.querySelector("#tlVt");
     function n() { return +S.c[S.i] || 0; }
     function key() { return "t" + S.i; }
     function render() {
@@ -203,52 +227,30 @@
         b.onclick = function () { S.i = k; save(); render(); }; chips.appendChild(b);
       });
       ar.textContent = PRE[S.i][1]; ar.style.display = PRE[S.i][1] ? "" : "none";
-      var c = n(); cnt.textContent = String(c);
-      tg.textContent = S.t ? "/ " + S.t : "∞";
-      lap.innerHTML = "Rounds<br><b>" + bn(+S.l[S.i] || 0) + "</b>";
-      tot.innerHTML = window.MR_AMAL ? "Today<br><b>" + bn(MR_AMAL.today(key())) + "</b><br>Total<br><b>" + bn(MR_AMAL.total(key())) + "</b>" : "";
-      tgs.innerHTML = ""; TARGETS.forEach(function (t) {
-        var b = el("button", "tl-chip" + (t === S.t ? " on" : ""), t ? bn(t) : "∞"); b.type = "button";
-        b.onclick = function () { S.t = t; save(); render(); }; tgs.appendChild(b);
-      });
-      vib.textContent = S.v ? "📳 Vibration: on" : "📴 Vibration: off";
       var vi = PRE[S.i][2];
       if (vi >= 0 && VIRT && VIRT[vi]) {
-        vt.innerHTML = '<h3 style="margin:16px 0 6px;font-size:15px">Virtue</h3><div class="ar" dir="rtl" lang="ar" style="white-space:pre-line;line-height:2;font-size:17px;padding:12px;border:1px solid var(--border);border-radius:14px;background:var(--card-bg)"></div>';
+        vt.innerHTML = '<h3 style="margin:14px 0 6px;font-size:15px">Virtue</h3><div class="ar" dir="rtl" lang="ar" style="white-space:pre-line;line-height:2;font-size:17px;padding:12px;border:1px solid var(--border);border-radius:14px;background:var(--card-bg)"></div>';
         vt.lastChild.textContent = VIRT[vi];
       } else vt.innerHTML = "";
+      D.refresh();
     }
-    function buzz(p) { if (S.v) { try { navigator.vibrate && navigator.vibrate(p); } catch (e) { } } }
-    box.querySelector("#tlTap").onclick = function () {
-      var c = n() + 1;
-      if (window.MR_AMAL) MR_AMAL.log(key(), 1);
-      if (S.t && c >= S.t) { S.c[S.i] = 0; S.l[S.i] = (+S.l[S.i] || 0) + 1; buzz([70, 50, 70]); cnt.textContent = String(S.t); setTimeout(render, 220); }
-      else { S.c[S.i] = c; buzz(18); render(); }
-      save();
-    };
-    box.querySelector("#tlUndo").onclick = function () {
-      var c = n();
-      if (c > 0) { S.c[S.i] = c - 1; save(); if (window.MR_AMAL) MR_AMAL.log(key(), -1); render(); }
-    };
-    box.querySelector("#tlAdd").onclick = function () {
-      var v = prompt("How many to add?", ""); if (v == null) return;
-      v = parseInt(String(v).replace(/[০-৯]/g, function (d) { return BD.indexOf(d); }), 10);
-      if (v > 0 && window.MR_AMAL) { MR_AMAL.log(key(), v); render(); }
-    };
-    vib.onclick = function () { S.v = !S.v; save(); render(); if (S.v) buzz(30); };
-    box.querySelector("#tlRst").onclick = function () { box.querySelector("#tlReset").click(); };
-    box.querySelector("#tlReset").onclick = function () {
-      if (!n() && !(+S.l[S.i])) return;
-      if (confirm("“" + PRE[S.i][0] + "” — reset the current count and rounds? (Total and history are kept.)")) { S.c[S.i] = 0; S.l[S.i] = 0; save(); render(); }
-    };
-    /* কাউন্টার নিচে আটকানো: লেখা যেন তার নিচে ঢাকা না পড়ে, কার্ডের নিচে সমান জায়গা রাখা */
-    var dock = box.querySelector(".tl-fix"), card = box.querySelector(".tl-card");
-    function fit() {
-      if (!dock.isConnected) return;
-      var nb = document.querySelector(".dr-bnav"), off = nb && nb.offsetHeight > 0 ? nb.offsetHeight : 0;
-      dock.style.bottom = off + "px"; card.style.paddingBottom = (dock.offsetHeight + 14) + "px";
-    }
-    window.addEventListener("resize", fit); box.querySelector(".tl-dev img").addEventListener("load", fit); setTimeout(fit, 0); setTimeout(fit, 400);
+    D.bind({
+      get: function () {
+        return { c: n(), t: S.t, l: "Rounds<br><b>" + (+S.l[S.i] || 0) + "</b>",
+          r: window.MR_AMAL ? "Today<br><b>" + MR_AMAL.today(key()) + "</b><br>Total<br><b>" + MR_AMAL.total(key()) + "</b>" : "" };
+      },
+      tap: function () {
+        var c = n() + 1;
+        if (window.MR_AMAL) MR_AMAL.log(key(), 1);
+        if (S.t && c >= S.t) { S.c[S.i] = 0; S.l[S.i] = (+S.l[S.i] || 0) + 1; buzz([70, 50, 70]); save(); D.hold(S.t, 260); setTimeout(D.refresh, 270); }
+        else { S.c[S.i] = c; buzz(18); save(); D.refresh(); }
+      },
+      reset: function () {
+        if (!n() && !(+S.l[S.i])) return;
+        if (confirm("Reset the current count and rounds for “" + PRE[S.i][0] + "”? (Total and history are kept.)")) { S.c[S.i] = 0; S.l[S.i] = 0; save(); D.refresh(); }
+      },
+      tgt: function () { S.t = TARGETS[(TARGETS.indexOf(S.t) + 1) % TARGETS.length]; save(); D.refresh(); }
+    });
     render();
     if (!VIRT) fetch("data/raseedy.json?v=1").then(function (r) { return r.json(); }).then(function (H) { VIRT = H; if (box.isConnected) render(); }).catch(function () { });
   }
@@ -276,27 +278,21 @@
   /* এখন কোন সেট: ভোর ৪টা–দুপুর ১২টার আগে সকাল; বিকাল ৩টা–রাত ৯টার আগে সন্ধ্যা; বাকি সময় অন্যান্য (রাতে ঘুমের দোয়া আগে) */
   function autoSet() { var h = new Date().getHours(); return h >= 4 && h < 12 ? "sb" : (h >= 15 && h < 21 ? "ms" : "ot"); }
 
-  function azPage(box) {
-    var AS = autoSet(), cur = AS, sv = (store("mpAzTab") || "").split("|");
-    /* হাতে বাছা ট্যাব শুধু ওই সময়-পর্বেই মনে থাকে; পর্ব বদলালে (সকাল→সন্ধ্যা…) নিজে থেকে বদলে যায় */
-    if (sv[1] === AS && ["sb", "ms", "ot"].indexOf(sv[0]) >= 0) cur = sv[0];
-    var day = new Date().toDateString();
-    function vib(n) { try { navigator.vibrate && navigator.vibrate(n); } catch (e) { } }
-    box.innerHTML = '<div class="tl-card tl-az"><div class="tl-chips tl-azset" id="azSet"></div><div id="azBody"></div></div>';
-    var setBox = box.querySelector("#azSet"), body = box.querySelector("#azBody");
-    function drawSets() {
-      setBox.innerHTML = "";
-      [["sb", "☀️ Morning Adhkar"], ["ms", "🌙 Evening Adhkar"], ["ot", "📖 Hisnul Muslim"]].forEach(function (p) {
-        var b = el("button", "tl-chip" + (p[0] === cur ? " on" : ""), p[1] + (p[0] === AS ? " · now" : "")); b.type = "button";
-        b.onclick = function () { cur = p[0]; store("mpAzTab", cur + "|" + AS); drawSets(); show(); }; setBox.appendChild(b);
-      });
-    }
+  /* ───────── আযকার: সকাল / সন্ধ্যা (প্রতিটি দোয়ার সংখ্যা মতো গণনা) ও হিসনুল মুসলিম (পড়ার জন্য; মুক্ত গণনা) ───────── */
+  function azPage(box, D, cur) {
+    var AS = autoSet(), day = new Date().toDateString();
+    function vib(n) { buzz(n); }
+    box.innerHTML = '<div class="tl-card tl-az"><div id="azBody"></div></div>';
+    var body = box.querySelector("#azBody");
     function show() {
       body.innerHTML = '<p class="tl-azmsg">Loading…</p>';
-      hub(function (H) { run(H); }, function () { body.innerHTML = '<p class="tl-azmsg">Could not load the adhkar. Check your internet and try again.</p>'; });
+      D.bind({ get: function () { return { c: 0, t: null, l: "", r: "" }; }, tap: function () { }, reset: function () { } });
+      hub(function (H) { if (!box.isConnected) return; if (cur === "ot") other(H); else run(H); }, function () { body.innerHTML = '<p class="tl-azmsg">Could not load the adhkar. Check your internet and try again.</p>'; });
+    }
+    function head(pos, N, first, last) {
+      return '<div class="tl-azbar"><button type="button" class="tl-azar sm" data-prev aria-label="Previous dua"' + (first ? " disabled" : "") + '>‹</button><b>' + pos + ' / ' + N + '</b><span class="tl-azp"><i style="width:' + Math.round(pos / N * 100) + '%"></i></span><button type="button" class="tl-azar sm" data-next aria-label="Next dua"' + (last ? " disabled" : "") + '>›</button></div>';
     }
     function run(H) {
-      if (cur === "ot") return other(H);
       var ty = cur === "sb" ? AZ_SB : AZ_MS, SK = "mpAz_" + (cur === "sb" ? "azsabah" : "azmasa");
       var L = H.azkar.filter(function (x) { return x.ty === ty; }), N = L.length, S = { i: 0, c: [], d: day };
       try { var o = JSON.parse(store(SK) || "null"); if (o && o.d === day && o.c && o.c.length === N) S = o; } catch (e) { }
@@ -304,26 +300,45 @@
       if (S.i < 0 || S.i >= N) S.i = 0;
       var done = false, tm = 0;
       function save() { store(SK, JSON.stringify(S)); }
+      function need() { return +L[S.i].n || 1; }
+      function go(i) { clearTimeout(tm); tm = 0; S.i = i; save(); draw(); }
+      function advance() {
+        tm = 0;
+        if (S.i < N - 1) { S.i++; save(); draw(); }
+        else { done = true; try { window.MR_AMAL && MR_AMAL.mark("az:" + (cur === "sb" ? "azsabah" : "azmasa")); } catch (e) { } draw(); }
+      }
+      D.bind({
+        get: function () {
+          if (done) return { c: N, t: null, l: "Done<br><b>✓</b>", r: "" };
+          return { c: Math.min(S.c[S.i], need()), t: need(), l: "Dua<br><b>" + (S.i + 1) + "/" + N + "</b>", r: "" };
+        },
+        tap: function () {
+          if (done || tm || !N) return;
+          var n = need(), q = S.c[S.i]; if (q >= n) q = 0; q++; S.c[S.i] = q; save();
+          if (q >= n) { vib(50); D.refresh(); tm = setTimeout(advance, 450); } else { vib(12); D.refresh(); }
+        },
+        reset: function () { if (done || tm || !N) return; S.c[S.i] = 0; save(); D.refresh(); }
+      });
       function draw() {
-        clearTimeout(tm);
+        clearTimeout(tm); tm = 0;
         var title = cur === "sb" ? "morning adhkar" : "evening adhkar";
         if (done) {
           body.innerHTML = '<div class="tl-azdone"><div class="tl-azok">✓</div><h3>Alhamdulillah</h3><p>Today’s ' + title + ' is complete.</p>' +
             '<div class="tl-row"><button type="button" class="tl-b" id="azAgain">🔄 Start again</button><button type="button" class="tl-b" id="azBack">‹ See the last dua</button></div></div>';
           body.querySelector("#azAgain").onclick = function () { S = { i: 0, c: L.map(function () { return 0; }), d: day }; done = false; save(); draw(); };
           body.querySelector("#azBack").onclick = function () { done = false; S.i = N - 1; draw(); };
-          return;
+          D.refresh(); return;
         }
-        var x = L[S.i], n = +x.n || 1, c = Math.min(S.c[S.i], n), fin = c >= n;
-        body.innerHTML = counterUI(S.i + 1, N, (S.i + (fin ? 1 : c / n)) / N, x.z, x.i, "", c, n, fin, S.i <= 0, S.i >= N - 1, false, x.zb, x.ib);
-        wire(body, {
-          prev: function () { if (S.i > 0) { S.i--; save(); draw(); } },
-          next: function () { if (S.i < N - 1) { S.i++; save(); draw(); } },
-          tap: function () {
-            var q = S.c[S.i]; if (q >= n) q = 0; q++; S.c[S.i] = q; save();
-            if (q >= n) { vib(50); draw(); tm = setTimeout(function () { if (S.i < N - 1) { S.i++; save(); draw(); } else { done = true; try { window.MR_AMAL && MR_AMAL.mark("az:" + (cur === "sb" ? "azsabah" : "azmasa")); } catch (e) { } draw(); } }, 450); } else { vib(12); draw(); }
-          }
-        });
+        var x = L[S.i];
+        body.innerHTML = head(S.i + 1, N, S.i <= 0, S.i >= N - 1) +
+          '<div class="tl-azt ar" dir="rtl" lang="ar" style="max-height:none">' + nl(x.z) + '</div>' +
+          (x.zb ? '<div class="tl-azb" dir="ltr" lang="bn" style="margin:10px 0;line-height:1.75;font-size:15px">' + nl(x.zb) + '</div>' : '') +
+          (x.i ? (x.ib ? '<p class="tl-azv ar" dir="rtl" lang="ar">' + esc(x.i) + '</p><p class="tl-azv" dir="ltr" lang="bn">' + esc(x.ib) + '</p>' : '<p class="tl-azv">' + esc(BNI[x.i] || x.i) + '</p>') : '') +
+          (x.zb ? '<p class="tl-azv" style="font-size:11.5px;opacity:.7">Bengali translation: not yet reviewed by a scholar.</p>' : '');
+        body.querySelector("[data-prev]").onclick = function () { if (S.i > 0) go(S.i - 1); };
+        body.querySelector("[data-next]").onclick = function () { if (S.i < N - 1) go(S.i + 1); };
+        D.refresh();
+        try { window.scrollTo(0, 0); } catch (e) { }
       }
       draw();
     }
@@ -336,6 +351,13 @@
       /* রাতে (রাত ৯টা–ভোর ৪টা) প্রথমবার খুললে ঘুমের দোয়ার শিরোনাম সরাসরি খোলে */
       if (!store("mpAzO2") && AS === "ot") { var h0 = new Date().getHours(); if (h0 >= 21 || h0 < 4) { var sl = H.hisn.filter(function (x) { return x.t === "أذكار النوم"; })[0]; if (sl) { S.g = seen[sl.ty]; S.h = sl.t; } } }
       function save() { store("mpAzO2", JSON.stringify(S)); }
+    /* হিসনুল মুসলিমে নিচের কাউন্টার মুক্ত গণনা (ট্র্যাকারে "Free count") */
+    var free = +store("mpFree") || 0;
+    D.bind({
+      get: function () { return { c: free, t: 0, l: "Free count", r: window.MR_AMAL ? "Today<br><b>" + MR_AMAL.today("t6") + "</b><br>Total<br><b>" + MR_AMAL.total("t6") + "</b>" : "" }; },
+      tap: function () { free++; store("mpFree", String(free)); if (window.MR_AMAL) MR_AMAL.log("t6", 1); buzz(18); D.refresh(); },
+      reset: function () { if (!free) return; if (confirm("Reset the count to 0? (Total and history are kept.)")) { free = 0; store("mpFree", "0"); D.refresh(); } }
+    });
       /* একই শিরোনামের সব দোয়া এক শিরোনামের নিচে */
       function heads(g) {
         var hs = [], idx = {};
@@ -368,33 +390,32 @@
       }
       draw();
     }
-    function counterUI(pos, N, frac, z, virtue, head, c, n, fin, first, last, once, zb, ib, hb) {
-      return '<div class="tl-azbar"><b>' + bn(pos) + ' / ' + bn(N) + '</b><span class="tl-azp"><i style="width:' + Math.round(frac * 100) + '%"></i></span></div>' +
-        (head ? '<div class="tl-azh">' + esc(hb || BNT[head] || head) + '</div>' : '') +
-        '<div class="tl-azt ar" dir="rtl" lang="ar">' + nl(z) + '</div>' +
-        (zb ? '<div class="tl-azb" dir="ltr" lang="bn" style="margin:10px 0;line-height:1.75;font-size:15px">' + nl(zb) + '</div>' : '') +
-        (virtue ? (ib ? '<p class="tl-azv ar" dir="rtl" lang="ar">' + esc(virtue) + '</p><p class="tl-azv" dir="ltr" lang="bn">' + esc(ib) + '</p>' : '<p class="tl-azv">' + esc(BNI[virtue] || virtue) + '</p>') : '') +
-        (zb ? '<p class="tl-azv" style="font-size:11.5px;opacity:.7">Bengali translation: not yet reviewed by a scholar.</p>' : '') +
-        '<div class="tl-azfoot"><button type="button" class="tl-azar" data-prev aria-label="Previous dua"' + (first ? " disabled" : "") + '>‹</button>' +
-        '<button type="button" class="tl-azcnt' + (fin ? " fin" : "") + '" data-tap aria-label="Count">' +
-        (once ? '<b>✓</b><small>Read · next</small>' : '<b>' + bn(c) + '</b><small>' + (n > 1 ? '/ ' + bn(n) + ' times' : (fin ? 'Done · tap again to restart' : '1 time')) + '</small>') + '</button>' +
-        '<button type="button" class="tl-azar" data-next aria-label="Next dua"' + (last ? " disabled" : "") + '>›</button></div>';
-    }
-    function wire(b, f) {
-      b.querySelector("[data-prev]").onclick = f.prev; b.querySelector("[data-next]").onclick = f.next; b.querySelector("[data-tap]").onclick = f.tap;
-    }
-    drawSets(); show();
+    show();
   }
 
   function tasbihPage(box) {
-    var mode = store("mpTbMode") || "az";
-    box.innerHTML = '<h2 class="tl-h">📿 Digital Tasbih</h2><div class="tl-mode"><button type="button" class="tl-mb" data-m="az">🕌 Adhkar</button><button type="button" class="tl-mb" data-m="ct">📿 Counter</button><button type="button" class="tl-mb" data-m="tr">📊 Tracker</button></div><div id="tlTbBody"></div>';
-    var inner = box.querySelector("#tlTbBody");
+    var AS = autoSet();
+    var TABS = [["ct", "📿 Dhikr"], ["sb", "☀️ Morning"], ["ms", "🌙 Evening"], ["ot", "📖 Hisnul Muslim"], ["tr", "📊 Tracker"]];
+    var mode = store("mpTbMode");
+    if (mode === "az") mode = AS;
+    if (!TABS.some(function (t) { return t[0] === mode; })) mode = "ct";
+    box.innerHTML = '<h2 class="tl-h">📿 Digital Tasbih</h2><div class="tl-chips tl-tabs" id="tlTabs"></div><div id="tlTbBody"></div>';
+    var tabs = box.querySelector("#tlTabs"), inner = box.querySelector("#tlTbBody");
+    var D = makeDock(box, "tlTbBody");
     function paint() {
-      Array.prototype.forEach.call(box.querySelectorAll(".tl-mb"), function (b) { b.classList.toggle("on", b.getAttribute("data-m") === mode); });
-      inner.innerHTML = ""; if (mode === "az") azPage(inner); else if (mode === "tr" && window.MR_AMAL) MR_AMAL.page(inner); else counterPage(inner);
+      tabs.innerHTML = "";
+      TABS.forEach(function (t) {
+        var b = el("button", "tl-chip" + (t[0] === mode ? " on" : ""), t[1] + (t[0] === AS ? " · now" : "")); b.type = "button";
+        b.onclick = function () { mode = t[0]; store("mpTbMode", mode); paint(); try { window.scrollTo(0, 0); } catch (e) { } }; tabs.appendChild(b);
+      });
+      var on = tabs.querySelector(".on"); if (on && on.scrollIntoView) { try { on.scrollIntoView({ block: "nearest", inline: "center" }); } catch (e) { } }
+      inner.innerHTML = "";
+      D.show(mode !== "tr");
+      if (mode === "tr") { if (window.MR_AMAL) MR_AMAL.page(inner); }
+      else if (mode === "ct") dhikrPage(inner, D);
+      else azPage(inner, D, mode);
+      setTimeout(D.fit, 0);
     }
-    Array.prototype.forEach.call(box.querySelectorAll(".tl-mb"), function (b) { b.onclick = function () { mode = b.getAttribute("data-m"); store("mpTbMode", mode); paint(); }; });
     paint();
   }
 

@@ -823,3 +823,9 @@ body{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .tl-hdt{margin:6px 0;border:1px solid var(--border-light);border-radius:12px;background:var(--card-bg)}
 .tl-hdt summary{padding:10px 14px;font-weight:700;color:var(--primary);cursor:pointer;text-align:right}
 .tl-hdb{padding:4px 14px 12px;line-height:2;font-size:16px;text-align:right}
+/* তাসবীহ: সব পাতায় নিচে স্থির কাউন্টার, ওপরে ট্যাব */
+.tl-fix[hidden]{display:none}
+.tl-lcdb{position:absolute;left:15.6%;width:70.6%;top:17.9%;height:21%;padding:0;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tl-tabs{margin:0 0 8px;padding-bottom:4px}
+.tl-azbar .tl-azar.sm{flex:none;width:38px;height:38px;font-size:24px}
+#drTools .tl-card{padding-bottom:16px}
