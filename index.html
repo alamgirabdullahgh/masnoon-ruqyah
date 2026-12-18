@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ruqyah Connect</title>
-<meta name="description" content="Ruqyah Connect — কুরআনের আয়াত খোঁজা, বিষয়ভিত্তিক ও রোগ অনুযায়ী আয়াত, সম্পূর্ণ কুরআন পাঠ, হাদিস সার্চ, অডিও ও কপি">
+<meta name="description" content="Ruqyah Connect — Find Quran verses by topic and ailment, read the full Quran, search hadith, audio and copy">
 <meta name="theme-color" content="#0a3d30">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png?v=2">
@@ -12,33 +12,30 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ruqyah Connect">
-<link rel="stylesheet" href="style.css?v=184">
+<link rel="stylesheet" href="style.css?v=185">
 <link rel="stylesheet" href="selftest.css?v=5">
 <link rel="stylesheet" href="ruqyah-cards.css?v=11">
-<link rel="stylesheet" href="theme.css?v=5">
+<link rel="stylesheet" href="theme.css?v=6">
 <style>html:not(.dr-go) body>:not(header){visibility:hidden}</style>
 <script>setTimeout(function(){document.documentElement.classList.add("dr-go")},2500)</script>
 </head>
 <body>
 <header class="dr-bar">
- <button class="dr-menu" id="drMenu" type="button" aria-label="মেনু খুলুন" aria-controls="drSide" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
- <div class="dr-brand"><img src="icons/icon-192.png?v=2" alt=""><span>Ruqyah Connect</span></div>
- <a class="dr-menu dr-hbtn" href="#home" data-nav="home" aria-label="হোম"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5M6 10v10h12V10M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+ <a class="dr-brand dr-hbtn" href="#home" data-nav="home" aria-label="Home"><span class="dr-logo"><img src="icons/icon-192.png?v=2" alt=""><i class="dr-logo-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5M6 10v10h12V10M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span><span class="dr-bname">Ruqyah Connect</span></a>
+ <button class="dr-menu" id="drMenu" type="button" aria-label="Open menu" aria-controls="drSide" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 </header>
 <section class="dr-timecard" id="drTimeCard"><div id="drWidget"></div></section>
-<div class="dr-sbox" id="drSbox"><input id="drSq" type="text" dir="auto" enterkeyhint="search" placeholder="সার্চ করুন" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button id="drSqGo" type="button" aria-label="সার্চ"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.2 15.2L20 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+<div class="dr-sbox" id="drSbox"><input id="drSq" type="text" dir="auto" enterkeyhint="search" placeholder="Search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button id="drSqGo" type="button" aria-label="Search"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.2 15.2L20 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
 <div class="dr-scrim" id="drScrim"></div>
-<nav class="dr-side" id="drSide" aria-label="মেনু" aria-hidden="true">
+<nav class="dr-side" id="drSide" aria-label="Menu" aria-hidden="true">
  <div class="dr-side-head">
   <img src="icons/icon-192.png?v=2" alt="">
-  <div><b>Ruqyah Connect</b><small>কুরআন · রুকিয়া · আরোগ্য</small></div>
-  <button class="dr-x" id="drClose" type="button" aria-label="বন্ধ করুন">✕</button>
+  <div><b>Ruqyah Connect</b><small>Quran · Ruqyah · Healing</small></div>
+  <button class="dr-x" id="drClose" type="button" aria-label="Close">✕</button>
  </div>
- <div class="dr-off" id="drOff"><div class="off-t">অফলাইন অডিও: যাচাই হচ্ছে…</div><div class="off-b"><i class="off-f"></i></div></div>
- <div class="dr-side-sec">রুকইয়াহ আমল</div>
- <a class="dr-nav" href="#routine" data-nav="routine"><i>🗓</i><span>দৈনিক রুটিন ও রোগীর করণীয়</span></a>
-<button class="dr-nav2" id="drAcc" type="button"><i><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4.5 20.5c0-4.1 3.4-6.6 7.5-6.6s7.5 2.5 7.5 6.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i><span>অ্যাকাউন্ট</span></button>
-<div class="dr-vbar"><button class="dr-x" id="drClose2" type="button" aria-label="বন্ধ করুন">✕</button><b id="drVer">Ruqyah Connect</b><button class="dr-share" id="drShare" type="button" aria-label="শেয়ার করুন" title="Share"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="18" cy="5" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="19" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+ <div class="dr-off" id="drOff"><div class="off-t">Offline audio: checking…</div><div class="off-b"><i class="off-f"></i></div></div>
+ <button class="dr-nav2" id="drAcc" type="button"><i><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4.5 20.5c0-4.1 3.4-6.6 7.5-6.6s7.5 2.5 7.5 6.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i><span>Account</span></button>
+<div class="dr-vbar"><button class="dr-x" id="drClose2" type="button" aria-label="Close">✕</button><b id="drVer">Ruqyah Connect</b><button class="dr-share" id="drShare" type="button" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="18" cy="5" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="19" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
 </nav>
 <div class="dr-ufl" id="drUfl" hidden><button class="dr-ubtn" id="drUbtn" type="button"><span class="ph" id="drUph">Update</span><span class="pt" id="drUpt"></span></button></div>
 <main class="dr-main">
@@ -54,8 +51,8 @@
 <div class="rs-box" id="drHome" hidden></div>
 <div class="rs-box" id="rsBox" hidden>
  <div class="dr-inst" id="drInst"></div>
- <div class="rs-bar"><button class="rs-ib" id="rsKb" type="button" title="আরবি কীবোর্ড">⌨</button><input id="rsQ" type="text" dir="auto" enterkeyhint="search" style="text-align:center" placeholder="সার্চ করুন" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="rs-ib" id="rsX" type="button" title="মুছুন">✕</button><button class="rs-ib" id="rsGo" type="button" title="সার্চ">🔍</button></div>
- <button class="rs-tp" id="rsTp" type="button"><span>📚 বিষয়ভিত্তিক আয়াত</span><i>›</i></button>
+ <div class="rs-bar"><button class="rs-ib" id="rsKb" type="button" title="Arabic keyboard">⌨</button><input id="rsQ" type="text" dir="auto" enterkeyhint="search" style="text-align:center" placeholder="Search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="rs-ib" id="rsX" type="button" title="Clear">✕</button><button class="rs-ib" id="rsGo" type="button" title="Search">🔍</button></div>
+ <button class="rs-tp" id="rsTp" type="button"><span>📚 Verses by topic</span><i>›</i></button>
  <div class="rs-pad" id="rsPad"></div>
  <div class="rs-info" id="rsInfo"></div>
  <div id="rsOut"></div>

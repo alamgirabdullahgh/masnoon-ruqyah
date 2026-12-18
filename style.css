@@ -21,16 +21,16 @@ button,input,select{font-family:inherit}
 .dr-bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:6px;height:calc(var(--bar-h) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 8px 0;background:linear-gradient(135deg,#08332a 0%,#0f5a46 60%,#13684f 100%);color:#fff;box-shadow:0 1px 0 rgba(216,178,90,.55),0 8px 22px -10px rgba(8,51,42,.55)}
 .dr-menu{flex:none;width:44px;height:44px;border:0;border-radius:14px;background:rgba(255,255,255,.08);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s}
 .dr-menu:active{background:rgba(255,255,255,.2)}
-.dr-brand{flex:1;display:flex;align-items:center;justify-content:flex-start;gap:10px;min-width:0;padding-left:4px}
-.dr-brand img{width:30px;height:30px;border-radius:9px;box-shadow:0 0 0 1.5px rgba(216,178,90,.7)}
-.dr-brand span{font-family:var(--font-display);font-size:20px;letter-spacing:.07em;font-weight:700;color:#f6e9c4;white-space:nowrap;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.dr-brand{flex:1;display:flex;align-items:center;justify-content:flex-start;gap:10px;min-width:0;padding-left:4px;text-decoration:none;color:inherit}
+.dr-logo{position:relative;flex:none;width:34px;height:34px;display:block}.dr-logo img{width:34px;height:34px;border-radius:9px;display:block;box-shadow:none}.dr-logo-home{position:absolute;right:-3px;bottom:-3px;width:16px;height:16px;border-radius:50%;background:#0a3d30;color:#f6e9c4;display:flex;align-items:center;justify-content:center}.dr-logo-home svg{width:11px;height:11px}
+.dr-brand .dr-bname{font-family:var(--font-display);font-size:20px;letter-spacing:.07em;font-weight:700;color:#f6e9c4;white-space:nowrap;text-shadow:0 1px 0 rgba(0,0,0,.25)}
 .dr-bar-sp{flex:none;width:44px}
 /* ---------- সাইডবার ---------- */
 .dr-scrim{position:fixed;inset:0;z-index:40;background:rgba(3,20,15,.55);opacity:0;pointer-events:none;transition:opacity .25s;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 .dr-scrim.on{opacity:1;pointer-events:auto}
-.dr-side{position:fixed;top:0;bottom:0;left:0;z-index:50;width:min(84vw,330px);overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--card-bg);transform:translateX(-104%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s;box-shadow:var(--shadow-pop);padding-bottom:18px;border-radius:0 22px 22px 0}
+.dr-side{position:fixed;top:0;bottom:0;right:0;z-index:50;width:min(84vw,330px);overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--card-bg);transform:translateX(104%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s;box-shadow:var(--shadow-pop);padding-bottom:18px;border-radius:22px 0 0 22px}
 .dr-side.on{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
-.dr-side-head{display:flex;align-items:center;gap:12px;padding:calc(18px + env(safe-area-inset-top)) 16px 18px;background:linear-gradient(135deg,#08332a,#0f5a46 65%,#13684f);color:#fff;border-radius:0 22px 0 0;box-shadow:0 1px 0 rgba(216,178,90,.6)}
+.dr-side-head{display:flex;align-items:center;gap:12px;padding:calc(18px + env(safe-area-inset-top)) 16px 18px;background:linear-gradient(135deg,#08332a,#0f5a46 65%,#13684f);color:#fff;border-radius:22px 0 0 0;box-shadow:0 1px 0 rgba(216,178,90,.6)}
 .dr-side-head img{width:46px;height:46px;border-radius:13px;box-shadow:0 0 0 2px rgba(216,178,90,.75)}
 .dr-side-head div{flex:1;min-width:0}
 .dr-side-head b{display:block;font-family:var(--font-display);font-size:20px;letter-spacing:.06em;color:#f6e9c4}
