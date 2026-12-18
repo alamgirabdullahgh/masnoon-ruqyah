@@ -398,7 +398,7 @@
     var mode = store("mpTbMode");
     if (mode === "az") mode = AS;
     if (!TABS.some(function (t) { return t[0] === mode; })) mode = "ct";
-    box.innerHTML = '<h2 class="tl-h">📿 Digital Tasbih</h2><div class="tl-chips tl-tabs" id="tlTabs"></div><div id="tlTbBody"></div>';
+    box.innerHTML = '<div class="tl-chips tl-tabs" id="tlTabs"></div><div id="tlTbBody"></div>';
     var tabs = box.querySelector("#tlTabs"), inner = box.querySelector("#tlTbBody");
     var D = makeDock(box, "tlTbBody");
     function paint() {
