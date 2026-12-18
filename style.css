@@ -799,7 +799,8 @@ body{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .qc>b.qc-ar{font-family:"IndoPak Waqf Lazim","Scheherazade New",serif;font-size:18px;font-weight:400;line-height:28px;text-align:right;color:var(--primary);white-space:nowrap;overflow:hidden}
 .qc small{flex:none;font-size:10px;opacity:.6}
 /* তাসবীহ: কাউন্টার ফিক্সড, লেখা নিচ দিয়ে স্ক্রল; হিসনুল মুসলিম শিরোনাম-তালিকা */
-.tl-fix{position:sticky;top:calc(var(--bar-h) + env(safe-area-inset-top));z-index:8;margin:-14px -12px 6px;padding:8px 12px 4px;background:var(--card-bg);border-bottom:1px solid var(--border-light);border-radius:16px 16px 0 0}
+.tl-fix{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--card-bg);border-top:1px solid var(--border-light);box-shadow:0 -6px 16px rgba(0,0,0,.12)}
+.tl-ml,.tl-mr{flex:1;min-width:0;font-size:12px;line-height:1.35;color:var(--text-muted)}.tl-ml{text-align:right}.tl-mr{text-align:left}.tl-ml b,.tl-mr b{display:block;font-size:17px;color:var(--primary);margin-bottom:3px}
 .tl-fix .tl-meta{margin:0 6px 4px}
 .tl-hl{display:flex;flex-direction:column;gap:8px;margin-top:6px}
 .tl-hrow{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:10px 14px;font:inherit;font-size:15px;font-weight:700;text-align:left;color:var(--primary);background:var(--primary-light);border:1.5px solid color-mix(in srgb,var(--primary) 30%,transparent);border-radius:12px;cursor:pointer}
@@ -814,11 +815,11 @@ body{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .tl-lcd b,.tl-ghost{font-size:17cqw;font-weight:800;line-height:1;letter-spacing:-.02em;font-style:normal}.tl-lcd b{position:relative;color:#111}
 .tl-ghost{position:absolute;right:3%;color:rgba(0,0,0,.09)}
 .tl-lcd small{position:absolute;left:4%;top:5%;font-size:4.4cqw;color:#333;opacity:.75}
-.tl-dev .tl-tap{position:absolute;left:29%;top:59%;width:43%;height:34%;margin:0;border-radius:50%;background:transparent;box-shadow:none;aspect-ratio:auto}
+.tl-dev .tl-tap{position:absolute;left:25%;top:55%;width:51%;height:40%;margin:0;border-radius:50%;background:transparent;box-shadow:none;aspect-ratio:auto}
 .tl-dev .tl-tap:active{background:rgba(0,0,0,.12);transform:none;box-shadow:none}
 .tl-rst{position:absolute;left:66%;top:51.5%;width:18%;height:14%;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tl-rst:active{background:rgba(0,0,0,.18)}
-.tl-fix .tl-dev{width:min(54vw,215px)}
+.tl-fix .tl-dev{flex:none;width:min(42vw,170px);margin:0}
 .tl-hdt{margin:6px 0;border:1px solid var(--border-light);border-radius:12px;background:var(--card-bg)}
 .tl-hdt summary{padding:10px 14px;font-weight:700;color:var(--primary);cursor:pointer;text-align:right}
 .tl-hdb{padding:4px 14px 12px;line-height:2;font-size:16px;text-align:right}

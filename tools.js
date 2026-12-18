@@ -177,13 +177,12 @@
 
     box.innerHTML =
       '<div class="tl-card">' +
-      '<div class="tl-fix">' +
+      '<div class="tl-fix"><span class="tl-ml" id="tlLap"></span>' +
       '<div class="tl-dev"><img src="icons/tasbih-counter.png?v=1" alt="" draggable="false">' +
       '<span class="tl-dttl">Digital Tasbih</span>' +
       '<span class="tl-lcd"><i class="tl-ghost">888888</i><b id="tlCnt">0</b><small id="tlTg"></small></span>' +
       '<button type="button" class="tl-tap" id="tlTap" aria-label="Tap to count"></button>' +
-      '<button type="button" class="tl-rst" id="tlRst" aria-label="Reset"></button></div>' +
-      '<div class="tl-meta"><span id="tlLap"></span><span id="tlTot"></span></div>' +
+      '<button type="button" class="tl-rst" id="tlRst" aria-label="Reset"></button></div><span class="tl-mr" id="tlTot"></span>' +
       '</div>' +
       '<div class="tl-chips" id="tlChips"></div>' +
       '<div class="tl-ar ar" id="tlAr"></div>' +
@@ -206,8 +205,8 @@
       ar.textContent = PRE[S.i][1]; ar.style.display = PRE[S.i][1] ? "" : "none";
       var c = n(); cnt.textContent = String(c);
       tg.textContent = S.t ? "/ " + S.t : "∞";
-      lap.textContent = "Rounds completed: " + bn(+S.l[S.i] || 0);
-      tot.textContent = window.MR_AMAL ? "Today: " + bn(MR_AMAL.today(key())) + " · Total: " + bn(MR_AMAL.total(key())) : "";
+      lap.innerHTML = "Rounds<br><b>" + bn(+S.l[S.i] || 0) + "</b>";
+      tot.innerHTML = window.MR_AMAL ? "Today<br><b>" + bn(MR_AMAL.today(key())) + "</b><br>Total<br><b>" + bn(MR_AMAL.total(key())) + "</b>" : "";
       tgs.innerHTML = ""; TARGETS.forEach(function (t) {
         var b = el("button", "tl-chip" + (t === S.t ? " on" : ""), t ? bn(t) : "∞"); b.type = "button";
         b.onclick = function () { S.t = t; save(); render(); }; tgs.appendChild(b);
@@ -242,6 +241,14 @@
       if (!n() && !(+S.l[S.i])) return;
       if (confirm("“" + PRE[S.i][0] + "” — reset the current count and rounds? (Total and history are kept.)")) { S.c[S.i] = 0; S.l[S.i] = 0; save(); render(); }
     };
+    /* কাউন্টার নিচে আটকানো: লেখা যেন তার নিচে ঢাকা না পড়ে, কার্ডের নিচে সমান জায়গা রাখা */
+    var dock = box.querySelector(".tl-fix"), card = box.querySelector(".tl-card");
+    function fit() {
+      if (!dock.isConnected) return;
+      var nb = document.querySelector(".dr-bnav"), off = nb && nb.offsetHeight > 0 ? nb.offsetHeight : 0;
+      dock.style.bottom = off + "px"; card.style.paddingBottom = (dock.offsetHeight + 14) + "px";
+    }
+    window.addEventListener("resize", fit); box.querySelector(".tl-dev img").addEventListener("load", fit); setTimeout(fit, 0); setTimeout(fit, 400);
     render();
     if (!VIRT) fetch("data/raseedy.json?v=1").then(function (r) { return r.json(); }).then(function (H) { VIRT = H; if (box.isConnected) render(); }).catch(function () { });
   }
