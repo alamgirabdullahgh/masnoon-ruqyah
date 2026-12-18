@@ -11,7 +11,7 @@ function build(){
  +'<p class="bk-warn">জ্ঞান হারানো, খিঁচুনি বা নিজের ক্ষতির ঝুঁকি থাকলে অপেক্ষা না করে আগে হাসপাতালে যান।</p>'
  +inp("name","রোগীর নাম")+sel("sex","রোগী",["নারী","পুরুষ"])+inp("age","বয়স")+inp("area","জেলা / এলাকা")
  +inp("problem","মূল সমস্যা")+sel("time","সুবিধাজনক সময়",["বিকাল ৩টা - ৬টা","সন্ধ্যা ৬টা - ৯টা","রাত ৯টা - ১১টা"])
- +'<label class="bk-ok"><input type="checkbox" name="ok"> এই তথ্য মাসনুন রুকইয়াহ টিমকে পাঠাতে রাজি আছি</label>'
+ +'<label class="bk-ok"><input type="checkbox" name="ok"> এই তথ্য Ruqyah Connect টিমকে পাঠাতে রাজি আছি</label>'
  +'<div class="bk-err" role="alert"></div><button type="button">WhatsApp-এ অনুরোধ পাঠান</button>';
  d.querySelector("button").onclick=function(){
   var v=function(n){return d.querySelector('[name="'+n+'"]').value.trim()},err=d.querySelector(".bk-err");

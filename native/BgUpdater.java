@@ -161,13 +161,13 @@ public class BgUpdater {
     }
 
     static void notice(Context c) {
-        notify(c, 31, "update", "Masnoon Ruqyah আপডেট", NotificationManager.IMPORTANCE_DEFAULT,
-                "Masnoon Ruqyah-এর নতুন সংস্করণ এসেছে", "চাপুন — অ্যাপ খুলে আপডেট করুন", openApp(c));
+        notify(c, 31, "update", "Ruqyah Connect আপডেট", NotificationManager.IMPORTANCE_DEFAULT,
+                "Ruqyah Connect-এর নতুন সংস্করণ এসেছে", "চাপুন — অ্যাপ খুলে আপডেট করুন", openApp(c));
     }
 
     static void confirmNotice(Context c, Intent ui) {
-        notify(c, 32, "update", "Masnoon Ruqyah আপডেট", NotificationManager.IMPORTANCE_DEFAULT,
-                "Masnoon Ruqyah-এর নতুন সংস্করণ তৈরি", "চাপুন — ইনস্টল নিশ্চিত করুন", ui);
+        notify(c, 32, "update", "Ruqyah Connect আপডেট", NotificationManager.IMPORTANCE_DEFAULT,
+                "Ruqyah Connect-এর নতুন সংস্করণ তৈরি", "চাপুন — ইনস্টল নিশ্চিত করুন", ui);
     }
 
     static void clearNotice(Context c) {

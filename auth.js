@@ -1,4 +1,4 @@
-/* Masnoon Ruqyah — অ্যাকাউন্ট (সাইন-আপ/লগইন)। Firebase Auth REST, SDK ছাড়া।
+/* Ruqyah Connect — অ্যাকাউন্ট (সাইন-আপ/লগইন)। Firebase Auth REST, SDK ছাড়া।
    পদ্ধতি: ইমেইল+পাসওয়ার্ড, পাসওয়ার্ড ভুললে রিসেট ইমেইল, অথবা ইমেইলে লিংক (পাসওয়ার্ড ছাড়া)।
    রোল ও প্রোফাইল Firestore-এর users/{uid}-তে; নতুন অ্যাকাউন্ট সবসময় patient। অন্য রোল দেবে শুধু অ্যাডমিন (Rules)। */
 (function(){"use strict";

@@ -1,17 +1,17 @@
 {
   "name": "daily-ruqyah-desktop",
   "version": "1.0.0",
-  "description": "Masnoon Ruqyah — Windows",
+  "description": "Ruqyah Connect — Windows",
   "main": "main.js",
-  "author": "Masnoon Ruqyah",
+  "author": "Ruqyah Connect",
   "license": "UNLICENSED",
   "devDependencies": { "electron": "31.7.7", "electron-builder": "24.13.3" },
   "build": {
     "appId": "com.masnun.ruqyah.desktop",
-    "productName": "Masnoon Ruqyah",
+    "productName": "Ruqyah Connect",
     "directories": { "output": "dist", "buildResources": "build" },
     "files": ["main.js", "app/**/*"],
     "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.png" },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "artifactName": "Masnoon-Ruqyah-Setup-${version}.${ext}" }
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "artifactName": "Ruqyah-Connect-Setup-${version}.${ext}" }
   }
 }
