@@ -8,7 +8,7 @@
  CNT=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6],
  PA=null,PAP=null,AU=null,AK=null,SP=1,RP1=false,AUTO=false,
  box=null,PG=1,BM=0,TK=0,CH={},DT={},TR=null,FONT=null,RM=false;
- var bn=function(n){return String(n).replace(/\d/g,function(d){return BD[d]})},ad=function(n){return String(n).replace(/\d/g,function(d){return AD[d]})};
+ var bn=function(n){return String(n)},ad=function(n){return String(n).replace(/\d/g,function(d){return AD[d]})};
  var UD="۰۱۲۳۴۵۶۷۸۹",ur=function(n){return String(n).replace(/\d/g,function(d){return UD[d]})};
  var SO=[5,87,89,92,112,55,39,88,113,51,52,53,96,72,54,70,50,69,44,45,73,103,74,102,42,47,48,49,85,84,57,75,90,58,43,41,56,38,59,60,61,62,63,64,65,66,95,111,106,34,67,76,23,37,97,46,94,105,101,91,109,110,104,108,99,107,77,2,78,79,71,40,3,4,31,98,33,80,81,24,7,82,86,83,27,36,8,68,10,35,26,9,11,12,28,1,25,100,93,14,30,16,13,32,19,29,17,15,18,114,6,22,20,21],SR=[1,40,20,24,16,20,24,10,16,11,10,12,6,7,6,16,12,12,6,8,7,10,6,9,6,11,7,8,7,6,3,3,9,6,5,5,5,5,8,9,6,5,7,3,4,4,4,4,2,3,3,2,3,3,3,3,4,3,3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],SM="100001100111011111111010111111110111111111111100011111010000000000111111111011111111111111111111100111111111101111";
  var SV=[""].concat("الْفَاتِحَةِ|البَقَرَةِ|اٰلِ عِمْرٰنَ|النِّسَآءِ|المَآئِدَةِ|الْاَنْعَامِ|الْاَعْرَافِ|الْاَنْفَالِ|التَّوْبَةِ|يُوْنُسَ|هُوْدٍ|يُوسُفَ|الرَّعْدِ|اِبْرَاهِيْمَ|الْحِجْرِ|النَّحْلِ|الإِسْرَاءِ|الْكَهْفِ|مَرْيَمَ|طٰهٰ|الْاَنْۣبِيَآءِ|الْحَجِّ|الْمُؤْمِنُوْنَ|النُّوْرِ|الْفُرْقَانِ|الشُّعَرَآءِ|النَّمْلِ|الْقَصَصِ|الْعَنْكَبُوْتِ|الرُّوْمِ|لُقْمَانَ|السَّجْدَةِ|الْاَحْزَابِ|سَبَاٍ|فَاطِرٍ|يٰسٓ|الصَّافَّاتِ|صٓ|الزُّمَرِ|الْمُؤْمِنِ|فُصِّلَتْ|الشُّوْرٰي|الزُّخْرُفِ|الدُّخَانِ|الْجَاثِيَةِ|الْاَحْقَافِ|مُحَمَّدٍ|الْفَتْحِ|الْحُجُراتِ|قٓ|الذَّارِياتِ|الطُّوْرِ|النَّجْمِ|الْقَمَرِ|الرَّحْمٰنِ|الْوَاقِعَةِ|الْحَدِيْدِ|الْمُجَادَلَةِ|الْحَشْرِ|الْمُمْتَحِنَةِ|الصَّفِّ|الْجُمُعَةِ|الْمُنَافِقُوْنَ|التَّغَابُنِ|الطَّلَاقِ|التَّحْرِيْمِ|الْمُلْكِ|الْقَلَمِ|الْحَآقَّةِ|الْمَعَارِجِ|نُوْحٍ|الْجِنِّ|الْمُزَّمِّلِ|الْمُدَّثِّرِ|الْقِيَامَةِ|الدَّهْرِ|الْمُرْسَلَاتِ|النَّبَاِ|النَّازِعَاتِ|عَبَسَ|التَّكْوِيْرِ|الْاِنْفِطَارِ|المُطَفِّفِيْنَ|الاِنْشِقَاقِ|الْبُرُوْجِ|الطَّارِقِ|الْاَعْلٰي|الْغَاشِيَةِ|الْفَجْرِ|الْبَلَدِ|الشَّمْسِ|الَّيْلِ|الضُّحٰي|الشَّرْحِ|التِّيْنِ|الْعَلَقِ|الْقَدْرِ|الْبَيِّنَةِ|الزِّلْزَالِ|العٰدِيٰتِ|الْقَارِعَةِ|التَّكَاثُرِ|الْعَصْرِ|الْهُمَزَةِ|الْفِيْلِ|قُرَيْشٍ|الْمَاعُوْنِ|الْكَوْثَرِ|الْكَافِرُوْنَ|النَّصْرِ|المَسَدِ|الْاِخْلَاصِ|الْفَلَقِ|النَّاسِ".split("|"));
@@ -55,10 +55,10 @@
    else if(r.bis)h+='<div class="mq-r mq-c mq-bis" dir="rtl" lang="ar">'+cart('mq-wide','<b>'+BIS+'</b><i class="mq-dot"></i>')+'</div>';
    else{var sp=ck?ayspans(words(r.t),ck,pf,st):spans(words(r.t));pf="";h+='<div class="mq-r'+(st.pf?' mq-pfr':'')+'" dir="rtl" lang="ar">'+sp+'</div>'}}
   var z=juz(n),mg=MG[n]||(/[\u06d8\uf651]/.test(JSON.stringify(L||{}))?["وقف لازم"]:[]);
-  return '<div class="mq-hd" dir="rtl" lang="ar"><span>'+esc(JN[z-1])+' '+ur(z)+'</span><button type="button" class="mq-pn" data-pj="1" aria-label="পাতা নম্বর">'+(n+1)+'/'+ur(n+1)+'</button><span>'+esc(SV[s]||SAR[s-1])+' '+ur(s)+'</span></div>'
-   +'<button type="button" class="mq-bm'+(BM===n?' on':'')+'" data-bm="1" aria-label="বুকমার্ক"><svg viewBox="0 0 22 34"><path d="M2 1h18v31l-9-8-9 8z"/></svg></button>'
+  return '<div class="mq-hd" dir="rtl" lang="ar"><span>'+esc(JN[z-1])+' '+ur(z)+'</span><button type="button" class="mq-pn" data-pj="1" aria-label="Page number">'+(n+1)+'/'+ur(n+1)+'</button><span>'+esc(SV[s]||SAR[s-1])+' '+ur(s)+'</span></div>'
+   +'<button type="button" class="mq-bm'+(BM===n?' on':'')+'" data-bm="1" aria-label="Bookmark"><svg viewBox="0 0 22 34"><path d="M2 1h18v31l-9-8-9 8z"/></svg></button>'
    +(mg.length?'<div class="mq-mg" lang="ar" dir="rtl">'+mg.map(function(x){return'<span>'+esc(x)+'</span>'}).join('')+'</div>':'')
-   +'<div class="mq-fr">'+h+'</div><div class="mq-ft"><span lang="ar" dir="rtl">منزل '+ur(manzil(s))+'</span><span class="mq-pj">পারা:'+bn(z)+' পৃ:'+bn(n-JST[z-1]+1)+'</span></div>';
+   +'<div class="mq-fr">'+h+'</div><div class="mq-ft"><span lang="ar" dir="rtl">منزل '+ur(manzil(s))+'</span><span class="mq-pj">Juz: '+bn(z)+' Page: '+bn(n-JST[z-1]+1)+'</span></div>';
  }
  var SHAPE="M36 1H264C276 1 278 14 284 24C291 24 292 33 289 37C293 42 297 47 299 50C297 53 293 58 289 63C292 67 291 76 284 76C278 86 276 99 264 99H36C24 99 22 86 16 76C9 76 8 67 11 63C7 58 3 53 1 50C3 47 7 42 11 37C8 33 9 24 16 24C22 14 24 1 36 1Z";
  function par(x){return '<u>(</u>'+x+'<u>)</u>'}
@@ -88,11 +88,11 @@
  function foot(){
   var f=$("mqFoot");if(!f)return;
   var on=!!(BM&&BM!==PG);f.hidden=!on;
-  f.innerHTML=on?'<button type="button" data-jump="1" aria-label="বুকমার্কে যান">🔖 '+bn(BM+1)+'</button>':'';
+  f.innerHTML=on?'<button type="button" data-jump="1" aria-label="Go to bookmark">🔖 '+bn(BM+1)+'</button>':'';
  }
  function sheet(n,L){
   var sh=document.createElement("div");sh.className="mq-sheet";sh.dataset.p=n;
-  sh.innerHTML=L?sheetHTML(n,L):'<div class="am-load">পাতা পাওয়া যায়নি।</div>';return sh;
+  sh.innerHTML=L?sheetHTML(n,L):'<div class="am-load">Page not found.</div>';return sh;
  }
  function mount(n,L){
   var st=$("mqStage");if(!st)return;TR=null;
@@ -108,7 +108,7 @@
   mark(n);
   var tk=++TK,k=Math.floor((n-1)/30);
   Promise.all([chunk(k),FONT,paP()]).then(function(a){if(tk===TK)mount(n,a[0][n])})
-   .catch(function(){var st=$("mqStage");if(tk===TK&&st){TR=null;st.innerHTML='<div class="mq-sheet mq-cur"><div class="am-load">লোড করা যায়নি। ইন্টারনেট চালু করে আবার চেষ্টা করুন।</div></div>'}});
+   .catch(function(){var st=$("mqStage");if(tk===TK&&st){TR=null;st.innerHTML='<div class="mq-sheet mq-cur"><div class="am-load">Could not load. Turn on the internet and try again.</div></div>'}});
  }
  /* বইয়ের পাতা ওল্টানো: মলাটের বাঁধাই ডানে। বাঁ কিনারার P0 বিন্দু আঙুলের সাথে P-তে গেলে কাগজ যে রেখায় ভাঁজ হয় সেটা P0-P-এর লম্ব-সমদ্বিখণ্ডক;
     সামনের পাতার বাকি অংশ থাকে, ভাঁজ হওয়া অংশ উল্টো পিঠ হয়ে প্রতিফলিত হয়, নিচে পরের পাতা দেখা যায়। */
@@ -215,7 +215,7 @@
   if(!AU.paused)RAF=requestAnimationFrame(prog)}
  function hl(){var sh=box&&box.querySelector(".mq-cur");if(sh){[].forEach.call(sh.querySelectorAll(".mq-on"),function(x){x.classList.remove("mq-on")});WW=null;
   if(AK){wordsOf();if(AU&&!RAF)RAF=requestAnimationFrame(prog)}}
-  var b=$("mqPl");if(b){var pl=!!(AU&&!AU.paused);b.textContent=pl?"⏸":"▶";b.setAttribute("aria-label",pl?"থামান":"চালান");if(pl&&!RAF)RAF=requestAnimationFrame(prog)}}
+  var b=$("mqPl");if(b){var pl=!!(AU&&!AU.paused);b.textContent=pl?"⏸":"▶";b.setAttribute("aria-label",pl?"Pause":"Play");if(pl&&!RAF)RAF=requestAnimationFrame(prog)}}
  function nextK(k){var q=k.split(":"),s=+q[0],a=+q[1]+1;if(a>CNT[s-1]){s++;a=1}return s>114?null:s+":"+a}
  function stopAud(){if(AU){AU.onended=AU.onerror=AU.onplay=AU.onpause=null;try{AU.pause();AU.removeAttribute("src");AU.load()}catch(e){}}AU=null;AK=null;WW=null;if(RAF){cancelAnimationFrame(RAF);RAF=0}hl()}
  function playK(k){
@@ -239,8 +239,8 @@
  function cycleSpeed(b){var L=[.75,1,1.25,1.5,2];SP=L[(L.indexOf(SP)+1)%L.length];if(AU)AU.playbackRate=SP;b.textContent=SP+"x"}
  function draw(){
   if(!box)return;
-  box.innerHTML='<div class="mq-stage" id="mqStage"><div class="mq-sheet mq-cur"><div class="am-load">লোড হচ্ছে…</div></div></div><button type="button" class="mq-note" data-note="1" aria-label="নোট"><svg viewBox="0 0 24 24"><path d="M5 4h13v7M5 4v16h8M8 2v4M15 2v4M8 10h7M8 14h4M14 20l1-3 5-5 2 2-5 5z"/></svg></button><span class="mq-foot" id="mqFoot" hidden></span>'
-   +'<div class="mq-nbox" id="mqNote" hidden><textarea placeholder="এই পাতার নোট লিখুন"></textarea><button type="button" data-nsave="1">সেভ</button></div>';
+  box.innerHTML='<div class="mq-stage" id="mqStage"><div class="mq-sheet mq-cur"><div class="am-load">Loading…</div></div></div><button type="button" class="mq-note" data-note="1" aria-label="Note"><svg viewBox="0 0 24 24"><path d="M5 4h13v7M5 4v16h8M8 2v4M15 2v4M8 10h7M8 14h4M14 20l1-3 5-5 2 2-5 5z"/></svg></button><span class="mq-foot" id="mqFoot" hidden></span>'
+   +'<div class="mq-nbox" id="mqNote" hidden><textarea placeholder="Write a note for this page"></textarea><button type="button" data-nsave="1">Save</button></div>';
   show(PG);
  }
  function init(){
@@ -259,7 +259,7 @@
    
    else if(t.closest("[data-note]")){var nb=$("mqNote");nb.hidden=!nb.hidden;if(!nb.hidden){nb.dataset.p=PG;try{nb.querySelector("textarea").value=localStorage.getItem("mq-note-"+PG)||""}catch(x){}}}
    else if(t.closest("[data-nsave]")){var nx=$("mqNote");try{localStorage.setItem("mq-note-"+nx.dataset.p,nx.querySelector("textarea").value)}catch(x){}nx.hidden=true}
-   else if(t.closest("[data-pj]")){var v=prompt("পাতা নম্বর (২–"+bn(TOT+1)+")",bn(PG+1));if(v!=null){v=parseInt(String(v).replace(/[০-৯]/g,function(c){return BD.indexOf(c)}),10);if(v)go(v-1)}}});
+   else if(t.closest("[data-pj]")){var v=prompt("Page number (2–"+bn(TOT+1)+")",bn(PG+1));if(v!=null){v=parseInt(String(v).replace(/[০-৯]/g,function(c){return "০১২৩৪৫৬৭৮৯".indexOf(c)}),10);if(v)go(v-1)}}});
   window.addEventListener("hashchange",function(){if(!/^#mushaf/.test(location.hash||"")){end(false);stopAud();document.body.classList.remove("mq-fs")}});
   
   drag();
