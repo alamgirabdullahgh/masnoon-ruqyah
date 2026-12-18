@@ -36,7 +36,7 @@ function card(id){get("data/ruqyah-cards.json?v=2","c",function(D){
   var b='<article class="rc-full">'+(c.audio?'<div class="rc-audio"><audio controls preload="none" src="'+esc(c.audio)+'"></audio><small>Internet is required to play audio</small></div>':'')+(c.info?'<div class="rc-info"><p dir="rtl" lang="ar">'+esc(c.info)+'</p>'+(c.ib?'<p class="rc-bn">'+esc(c.ib)+'</p>':'')+'</div>':'')+'<div class="rc-text" dir="rtl" lang="ar">'+br(c.text)+'</div></article><nav class="rc-nav">'+(pv?'<a href="#ruqcards/w/'+pv.id+'">→ Previous</a>':'<span></span>')+(nx?'<a href="#ruqcards/w/'+nx.id+'">Next ←</a>':'<span></span>')+'</nav>';
   root.innerHTML=shell(c.tb||c.title,(TABN[c.level]||c.level)+" · Card "+bn(c.id),b,"#ruqcards/w");fab(function(){return (c.tb||c.title)+"\n\n"+(c.info?c.info+"\n"+(c.ib||"")+"\n\n":"")+c.text})})}
 /* রুকইয়া অডিও */
-function audio(){get("data/ruqyah-hub.json?v=4","h",function(H){
+function audio(){get("data/ruqyah-hub.json?v=5","h",function(H){
   var g={},o=[];H.audio.forEach(function(a){if(!g[a.g]){g[a.g]=[];o.push(a.g)}g[a.g].push(a)});
   var b="";o.forEach(function(k){b+='<h2 class="rc-lv">'+esc(g[k][0].gb||k)+'</h2>';g[k].forEach(function(a){b+='<div class="rc-item"><b>'+esc(a.tb||a.t)+'</b>'+(a.i?'<p dir="rtl" lang="ar">'+esc(a.i)+'</p>'+(a.ib?'<p class="rc-bn">'+esc(a.ib)+'</p>':''):'')+'<audio controls preload="none" src="'+esc(a.u)+'"></audio></div>'})});
   root.innerHTML=shell("رقى مسموعة","Internet is required to play audio",b,"#ruqcards")})}
@@ -50,11 +50,11 @@ var SRC={
  azsabah:{t:"أذكار الصباح",a:function(H){return H.azkar.filter(function(x){return x.ty==="أذكار الصباح"})},mk:function(x,i){return {g:"أذكار الصباح",t:(i+1)+". "+x.z.slice(0,48)+"…",x:x.z,i:x.i,n:x.n}}},
  azmasa:{t:"أذكار المساء",a:function(H){return H.azkar.filter(function(x){return x.ty==="أذكار المساء"})},mk:function(x,i){return {g:"أذكار المساء",t:(i+1)+". "+x.z.slice(0,48)+"…",x:x.z,i:x.i,n:x.n}}},
  hisn:{t:"حصن المسلم",a:function(H){return H.hisn},mk:function(x){return {g:x.ty,gb:x.gb,t:x.t,tb:x.tb,x:x.z,xb:x.zb,h:x.h,v:x.v,s:x.s}}},
- info:{t:"معلومات",a:function(H){return H.lib.filter(function(x){return !LIBP[x.ty]})},mk:function(x){return {g:x.ty,t:x.t,x:x.x}}},
- prog:{t:"برامج وتحصينات",a:function(H){return H.lib.filter(function(x){return LIBP[x.ty]})},mk:function(x){return {g:x.ty,t:x.t,x:x.x}}}
+ info:{t:"معلومات",a:function(H){return H.lib.filter(function(x){return !LIBP[x.ty]})},mk:function(x){return {g:x.ty,gb:x.gb,t:x.t,tb:x.tb,x:x.x,xb:x.xb}}},
+ prog:{t:"برامج وتحصينات",a:function(H){return H.lib.filter(function(x){return LIBP[x.ty]})},mk:function(x){return {g:x.ty,gb:x.gb,t:x.t,tb:x.tb,x:x.x,xb:x.xb}}}
 };
-function glist(key){get("data/ruqyah-hub.json?v=4","h",function(H){var s=SRC[key];var a=s.a(H);groups(key,s.t,a,function(x){var i=a.indexOf(x);return s.mk(x,i)})})}
-function gitem(key,i){get("data/ruqyah-hub.json?v=4","h",function(H){var s=SRC[key];if(!s)return go("");var a=s.a(H),x=a[+i];if(!x)return go(key);
+function glist(key){get("data/ruqyah-hub.json?v=5","h",function(H){var s=SRC[key];var a=s.a(H);groups(key,s.t,a,function(x){var i=a.indexOf(x);return s.mk(x,i)})})}
+function gitem(key,i){get("data/ruqyah-hub.json?v=5","h",function(H){var s=SRC[key];if(!s)return go("");var a=s.a(H),x=a[+i];if(!x)return go(key);
   var m=s.mk(x,+i),b='<article class="rc-full"><h2 dir="rtl" lang="ar">'+esc(x.t||m.g)+'</h2>'+(m.tb?'<p class="rc-bn rc-ttl" dir="ltr" lang="bn">'+esc(m.tb)+'</p>':'');
   if(m.n&&m.n>1)b+='<p class="rc-info" dir="rtl" lang="ar">تُقال '+esc(m.n)+' مرات</p>';
   if(m.i&&key.indexOf("az")===0)b+='<p class="rc-info" dir="rtl" lang="ar">'+esc(m.i)+'</p>';
@@ -67,7 +67,7 @@ function gitem(key,i){get("data/ruqyah-hub.json?v=4","h",function(H){var s=SRC[k
   root.innerHTML=shell(s.t,"",b,"#ruqcards/"+key);fab(function(){return (x.t||m.g)+"\n\n"+(m.x||"")})})}
 /* সকাল-সন্ধ্যার আযকার: ফুল স্ক্রিন, একটি একটি করে দোয়া + গণনা (তাসবীহ কাউন্টার); শেষ হলে পরেরটি; তীর চিহ্নে আগে-পরে */
 var AZT={azsabah:["أذكار الصباح","Morning Adhkar"],azmasa:["أذكار المساء","Evening Adhkar"]};
-function azflow(key){get("data/ruqyah-hub.json?v=4","h",function(H){
+function azflow(key){get("data/ruqyah-hub.json?v=5","h",function(H){
   var ty=AZT[key][0],L=H.azkar.filter(function(x){return x.ty===ty}),N=L.length,day=new Date().toDateString(),SK="mpAz_"+key;
   var S={i:0,c:[],d:day};try{var o=JSON.parse(localStorage.getItem(SK)||"null");if(o&&o.d===day&&o.c&&o.c.length===N){S=o}}catch(e){}
   for(var k=0;k<N;k++)if(typeof S.c[k]!=="number")S.c[k]=0;

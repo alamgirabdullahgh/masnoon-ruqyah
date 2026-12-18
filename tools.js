@@ -213,7 +213,7 @@
   var HUB = null;
   function hub(cb, fail) {
     if (HUB) return cb(HUB);
-    fetch("data/ruqyah-hub.json?v=4").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { HUB = j; cb(j); }).catch(fail);
+    fetch("data/ruqyah-hub.json?v=5").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { HUB = j; cb(j); }).catch(fail);
   }
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function nl(s) { return esc(s).replace(/\n/g, "<br>"); }
