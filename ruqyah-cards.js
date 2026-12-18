@@ -11,8 +11,6 @@ function get(u,k,cb){var v=k==="c"?CARDS:HUB;if(v)return cb(v);
   fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(k==="c")CARDS=j;else HUB=j;cb(j)}).catch(function(){root.innerHTML=shell("","",'<p class="rc-err">লোড করা যায়নি। আবার চেষ্টা করুন।</p>','#ruqcards')})}
 function shell(title,sub,body,back){
   return '<header class="rc-top">'+(title?'<h1 class="rc-pill" dir="rtl" lang="ar"><span>'+esc(title)+'</span></h1>':'')+(sub?'<p>'+sub+'</p>':'')+'</header><main class="rc-wrap">'+body+'</main>'}
-/* ১৪টি বাটন (কুরআন কার্ড সরানো — হোমের "কুরআন" বাটনেই আছে) — অ্যাপের মতো ডান থেকে বামে সাজানো */
-var T=[["e64","#ruqcards/tafsir"],["e56","#ruqcards/ma3any"],["e50","#ruqcards/w"],["e51","#ruqcards/audio"],["e52",null],["e57","#ruqcards/prog"],["e58","#ruqcards/raseedy"],["e59","#ruqcards/info"],["e54","#ruqcards/azsabah"],["e60","#ruqcards/azmasa"],["e61","#ruqcards/hisn"],["e65","theme"],["e63",null],["e68","#ruqcards/privacy"]];
 function fab(getText){
   var d=document.createElement("div");d.className="rc-fab";
   d.innerHTML='<button type="button" data-copy aria-label="Copy"><img src="icons/rq/ui-b8.png" alt=""></button><button type="button" data-share aria-label="Share"><img src="icons/rq/ui-b7.png" alt=""></button>';
@@ -20,15 +18,8 @@ function fab(getText){
   function toast(m){var t=document.createElement("p");t.className="rc-toast";t.textContent=m;root.appendChild(t);setTimeout(function(){t.remove()},1800)}
   d.querySelector("[data-copy]").onclick=function(){var t=getText();try{navigator.clipboard.writeText(t).then(function(){toast("কপি হয়েছে")},function(){toast("কপি করা যায়নি")})}catch(e){toast("কপি করা যায়নি")}};
   d.querySelector("[data-share]").onclick=function(){var t=getText();try{if(navigator.share){navigator.share({text:t}).catch(function(){});return}}catch(e){}try{navigator.clipboard.writeText(t).then(function(){toast("কপি হয়েছে")})}catch(e){}}}
-function hub(){
-  var h='<div class="rc-banner" dir="rtl" lang="ar">الرقية الشرعية الشاملة</div><div class="rc-tiles" dir="rtl">';
-  T.forEach(function(t){
-    var im='<img src="icons/rq/'+t[0]+'.png" alt="" loading="lazy">';
-    h+=t[1]==="theme"?'<button class="rc-tile" data-theme>'+im+'</button>':t[1]?'<a class="rc-tile" href="'+t[1]+'">'+im+'</a>':'<button class="rc-tile rc-soon" data-soon>'+im+'<small>শীঘ্রই</small></button>'});
-  root.innerHTML=h+'</div><p class="rc-toast" id="rcToast" hidden>এই অংশ শীঘ্রই আসছে, ইনশাআল্লাহ।</p>';
-  root.querySelectorAll("[data-soon]").forEach(function(b){b.onclick=function(){var t=document.getElementById("rcToast");t.hidden=false;setTimeout(function(){t.hidden=true},2200)}});
-  var th=root.querySelector("[data-theme]");if(th)th.onclick=function(){var d=root.getAttribute("data-th")==="dark";root.setAttribute("data-th",d?"light":"dark");try{localStorage.setItem("rcTheme",d?"light":"dark")}catch(e){}};
-}
+/* হাব এখন রুকইয়াহ বাটনের পাতায় (#grp/ruq) */
+function hub(){location.replace("#grp/ruq")}
 /* লিখিত রুকইয়া: ৩ ধাপ, ৩৭ কার্ড */
 var TABN={"প্রথম ধাপ":"প্রথম ধাপ","দ্বিতীয় ধাপ":"দ্বিতীয় ধাপ","তৃতীয় ধাপ":"তৃতীয় ধাপ"},TABO=["প্রথম ধাপ","দ্বিতীয় ধাপ","তৃতীয় ধাপ"],curLv="প্রথম ধাপ";
 function written(){get("data/ruqyah-cards.json?v=2","c",function(D){
