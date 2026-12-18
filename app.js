@@ -1027,7 +1027,6 @@ function drShell(){
     ruq:["Ruqyah","clip",[
       ["clip","Symptom Diagnosis","#selftest"],["chat","Response Diagnosis","#diag"],
       ["pill","Treatment","#amol/all"],["img:e50","Written Ruqyah","#ruqcards/w"],["img:e51","Audio Ruqyah","#ruqcards/audio"],["img:e57","Programs & Protections","#ruqcards/prog"],
-      ["img:e61","Hisnul Muslim","#ruqcards/hisn"],
       ["img:e59","Information","#ruqcards/info"],["img:e68","Privacy Notice","#ruqcards/privacy"]]],
     research:["Ruqyah Research","📰",[]],
     hij:["Hijama","🩸",[["clip","Diagnosis",null],["pill","Treatment",null],["✅","Safety Check","#grp/hij-safe"],["📅","Sunnah Calendar","#grp/hij-cal"]]],

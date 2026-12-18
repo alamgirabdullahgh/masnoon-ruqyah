@@ -350,7 +350,8 @@
             cur.items.map(function (x, k) {
               return '<div class="tl-hit">' + (N > 1 ? '<div class="tl-azbar"><b>' + bn(k + 1) + ' / ' + bn(N) + '</b></div>' : '') +
                 '<div class="tl-azt ar" dir="rtl" lang="ar" style="max-height:none">' + nl(x.z) + '</div>' +
-                (x.zb ? '<div class="tl-azb" dir="ltr" lang="bn" style="margin:10px 0;line-height:1.75;font-size:15px">' + nl(x.zb) + '</div>' : '') + '</div>';
+                (x.zb ? '<div class="tl-azb" dir="ltr" lang="bn" style="margin:10px 0;line-height:1.75;font-size:15px">' + nl(x.zb) + '</div>' : '') +
+                [["h", "الحديث"], ["v", "المفردات"], ["s", "الشرح"]].map(function (p) { return x[p[0]] ? '<details class="tl-hdt"><summary dir="rtl" lang="ar">' + p[1] + '</summary><div class="tl-hdb" dir="rtl" lang="ar">' + nl(x[p[0]]) + '</div></details>' : ''; }).join("") + '</div>';
             }).join("") +
             '<p class="tl-azv" style="font-size:11.5px;opacity:.7">Bengali translation: not yet reviewed by a scholar.</p>';
           body.querySelector("[data-back]").onclick = function () { S.h = null; save(); draw(); };

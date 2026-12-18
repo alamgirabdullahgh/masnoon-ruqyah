@@ -1,5 +1,5 @@
 /* Ruqyah Connect — الرقية الشرعية الشاملة (হাব: ১৫ বাটন)
-   রুট: #ruqcards (হাব) · w (লিখিত রুকইয়া, ৩৭ কার্ড) · w/<id> · audio · azsabah · azmasa · hisn · info · prog · privacy · g/<বিভাগ>/<নম্বর> (লেখা)
+   রুট: #ruqcards (হাব) · w (লিখিত রুকইয়া, ৩৭ কার্ড) · w/<id> · audio · azsabah · azmasa · (hisn → তাসবীহ) · info · prog · privacy · g/<বিভাগ>/<নম্বর> (লেখা)
    ডেটা: data/ruqyah-cards.json, data/ruqyah-hub.json · স্টাইল: ruqyah-cards.css · ছবি: icons/rq/ */
 (function(){
 "use strict";
@@ -49,7 +49,6 @@ var LIBP={"برامج علاجية":1,"تحصينات":1};
 var SRC={
  azsabah:{t:"أذكار الصباح",a:function(H){return H.azkar.filter(function(x){return x.ty==="أذكار الصباح"})},mk:function(x,i){return {g:"أذكار الصباح",t:(i+1)+". "+x.z.slice(0,48)+"…",x:x.z,i:x.i,n:x.n}}},
  azmasa:{t:"أذكار المساء",a:function(H){return H.azkar.filter(function(x){return x.ty==="أذكار المساء"})},mk:function(x,i){return {g:"أذكار المساء",t:(i+1)+". "+x.z.slice(0,48)+"…",x:x.z,i:x.i,n:x.n}}},
- hisn:{t:"حصن المسلم",a:function(H){return H.hisn},mk:function(x){return {g:x.ty,gb:x.gb,t:x.t,tb:x.tb,x:x.z,xb:x.zb,h:x.h,v:x.v,s:x.s}}},
  info:{t:"معلومات",a:function(H){return H.lib.filter(function(x){return !LIBP[x.ty]})},mk:function(x){return {g:x.ty,gb:x.gb,t:x.t,tb:x.tb,x:x.x,xb:x.xb}}},
  prog:{t:"برامج وتحصينات",a:function(H){return H.lib.filter(function(x){return LIBP[x.ty]})},mk:function(x){return {g:x.ty,gb:x.gb,t:x.t,tb:x.tb,x:x.x,xb:x.xb}}}
 };
@@ -103,6 +102,7 @@ window.__mpRuqCards=function(a,b,c){
   if(a==="tafsir"||a==="ma3any")return b?qsurah(a,+b,+c||0):qlist(a);
   if(a==="raseedy"){location.replace("#tasbih");return}
   if(a==="azsabah"||a==="azmasa"){try{var hr=new Date().getHours();localStorage.setItem("mpTbMode","az");localStorage.setItem("mpAzTab",(a==="azsabah"?"sb":"ms")+"|"+(hr>=4&&hr<12?"sb":(hr>=15&&hr<21?"ms":"ot")))}catch(e){}location.replace("#tasbih");return}
+  if(a==="hisn"||(a==="g"&&b==="hisn")){try{var hr2=new Date().getHours();localStorage.setItem("mpTbMode","az");localStorage.setItem("mpAzTab","ot|"+(hr2>=4&&hr2<12?"sb":(hr2>=15&&hr2<21?"ms":"ot")))}catch(e){}location.replace("#tasbih");return}
   if(a==="g")return gitem(b,c);
   if(SRC[a])return glist(a);
   if(/^\d+$/.test(a))return card(a); // পুরনো লিংক
