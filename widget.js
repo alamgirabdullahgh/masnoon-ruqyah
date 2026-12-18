@@ -9,7 +9,7 @@
   var ISHRAQ_END = 60;           // ইশরাক শেষ ধরা: সূর্যোদয়ের প্রায় ১ ঘণ্টা পর, তারপর সালাতুদ্দোহা
   var DUHA_BEFORE_DHUHR = 6;     // চাশত শেষ: যোহরের ৬ মিনিট আগে
   var OFF = [0, 1, 0, 3, 0];     // ফজর, যোহর, আসর, মাগরিব, ইশা — মিনিটের সমন্বয় (অ্যান্ড্রয়েড উইজেটের ডিফল্ট)
-  var NAMES = ["ফজর", "যোহর", "আসর", "মাগরিব", "ইশা"];
+  var NAMES = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
   var NAFL = 5;
 
   // অ্যাপে (APK) চললে অবস্থান, মিনিটের সমন্বয়, হানাফি ও তারিখের সেটিং আসে নেটিভ উইজেটের Cfg থেকে — যাতে কার্ড আর হোম-স্ক্রিন উইজেট সবসময় হুবহু এক সময় দেখায়।
@@ -23,19 +23,19 @@
   var BN_DIGITS = true;
 
   var PLACES = [
-    ["ঢাকা", 23.8103, 90.4125], ["চট্টগ্রাম", 22.3569, 91.7832], ["রাজশাহী", 24.3745, 88.6042],
-    ["খুলনা", 22.8456, 89.5403], ["বরিশাল", 22.7010, 90.3535], ["সিলেট", 24.8949, 91.8687],
-    ["রংপুর", 25.7439, 89.2752], ["ময়মনসিংহ", 24.7471, 90.4203], ["কুমিল্লা", 23.4607, 91.1809],
-    ["নারায়ণগঞ্জ", 23.6238, 90.5000], ["গাজীপুর", 23.9999, 90.4203], ["ফরিদপুর", 23.6070, 89.8429],
-    ["বগুড়া", 24.8465, 89.3773], ["যশোর", 23.1664, 89.2081], ["কক্সবাজার", 21.4272, 92.0058],
-    ["নোয়াখালী", 22.8696, 91.0995], ["দিনাজপুর", 25.6279, 88.6332], ["টাঙ্গাইল", 24.2513, 89.9167],
-    ["পাবনা", 24.0064, 89.2372]
+    ["Dhaka", 23.8103, 90.4125], ["Chattogram", 22.3569, 91.7832], ["Rajshahi", 24.3745, 88.6042],
+    ["Khulna", 22.8456, 89.5403], ["Barishal", 22.7010, 90.3535], ["Sylhet", 24.8949, 91.8687],
+    ["Rangpur", 25.7439, 89.2752], ["Mymensingh", 24.7471, 90.4203], ["Cumilla", 23.4607, 91.1809],
+    ["Narayanganj", 23.6238, 90.5000], ["Gazipur", 23.9999, 90.4203], ["Faridpur", 23.6070, 89.8429],
+    ["Bogura", 24.8465, 89.3773], ["Jashore", 23.1664, 89.2081], ["Cox's Bazar", 21.4272, 92.0058],
+    ["Noakhali", 22.8696, 91.0995], ["Dinajpur", 25.6279, 88.6332], ["Tangail", 24.2513, 89.9167],
+    ["Pabna", 24.0064, 89.2372]
   ];
-  var BANGLA_MONTHS = ["বৈশাখ", "জ্যৈষ্ঠ", "আষাঢ়", "শ্রাবণ", "ভাদ্র", "আশ্বিন", "কার্তিক", "অগ্রহায়ণ", "পৌষ", "মাঘ", "ফাল্গুন", "চৈত্র"];
-  var HIJRI_MONTHS = ["মুহাররম", "সফর", "রবিউল আউয়াল", "রবিউস সানি", "জুমাদাল উলা", "জুমাদাস সানিয়া", "রজব", "শা’বান", "রমজান", "শাওয়াল", "জিলকদ", "জিলহজ"];
+  var BANGLA_MONTHS = ["Boishakh", "Joishtho", "Asharh", "Srabon", "Bhadro", "Ashwin", "Kartik", "Ogrohayon", "Poush", "Magh", "Falgun", "Choitro"];
+  var HIJRI_MONTHS = ["Muharram", "Safar", "Rabi' al-Awwal", "Rabi' al-Thani", "Jumada al-Ula", "Jumada al-Thani", "Rajab", "Sha'ban", "Ramadan", "Shawwal", "Dhu al-Qi'dah", "Dhu al-Hijjah"];
 
   // ───────── অঙ্ক ─────────
-  var BD = "০১২৩৪৫৬৭৮৯";
+  var BD = "0123456789";
   function bn(s) { return BN_DIGITS ? String(s).replace(/[0-9]/g, function (c) { return BD.charAt(+c); }) : String(s); }
 
   // ───────── তারিখ ─────────
@@ -52,7 +52,7 @@
     var len = [31, 31, 31, 31, 31, 31, 30, 30, 30, 30, falgun, 30];
     var mi = 0;
     while (mi < 11 && idx >= len[mi]) { idx -= len[mi]; mi++; }
-    return bn(idx + 1) + " " + BANGLA_MONTHS[mi] + " " + bn(gy - 593) + " বঙ্গাব্দ";
+    return bn(idx + 1) + " " + BANGLA_MONTHS[mi] + " " + bn(gy - 593) + " BS";
   }
 
   // হিজরি (উম্মুল কুরা); বাংলাদেশে ডিফল্টে −১ দিন (চাঁদ সৌদির একদিন পরে)
@@ -63,7 +63,7 @@
       var o = {};
       parts.forEach(function (p) { o[p.type] = p.value; });
       var yr = parseInt(String(o.year).replace(/\D/g, ""), 10);
-      return bn(parseInt(o.day, 10)) + " " + HIJRI_MONTHS[parseInt(o.month, 10) - 1] + " " + bn(yr) + " হিজরি";
+      return bn(parseInt(o.day, 10)) + " " + HIJRI_MONTHS[parseInt(o.month, 10) - 1] + " " + bn(yr) + " AH";
     } catch (e) { return ""; }
   }
 
@@ -148,9 +148,9 @@
     var ishraqEnd = Math.min(s.sunrise + ISHRAQ_END, s.m[1] - DUHA_BEFORE_DHUHR - 1);
     var duhaEnd = Math.max(s.m[1] - DUHA_BEFORE_DHUHR, ishraqEnd + 1);
     if (cur === 0 && s.nowMin >= s.sunrise && s.nowMin < s.m[1])
-      return s.nowMin < ishraqEnd ? { name: "ইশরাক", start: ishraqStart, end: ishraqEnd } : { name: "সালাতুদ্দোহা", start: ishraqEnd, end: duhaEnd };
-    if (cur === 3) return { name: "আউয়াবীন", start: s.ws[3], end: s.we[3] };
-    if (cur === 4) return { name: "তাহাজ্জুদ", start: s.tahajjud, end: s.we[4] };
+      return s.nowMin < ishraqEnd ? { name: "Ishraq", start: ishraqStart, end: ishraqEnd } : { name: "Salat al-Duha", start: ishraqEnd, end: duhaEnd };
+    if (cur === 3) return { name: "Awwabin", start: s.ws[3], end: s.we[3] };
+    if (cur === 4) return { name: "Tahajjud", start: s.tahajjud, end: s.we[4] };
     return null;
   }
   function naflByDefault(s) {
@@ -175,7 +175,7 @@
       if (dist < bd) { bd = dist; best = i; }
     }
     if (!loc.auto) return PLACES[0][0];
-    return bd <= 60 ? PLACES[best][0] : "বর্তমান অবস্থান";
+    return bd <= 60 ? PLACES[best][0] : "Current location";
   }
 
   // ───────── রূপ ─────────
@@ -254,12 +254,12 @@
       for (var i = 0; i < 5; i++)
         cells += '<div class="drw-c' + (i === s.cur ? " on" : "") + '" data-i="' + i + '"><i>' + NAMES[i] + "</i><b>" + fmt(s.m[i]) + "</b></div>";
       el.innerHTML =
-        '<div class="drw"><div class="drw-r"><span class="drw-sun">' + SUNRISE + "সূর্যোদয় " + fmt(s.sunrise) + '</span>' + (window.__drPinOK ? '<button class="drw-pin" type="button" data-pin="1">হোম স্ক্রিনে বসান</button>' : '') + '<span class="drw-sun">' + SUNSET + "সূর্যাস্ত " + fmt(s.sunset) + "</span></div>" +
+        '<div class="drw"><div class="drw-r"><span class="drw-sun">' + SUNRISE + "Sunrise " + fmt(s.sunrise) + '</span>' + (window.__drPinOK ? '<button class="drw-pin" type="button" data-pin="1">Add to home screen</button>' : '') + '<span class="drw-sun">' + SUNSET + "Sunset " + fmt(s.sunset) + "</span></div>" +
         '<div class="drw-r"><div class="drw-time"><b>' + hh + ":" + mm + "</b><span>" + (now.getHours() < 12 ? "AM" : "PM") + "</span></div>" +
-        '<div class="drw-en"><b>' + en + '</b><div class="drw-lr"><button class="drw-loc" type="button" data-loc="1">' + placeName(loc) + '</button><button class="drw-upd" type="button" data-upd="1">' + (updBusy ? "হচ্ছে…" : "আপডেট<br>লোকেশন") + "</button></div></div></div>" +
+        '<div class="drw-en"><b>' + en + '</b><div class="drw-lr"><button class="drw-loc" type="button" data-loc="1">' + placeName(loc) + '</button><button class="drw-upd" type="button" data-upd="1">' + (updBusy ? "Updating…" : "Update<br>location") + "</button></div></div></div>" +
         '<div class="drw-r drw-d"><span>' + hijriText(now, inBd(loc.lat, loc.lng)) + "</span><span>" + banglaText(addDays(now, BANGLA_ADJ)) + "</span></div>" +
         '<div class="drw-p">' + cells + "</div>" +
-        '<div class="drw-b"><span>' + (nf ? nf.name + " শুরু " : "ওয়াক্ত শুরু ") + fmt(bs) + '</span><div class="drw-bar"><u style="width:' + (frac * 100).toFixed(1) + '%"></u></div><span>' + (nf ? "শেষ " : "ওয়াক্ত শেষ ") + fmt(be) + "</span></div></div>";
+        '<div class="drw-b"><span>' + (nf ? nf.name + " starts " : "Prayer starts ") + fmt(bs) + '</span><div class="drw-bar"><u style="width:' + (frac * 100).toFixed(1) + '%"></u></div><span>' + (nf ? "Ends " : "Prayer ends ") + fmt(be) + "</span></div></div>";
     }
     var updBusy = false;
     // "আপডেট লোকেশন": চাপলে এখনই নতুন অবস্থান নেয় (নেট লাগে); পাওয়া গেলে কার্ড নিজে বদলে যায়
