@@ -136,3 +136,13 @@ body.rc-azlock{overflow:hidden}
 #mpRuqCards .rc-rzf{margin:18px 0 6px;color:#e0b45a;font-size:16px}
 
 #mpRuqCards .rc-az-ib{margin:-6px 0 12px;padding:0 4px;color:#b7c8c0;font:400 14.5px/1.7 system-ui,"Noto Sans Bengali",sans-serif;text-align:left}#mpRuqCards .rc-az-bn{margin-top:14px;padding-top:12px;border-top:1px dashed rgba(224,180,90,.35);color:#d9e4de;font:400 16px/1.85 system-ui,"Noto Sans Bengali",sans-serif;text-align:left}
+#mpRuqCards .rc-row small.rc-bn,#mpRuqCards .rc-lv small.rc-bn{display:block;border-top:0;padding-top:0;margin:.2em 0 0!important;font-size:13px!important;font-weight:400;opacity:.85}
+#mpRuqCards .rc-ttl{border-top:0;padding-top:0;margin:.1em 0 .8em!important;font-weight:600}
+#mpRuqCards .rc-note{font-size:12px;opacity:.65;margin:.7em 0 0}
+#mpRuqCards .rc-ttl{opacity:1;color:inherit;text-align:center;font-size:16px!important}
+#mpRuqCards .rc-row small.rc-bn,#mpRuqCards .rc-lv small.rc-bn{text-align:center}
+#mpRuqCards .rc-trans{opacity:1;color:inherit;margin-top:1.2em!important}
+#mpRuqCards .rc-trans,#mpRuqCards .rc-ttl,#mpRuqCards .rc-row small.rc-bn{color:#eaf2ec!important}
+#mpRuqCards .rc-lv small.rc-bn{color:#d8c07a!important}
+#mpRuqCards .rc-trans{font-size:16px!important;line-height:1.8!important}
+#mpRuqCards .rc-trans .rc-note{color:#b9c9bf!important;opacity:.9}
