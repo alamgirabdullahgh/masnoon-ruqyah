@@ -26,7 +26,7 @@
   var l=(AD&&AD.items||[]).filter(function(a){return a.topics.indexOf(topic)>=0});if(!l.length)return"";
   return'<div class="ad-wrap"><div class="ad-lbl">বিজ্ঞাপন · এই বিষয়ের সাথে সম্পর্কিত</div><div class="ad-strip">'+l.map(function(a){
    var im=a.img?'<img src="'+esc(a.img)+'" alt="" loading="lazy">':'<div class="ad-ic">'+esc(a.icon||"🛒")+'</div>';
-   var bt=a.url?'<a class="ad-b" href="'+esc(a.url)+'" target="_blank" rel="sponsored noopener">দেখুন</a>':'<span class="ad-b off">শীঘ্রই আসছে</span>';
+   var bt=a.url?'<a class="ad-b" href="'+esc(a.url)+'" target="_blank" rel="sponsored noopener">View</a>':'<span class="ad-b off">শীঘ্রই আসছে</span>';
    return'<div class="ad-card">'+im+'<b>'+esc(a.title)+'</b><p>'+esc(a.desc)+'</p>'+bt+'</div>'}).join("")+'</div></div>';
  }
  window.__drAds=function(topic){return load().then(function(){return ads(topic)})};
@@ -43,7 +43,7 @@
  function patientHTML(){return P.cats.map(function(c){return'<article class="am-it"><h3>'+c.icon+" "+esc(c.title)+'</h3><ul class="rt-ul">'+c.items.map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul></article>'}).join("")}
  function draw(){
   if(!box||!R)return;
-  var tabs='<div class="am-tabs"><button type="button" class="am-tab'+(TAB==="routine"?" on":"")+'" data-t="routine"><i>🗓</i>দৈনিক রুটিন</button><button type="button" class="am-tab'+(TAB==="patient"?" on":"")+'" data-t="patient"><i>🧭</i>রোগীর করণীয়</button></div>';
+  var tabs='<div class="am-tabs"><button type="button" class="am-tab'+(TAB==="routine"?" on":"")+'" data-t="routine"><i>🗓</i>Daily routine</button><button type="button" class="am-tab'+(TAB==="patient"?" on":"")+'" data-t="patient"><i>🧭</i>Patient guide</button></div>';
   box.innerHTML='<h2 class="am-h">রুকইয়াহ আমলের রুটিন</h2><p class="am-intro">'+esc(R.intro)+'</p><div class="am-warn">⚕ খসড়া: প্রকাশের আগে একজন আলেম দিয়ে যাচাই করিয়ে নিন। রুকইয়াহ ডাক্তারি চিকিৎসার বিকল্প নয়; গুরুতর বা হঠাৎ উপসর্গে আগে ডাক্তার দেখান।</div>'+tabs+(TAB==="routine"?routineHTML():patientHTML());
  }
  function init(){

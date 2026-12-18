@@ -6,13 +6,13 @@ function build(){
  var d=document.createElement("details");d.id="bkBox";d.className="bk";
  var inp=function(n,l){return '<label>'+l+'<input name="'+n+'" autocomplete="off"></label>'};
  var sel=function(n,l,o){return '<label>'+l+'<select name="'+n+'"><option value="">বেছে নিন</option>'+o.map(function(x){return "<option>"+x+"</option>"}).join("")+'</select></label>'};
- d.innerHTML='<summary>📅 ফ্রি ডায়াগনোসিস সেশন বুক করুন</summary>'
+ d.innerHTML='<summary>📅 Book a free diagnosis session</summary>'
  +'<p>রেসপন্স ডায়াগনোসিস একা না করে আমাদের প্রতিনিধির সাথে করুন। হেল্পলাইন রোজ বিকাল ৩টা থেকে রাত ১১টা।</p>'
  +'<p class="bk-warn">জ্ঞান হারানো, খিঁচুনি বা নিজের ক্ষতির ঝুঁকি থাকলে অপেক্ষা না করে আগে হাসপাতালে যান।</p>'
  +inp("name","রোগীর নাম")+sel("sex","রোগী",["নারী","পুরুষ"])+inp("age","বয়স")+inp("area","জেলা / এলাকা")
  +inp("problem","মূল সমস্যা")+sel("time","সুবিধাজনক সময়",["বিকাল ৩টা - ৬টা","সন্ধ্যা ৬টা - ৯টা","রাত ৯টা - ১১টা"])
  +'<label class="bk-ok"><input type="checkbox" name="ok"> এই তথ্য Ruqyah Connect টিমকে পাঠাতে রাজি আছি</label>'
- +'<div class="bk-err" role="alert"></div><button type="button">WhatsApp-এ অনুরোধ পাঠান</button>';
+ +'<div class="bk-err" role="alert"></div><button type="button">Send request on WhatsApp</button>';
  d.querySelector("button").onclick=function(){
   var v=function(n){return d.querySelector('[name="'+n+'"]').value.trim()},err=d.querySelector(".bk-err");
   if(!v("name")||!v("sex")||!v("area")){err.textContent="নাম, নারী/পুরুষ আর এলাকা লিখুন।";return}

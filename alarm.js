@@ -119,12 +119,12 @@
     }
 
     var top = el("div", "al-top");
-    var add = el("button", "al-add", adding ? "✕ বাতিল" : "＋ নতুন অ্যালার্ম");
+    var add = el("button", "al-add", adding ? "✕ Cancel" : "＋ New alarm");
     add.type = "button";
     add.onclick = function () { adding = !adding; render(); };
     top.appendChild(add);
     if (meta.playing) {
-      var st = el("button", "al-stop", "⏹ চলমান অডিও বন্ধ করুন");
+      var st = el("button", "al-stop", "⏹ Stop audio");
       st.type = "button";
       st.onclick = function () { P.stop().then(function () { meta.playing = false; render(); }); };
       top.appendChild(st);
@@ -143,7 +143,7 @@
     var d = el("div", "al-form");
     d.appendChild(el("div", "al-d", "অ্যালার্ম না বাজলে: নিচের বোতাম চেপে অ্যাপ বন্ধ করে ফোন লক করুন, ১ মিনিট অপেক্ষা করুন। তারপর অ্যাপ খুলে “লগ দেখুন” চাপুন।"));
     var row = el("div", "al-top");
-    var t = el("button", "al-add", "⏱ ১ মিনিট পরে পরীক্ষা"); t.type = "button";
+    var t = el("button", "al-add", "⏱ Test in 1 min"); t.type = "button";
     t.onclick = function () {
       var a = list[0] || { id: 1, on: true, title: "পরীক্ষা", repeat: 1, urls: [] };
       var q = PRESETS[2];
@@ -152,7 +152,7 @@
         .catch(function (e) { alert("বসানো যায়নি: " + (e && e.message || "")); });
     };
     row.appendChild(t);
-    var lg = el("button", "al-add", "📋 লগ দেখুন"); lg.type = "button";
+    var lg = el("button", "al-add", "📋 View log"); lg.type = "button";
     var out = el("pre", "al-d"); out.style.whiteSpace = "pre-wrap"; out.style.fontSize = "12px"; out.style.direction = "ltr";
     lg.onclick = function () {
       P.getLog().then(function (r) { out.textContent = (r.log && r.log.length) ? r.log.join("\n") : "এখনো কোনো লগ নেই — অ্যালার্ম একবারও আসেনি।"; })
@@ -184,7 +184,7 @@
     r2b.appendChild(sn);
     f.appendChild(r2b);
     var r2c = el("div", "al-row"); r2c.hidden = true;
-    var pk = el("button", "al-add", "অডিও ফাইল বাছুন"); pk.type = "button";
+    var pk = el("button", "al-add", "Choose audio file"); pk.type = "button";
     var pn = el("span", null, "");
     var picked = null;
     pk.onclick = function () {
@@ -216,7 +216,7 @@
 
     var msg = el("div", "al-msg");
     f.appendChild(msg);
-    var save = el("button", "al-save", "সংরক্ষণ করুন"); save.type = "button";
+    var save = el("button", "al-save", "Save"); save.type = "button";
     save.onclick = async function () {
       if (!on.length) { msg.textContent = "অন্তত একটি দিন বেছে নিন।"; return; }
       var p = PRESETS[+sel.value];
@@ -248,10 +248,10 @@
     cb.onchange = async function () { a.on = cb.checked; try { await persist(); } catch (e) {} render(); };
     sw.appendChild(cb); sw.appendChild(el("i"));
     r.appendChild(sw);
-    var pl = el("button", "al-i", "▶"); pl.type = "button"; pl.title = "এখনই চালিয়ে দেখুন";
+    var pl = el("button", "al-i", "▶"); pl.type = "button"; pl.title = "Play now";
     pl.onclick = function () { P.testPlay({ alarm: a }).then(function () { meta.playing = true; render(); }).catch(function (e) { alert("চালানো যায়নি: " + (e && e.message || "")); }); };
     r.appendChild(pl);
-    var del = el("button", "al-i", "🗑"); del.type = "button"; del.title = "মুছুন";
+    var del = el("button", "al-i", "🗑"); del.type = "button"; del.title = "Delete";
     del.onclick = async function () {
       if (!confirm("এই অ্যালার্মটি মুছে ফেলবেন?")) return;
       try { var u0 = a.urls && a.urls[0] && a.urls[0][0]; if (u0 && u0.indexOf("/alarm_audio/") > 0) P.removeFile({ path: u0 }); } catch (e) {}

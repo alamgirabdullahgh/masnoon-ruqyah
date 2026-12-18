@@ -61,12 +61,12 @@ function tabApply(){loading();Promise.all([list("raqi_submissions"),list("raqis"
     kv(c,"জমার সময়",when(s.created_at));kv(c,"বিভাগ/জেলা",[s.division,s.district].filter(Boolean).join(", "));kv(c,"উপজেলা/এলাকা",[s.upazila,s.area].filter(Boolean).join(", "));
     kv(c,"ঠিকানা",s.address);kv(c,"সময়",s.chamber_time);kv(c,"ফোন",s.phone);kv(c,"পরিচিতি",s.bio);kv(c,"সেবা",s.services);kv(c,"নারী রাকি",s.female);kv(c,"কে জমা দিল",/^raqi:/.test(s.submitted_by||"")?"রাকি নিজে (অ্যাকাউন্টসহ, UID: "+s.submitted_by.slice(5)+")":s.submitted_by);
     var act=h("div","adm-act"),code=h("input","adm-in");code.value=nextCode(raqis);code.size=10;code.setAttribute("aria-label","রাকি কোড");act.appendChild(code);
-    act.appendChild(btn("✔ অনুমোদন",function(){var cd=code.value.trim();if(!/^[A-Za-z0-9-]{3,20}$/.test(cd)){alert("কোড ইংরেজি অক্ষর, সংখ্যা ও - দিয়ে ৩–২০ অক্ষরের হতে হবে");return}
+    act.appendChild(btn("✔ Approve",function(){var cd=code.value.trim();if(!/^[A-Za-z0-9-]{3,20}$/.test(cd)){alert("কোড ইংরেজি অক্ষর, সংখ্যা ও - দিয়ে ৩–২০ অক্ষরের হতে হবে");return}
       if(raqis.some(function(r){return r.code===cd})){alert("এই কোড আগেই আছে");return}
       if(!confirm(s.name+" কে তালিকায় যোগ করবেন? কোড: "+cd))return;
       var o={code:cd,name:s.name,premium:false,female:!!s.female,services:s.services||[]};["division","district","upazila","area","address","chamber_time","bio"].forEach(function(k){if(s[k])o[k]=s[k]});
       return guard(this,function(){return create("raqis",cd,o).then(function(){return patch("raqi_submissions",s._id,{status:"approved",raqi_code:cd})}).then(function(){var m=/^raqi:(.+)$/.exec(s.submitted_by||"");return m?patch("users",m[1],{role:"practitioner"}).catch(function(){}):null}).then(tabApply)})},"ok"));
-    act.appendChild(btn("✖ বাতিল",function(){if(!confirm("আবেদন বাতিল করবেন?"))return;return guard(this,function(){return patch("raqi_submissions",s._id,{status:"rejected"}).then(tabApply)})},"no"));
+    act.appendChild(btn("✖ Reject",function(){if(!confirm("আবেদন বাতিল করবেন?"))return;return guard(this,function(){return patch("raqi_submissions",s._id,{status:"rejected"}).then(tabApply)})},"no"));
     c.appendChild(act);BODY.appendChild(c)});
   if(done.length){BODY.appendChild(msgBox("আগের সিদ্ধান্ত: "+done.length+" টি"));done.slice(0,30).forEach(function(s){var c=h("div","adm-card");c.appendChild(h("h4",null,(s.name||"")+" — "+(s.status==="approved"?"অনুমোদিত "+(s.raqi_code||""):"বাতিল")));kv(c,"জমার সময়",when(s.created_at));BODY.appendChild(c)})}
 },fail)}
@@ -74,29 +74,29 @@ function tabApply(){loading();Promise.all([list("raqi_submissions"),list("raqis"
 /* ───── ট্যাব ২: রাকি তালিকা ───── */
 function tabRaqis(){loading();list("raqis").then(function(rs){rs.sort(function(a,b){return String(a.code).localeCompare(String(b.code))});BODY.innerHTML="";BODY.appendChild(msgBox("তালিকায় আছে: "+rs.length+" জন রাকি"));
   rs.forEach(function(r){var c=h("div","adm-card");c.appendChild(h("h4",null,(r.name||"")+" ("+(r.code||r._id)+")"+(r.premium?" ✔":"")));kv(c,"জেলা",r.district);kv(c,"এলাকা",[r.upazila,r.area].filter(Boolean).join(", "));kv(c,"সেবা",r.services);
-    var act=h("div","adm-act");act.appendChild(btn(r.premium?"নীল টিক সরান":"নীল টিক দিন",function(){return guard(this,function(){return patch("raqis",r._id,{premium:!r.premium}).then(tabRaqis)})},r.premium?"":"on"));
-    act.appendChild(btn("মুছুন",function(){if(!confirm((r.name||r.code)+" কে তালিকা থেকে মুছবেন? এটা ফেরানো যাবে না।"))return;return guard(this,function(){return del("raqis",r._id).then(tabRaqis)})},"no"));c.appendChild(act);BODY.appendChild(c)});
+    var act=h("div","adm-act");act.appendChild(btn(r.premium?"Remove blue tick":"Give blue tick",function(){return guard(this,function(){return patch("raqis",r._id,{premium:!r.premium}).then(tabRaqis)})},r.premium?"":"on"));
+    act.appendChild(btn("Delete",function(){if(!confirm((r.name||r.code)+" কে তালিকা থেকে মুছবেন? এটা ফেরানো যাবে না।"))return;return guard(this,function(){return del("raqis",r._id).then(tabRaqis)})},"no"));c.appendChild(act);BODY.appendChild(c)});
   if(!rs.length)BODY.appendChild(msgBox("এখনো কোনো রাকি নেই। আবেদন ট্যাব থেকে অনুমোদন দিন।"))},fail)}
 
 /* ───── ট্যাব ৩: সেলফ টেস্ট/ডায়াগনোসিসের জমা ───── */
 function tabSubs(){loading();list("submissions").then(function(ss){ss.sort(function(a,b){return String(b.created_at||"").localeCompare(String(a.created_at||""))});BODY.innerHTML="";BODY.appendChild(msgBox("মোট জমা: "+ss.length+" টি (নতুন আগে)। এগুলো সংবেদনশীল তথ্য, বাইরে শেয়ার করবেন না।"));
   ss.slice(0,100).forEach(function(s){var c=h("div","adm-card"),t=h("h4",null,s.name||s.email||"(নাম/ইমেইল নেই)");c.appendChild(t);kv(c,"সময়",when(s.created_at));
     Object.keys(s).filter(function(k){return k!=="_id"&&k!=="created_at"&&k!=="name"}).sort().forEach(function(k){var v=s[k];if(v&&typeof v==="object"&&!Array.isArray(v))v=JSON.stringify(v);kv(c,k,v)});
-    var act=h("div","adm-act");act.appendChild(btn("মুছুন",function(){if(!confirm("এই জমা মুছবেন?"))return;return guard(this,function(){return del("submissions",s._id).then(tabSubs)})},"no"));c.appendChild(act);BODY.appendChild(c)});
+    var act=h("div","adm-act");act.appendChild(btn("Delete",function(){if(!confirm("এই জমা মুছবেন?"))return;return guard(this,function(){return del("submissions",s._id).then(tabSubs)})},"no"));c.appendChild(act);BODY.appendChild(c)});
   if(!ss.length)BODY.appendChild(msgBox("এখনো কোনো জমা নেই।"))},fail)}
 
 /* ───── ট্যাব ৪: ব্যবহারকারী ও রোল ───── */
 function tabUsers(){loading();list("users").then(function(us){us.sort(function(a,b){return String(b.created_at||"").localeCompare(String(a.created_at||""))});BODY.innerHTML="";BODY.appendChild(msgBox("ব্যবহারকারী: "+us.length+" জন। দ্রষ্টব্য: \"অ্যাডমিন\" রোল শুধু লেবেল; আসল অ্যাডমিন ক্ষমতা Rules-এর UID তালিকা থেকে আসে (ADMIN_EMAIL সিক্রেট)।"));
   us.forEach(function(u){var c=h("div","adm-card");c.appendChild(h("h4",null,u.name||u.email||u._id));kv(c,"ইমেইল",u.email);kv(c,"WhatsApp",u.whatsapp);kv(c,"লিঙ্গ",u.gender);kv(c,"যোগ দিয়েছেন",when(u.created_at));
     var act=h("div","adm-act"),sel=h("select","adm-in");Object.keys(ROLE).forEach(function(k){var o=h("option",null,ROLE[k]);o.value=k;if(k===(u.role||"patient"))o.selected=true;sel.appendChild(o)});act.appendChild(sel);
-    act.appendChild(btn("রোল সেভ",function(){if(sel.value===u.role)return;if(!confirm((u.name||u.email)+" এর রোল \""+ROLE[sel.value]+"\" করবেন?"))return;return guard(this,function(){return patch("users",u._id,{role:sel.value}).then(tabUsers)})},"on"));c.appendChild(act);BODY.appendChild(c)});
+    act.appendChild(btn("Save role",function(){if(sel.value===u.role)return;if(!confirm((u.name||u.email)+" এর রোল \""+ROLE[sel.value]+"\" করবেন?"))return;return guard(this,function(){return patch("users",u._id,{role:sel.value}).then(tabUsers)})},"on"));c.appendChild(act);BODY.appendChild(c)});
   if(!us.length)BODY.appendChild(msgBox("এখনো কোনো ব্যবহারকারী নেই।"))},fail)}
 
 /* ───── প্যানেল ───── */
-var TABS=[["apply","নতুন আবেদন",tabApply],["raqis","রাকি তালিকা",tabRaqis],["subs","সেলফ টেস্ট জমা",tabSubs],["users","ব্যবহারকারী",tabUsers]];
+var TABS=[["apply","Applications",tabApply],["raqis","Raqi list",tabRaqis],["subs","Self-test",tabSubs],["users","Users",tabUsers]];
 function show(id){TAB=id;var cur=TABS.filter(function(t){return t[0]===id})[0];[].forEach.call(document.querySelectorAll(".adm-tabs .adm-b"),function(b){b.classList.toggle("on",b.dataset.t===id)});cur[2]()}
 function openPanel(){if(BG)return;css();BG=h("div","adm-bg");BG.setAttribute("role","dialog");BG.setAttribute("aria-label","অ্যাডমিন প্যানেল");
-  var top=h("div","adm-top");top.appendChild(h("h2",null,"অ্যাডমিন প্যানেল"));top.appendChild(btn("বন্ধ",closePanel));BG.appendChild(top);
+  var top=h("div","adm-top");top.appendChild(h("h2",null,"Admin panel"));top.appendChild(btn("Close",closePanel));BG.appendChild(top);
   var tb=h("div","adm-tabs");TABS.forEach(function(t){var b=btn(t[1],function(){show(t[0])});b.dataset.t=t[0];tb.appendChild(b)});BG.appendChild(tb);
   BODY=h("div","adm-body");BG.appendChild(BODY);document.body.appendChild(BG);show(TAB)}
 function closePanel(){if(BG){BG.remove();BG=null;BODY=null}}

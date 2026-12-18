@@ -16,8 +16,8 @@
   function quranPage(box) {
     box.innerHTML =
       '<h2 class="tl-h">📖 Quran</h2>' +
-      '<a class="tl-opt" href="#mushaf"><i class="ar">قرآن</i><span><b>Arabic Quran</b><small>15-line Mushaf</small></span><em>›</em></a>' +
-      '<a class="tl-opt" href="#read/arbn"><i class="ar">عب</i><span><b>Arabic with Bengali translation</b><small>Read surah by surah</small></span><em>›</em></a>';
+      '<a class="tl-opt" href="#mushaf"><i class="ar">قرآن</i><span><b>Arabic Quran</b><small>১৫ লাইনের মুসহাফ</small></span><em>›</em></a>' +
+      '<a class="tl-opt" href="#read/arbn"><i class="ar">عب</i><span><b>Arabic with Bengali translation</b><small>সূরা ধরে পড়ুন</small></span><em>›</em></a>';
   }
 
   /* ───────── কিবলা ───────── */
@@ -66,23 +66,23 @@
     box.innerHTML =
       '<h2 class="tl-h">🧭 Qibla</h2>' +
       '<div class="tl-card">' +
-      '<div class="tl-qinfo" id="tlQInfo">Getting location…</div>' +
+      '<div class="tl-qinfo" id="tlQInfo">লোকেশন নেওয়া হচ্ছে…</div>' +
       '<div class="tl-comp" id="tlComp">' +
       '<svg viewBox="0 0 300 300" class="tl-svg" aria-label="Qibla compass">' +
       '<circle cx="150" cy="150" r="140" class="tl-ring" id="tlRing"/>' +
       '<g id="tlRose" style="transform-origin:150px 150px">' + T +
-      '<text x="150" y="80" text-anchor="middle" class="tl-n">N</text>' +
-      '<text x="224" y="158" text-anchor="middle" class="tl-d">E</text>' +
-      '<text x="150" y="238" text-anchor="middle" class="tl-d">S</text>' +
-      '<text x="76" y="158" text-anchor="middle" class="tl-d">W</text>' +
+      '<text x="150" y="80" text-anchor="middle" class="tl-n">উ</text>' +
+      '<text x="224" y="158" text-anchor="middle" class="tl-d">পূ</text>' +
+      '<text x="150" y="238" text-anchor="middle" class="tl-d">দ</text>' +
+      '<text x="76" y="158" text-anchor="middle" class="tl-d">প</text>' +
       '<g id="tlK" style="transform-origin:150px 150px"><line x1="150" y1="150" x2="150" y2="44" class="tl-kl"/><text x="150" y="40" text-anchor="middle" class="tl-kaaba">🕋</text></g>' +
       '</g>' +
       '<polygon points="150,6 140,28 160,28" class="tl-ptr"/>' +
       '<circle cx="150" cy="150" r="6" class="tl-hub"/>' +
       '</svg></div>' +
-      '<div class="tl-qstat" id="tlQStat">Looking for the compass sensor…</div>' +
+      '<div class="tl-qstat" id="tlQStat">কম্পাস সেন্সর খোঁজা হচ্ছে…</div>' +
       '<div class="tl-row"><button type="button" class="tl-b" id="tlQSens">🧭 Start compass</button><button type="button" class="tl-b" id="tlQLoc">📍 Update location</button></div>' +
-      '<p class="tl-note">Hold the phone flat and keep magnets or metal objects away. If the compass seems off, calibrate it by moving the phone in a figure 8. Point the top of the phone along the triangle; when 🕋 sits right under the triangle, that is the Qibla direction.</p>' +
+      '<p class="tl-note">ফোনটি সমতলে ধরুন এবং কাছে চুম্বক/ধাতব জিনিস রাখবেন না। কম্পাস ঠিকমতো না চললে ফোন ৮-এর মতো করে ঘুরিয়ে ক্যালিব্রেট করুন। উপরের ত্রিভুজ বরাবর ফোনের মাথা ধরে 🕋 চিহ্ন ঠিক ত্রিভুজের নিচে এলে সেটাই কিবলার দিক।</p>' +
       '</div>';
 
     var rose = box.querySelector("#tlRose"), kEl = box.querySelector("#tlK"), ring = box.querySelector("#tlRing");
@@ -91,20 +91,20 @@
 
     function showInfo() {
       qb = qiblaBearing(loc);
-      info.innerHTML = '<b>Qibla direction: ' + bn(Math.round(qb)) + '°</b> <span>(clockwise from north)</span><br><small>About ' + bn(Math.round(distKm(loc)).toLocaleString("en-US")) + ' km from the Kaaba' + (loc.auto ? "" : " · saved/default location (Dhaka) — tap “Update location” for an accurate direction") + '</small>';
+      info.innerHTML = '<b>কিবলার দিক: ' + bn(Math.round(qb)) + '°</b> <span>(উত্তর থেকে ডানে)</span><br><small>কাবা থেকে প্রায় ' + bn(Math.round(distKm(loc)).toLocaleString("en-US")) + ' কিমি' + (loc.auto ? "" : " · সংরক্ষিত/ডিফল্ট অবস্থান (ঢাকা) — সঠিক দিকের জন্য ‘লোকেশন আপডেট’ চাপুন") + '</small>';
       kEl.style.transform = "rotate(" + qb + "deg)";
       draw();
     }
     function draw() {
       if (heading == null) {
         rose.style.transform = "rotate(0deg)";
-        stat.textContent = got ? "" : "No compass sensor found — the direction is " + bn(Math.round(qb)) + "° clockwise from north (N).";
+        stat.textContent = got ? "" : "কম্পাস সেন্সর পাওয়া যায়নি — দিকটি উত্তর (উ) থেকে " + bn(Math.round(qb)) + "° ডানে।";
         ring.classList.remove("ok"); return;
       }
       rose.style.transform = "rotate(" + (-heading) + "deg)";
       var diff = ((qb - heading + 540) % 360) - 180, ok = Math.abs(diff) <= 4;
       ring.classList.toggle("ok", ok);
-      stat.innerHTML = ok ? '<b class="tl-ok">✅ You are facing the Qibla</b>' : "The Qibla is to your " + (diff > 0 ? "right" : "left") + " " + bn(Math.round(Math.abs(diff))) + "° away";
+      stat.innerHTML = ok ? '<b class="tl-ok">✅ আপনি কিবলার দিকে আছেন</b>' : "কিবলা আপনার " + (diff > 0 ? "ডানে" : "বামে") + " " + bn(Math.round(Math.abs(diff))) + "° ঘুরে";
       if (ok && !wasOk) { try { navigator.vibrate && navigator.vibrate(40); } catch (e) { } }
       wasOk = ok;
     }
@@ -125,17 +125,17 @@
         window.addEventListener("deviceorientationabsolute", onOri, true);
         window.addEventListener("deviceorientation", onOri, true);
         stopFns.push(function () { window.removeEventListener("deviceorientationabsolute", onOri, true); window.removeEventListener("deviceorientation", onOri, true); });
-        setTimeout(function () { if (!got) { stat.textContent = "No data from the compass sensor. Tap “Start compass” or shake the phone a little."; } }, 2500);
+        setTimeout(function () { if (!got) { stat.textContent = "কম্পাস সেন্সর থেকে কোনো তথ্য আসছে না। ‘কম্পাস চালু করুন’ চাপুন বা ফোনটি একটু নাড়ান।"; } }, 2500);
       };
       try {
         if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
-          DeviceOrientationEvent.requestPermission().then(function (s) { if (s === "granted") go(); else stat.textContent = "Compass permission was not granted."; }).catch(function () { stat.textContent = "Compass permission is not available."; });
+          DeviceOrientationEvent.requestPermission().then(function (s) { if (s === "granted") go(); else stat.textContent = "কম্পাসের অনুমতি দেওয়া হয়নি।"; }).catch(function () { stat.textContent = "কম্পাসের অনুমতি পাওয়া যায়নি।"; });
         } else go();
       } catch (e) { go(); }
     }
-    box.querySelector("#tlQSens").onclick = function () { stopAll(); stopFns.length = 0; got = false; heading = null; stat.textContent = "Looking for the compass sensor…"; startSensor(); };
+    box.querySelector("#tlQSens").onclick = function () { stopAll(); stopFns.length = 0; got = false; heading = null; stat.textContent = "কম্পাস সেন্সর খোঁজা হচ্ছে…"; startSensor(); };
     box.querySelector("#tlQLoc").onclick = function () {
-      var b = this; b.disabled = true; b.textContent = "⏳ Getting location…";
+      var b = this; b.disabled = true; b.textContent = "⏳ লোকেশন নেওয়া হচ্ছে…";
       getLoc(true).then(function (l) { loc = l; if (l.auto) store("drw_loc", JSON.stringify({ lat: l.lat, lng: l.lng, auto: true })); showInfo(); b.disabled = false; b.textContent = "📍 Update location"; });
     };
     showInfo(); startSensor();
@@ -228,7 +228,7 @@
       ar.textContent = PRE[S.i][1]; ar.style.display = PRE[S.i][1] ? "" : "none";
       var vi = PRE[S.i][2];
       if (vi >= 0 && VIRT && VIRT[vi]) {
-        vt.innerHTML = '<h3 style="margin:14px 0 6px;font-size:15px">Virtue</h3><div class="ar" dir="rtl" lang="ar" style="white-space:pre-line;line-height:2;font-size:17px;padding:12px;border:1px solid var(--border);border-radius:14px;background:var(--card-bg)"></div>';
+        vt.innerHTML = '<h3 style="margin:14px 0 6px;font-size:15px">ফযীলত</h3><div class="ar" dir="rtl" lang="ar" style="white-space:pre-line;line-height:2;font-size:17px;padding:12px;border:1px solid var(--border);border-radius:14px;background:var(--card-bg)"></div>';
         vt.lastChild.textContent = VIRT[vi];
       } else vt.innerHTML = "";
       D.refresh();
@@ -246,7 +246,7 @@
       },
       reset: function () {
         if (!n() && !(+S.l[S.i])) return;
-        if (confirm("Reset the current count and rounds for “" + PRE[S.i][0] + "”? (Total and history are kept.)")) { S.c[S.i] = 0; S.l[S.i] = 0; save(); D.refresh(); }
+        if (confirm("“" + PRE[S.i][0] + "”-এর বর্তমান গণনা ও চক্র শূন্য করবেন? (মোট ও ইতিহাস থাকবে)")) { S.c[S.i] = 0; S.l[S.i] = 0; save(); D.refresh(); }
       },
       tgt: function () { S.t = TARGETS[(TARGETS.indexOf(S.t) + 1) % TARGETS.length]; save(); D.refresh(); }
     });
@@ -284,9 +284,9 @@
     box.innerHTML = '<div class="tl-card tl-az"><div id="azBody"></div></div>';
     var body = box.querySelector("#azBody");
     function show() {
-      body.innerHTML = '<p class="tl-azmsg">Loading…</p>';
+      body.innerHTML = '<p class="tl-azmsg">লোড হচ্ছে…</p>';
       D.bind({ get: function () { return { c: 0, t: null, l: "", r: "" }; }, tap: function () { }, reset: function () { } });
-      hub(function (H) { if (!box.isConnected) return; if (cur === "ot") other(H); else run(H); }, function () { body.innerHTML = '<p class="tl-azmsg">Could not load the adhkar. Check your internet and try again.</p>'; });
+      hub(function (H) { if (!box.isConnected) return; if (cur === "ot") other(H); else run(H); }, function () { body.innerHTML = '<p class="tl-azmsg">আযকার লোড করা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।</p>'; });
     }
     function head(pos, N, first, last) {
       return '<div class="tl-azbar"><button type="button" class="tl-azar sm" data-prev aria-label="Previous dua"' + (first ? " disabled" : "") + '>‹</button><b>' + pos + ' / ' + N + '</b><span class="tl-azp"><i style="width:' + Math.round(pos / N * 100) + '%"></i></span><button type="button" class="tl-azar sm" data-next aria-label="Next dua"' + (last ? " disabled" : "") + '>›</button></div>';
@@ -320,9 +320,9 @@
       });
       function draw() {
         clearTimeout(tm); tm = 0;
-        var title = cur === "sb" ? "morning adhkar" : "evening adhkar";
+        var title = cur === "sb" ? "সকালের আযকার" : "সন্ধ্যার আযকার";
         if (done) {
-          body.innerHTML = '<div class="tl-azdone"><div class="tl-azok">✓</div><h3>Alhamdulillah</h3><p>Today’s ' + title + ' is complete.</p>' +
+          body.innerHTML = '<div class="tl-azdone"><div class="tl-azok">✓</div><h3>আলহামদুলিল্লাহ</h3><p>আজকের ' + title + ' সম্পন্ন হয়েছে।</p>' +
             '<div class="tl-row"><button type="button" class="tl-b" id="azAgain">🔄 Start again</button><button type="button" class="tl-b" id="azBack">‹ See the last dua</button></div></div>';
           body.querySelector("#azAgain").onclick = function () { S = { i: 0, c: L.map(function () { return 0; }), d: day }; done = false; save(); draw(); };
           body.querySelector("#azBack").onclick = function () { done = false; S.i = N - 1; draw(); };
@@ -333,7 +333,7 @@
           '<div class="tl-azt ar" dir="rtl" lang="ar" style="max-height:none">' + nl(x.z) + '</div>' +
           (x.zb ? '<div class="tl-azb" dir="ltr" lang="bn" style="margin:10px 0;line-height:1.75;font-size:15px">' + nl(x.zb) + '</div>' : '') +
           (x.i ? (x.ib ? '<p class="tl-azv ar" dir="rtl" lang="ar">' + esc(x.i) + '</p><p class="tl-azv" dir="ltr" lang="bn">' + esc(x.ib) + '</p>' : '<p class="tl-azv">' + esc(BNI[x.i] || x.i) + '</p>') : '') +
-          (x.zb ? '<p class="tl-azv" style="font-size:11.5px;opacity:.7">Bengali translation: not yet reviewed by a scholar.</p>' : '');
+          (x.zb ? '<p class="tl-azv" style="font-size:11.5px;opacity:.7">বাংলা অনুবাদ: আলেম এখনো যাচাই করেননি।</p>' : '');
         body.querySelector("[data-prev]").onclick = function () { if (S.i > 0) go(S.i - 1); };
         body.querySelector("[data-next]").onclick = function () { if (S.i < N - 1) go(S.i + 1); };
         D.refresh();
@@ -355,7 +355,7 @@
     D.bind({
       get: function () { return { c: free, t: 0, l: "Free count", r: window.MR_AMAL ? "Today<br><b>" + MR_AMAL.today("t6") + "</b><br>Total<br><b>" + MR_AMAL.total("t6") + "</b>" : "" }; },
       tap: function () { free++; store("mpFree", String(free)); if (window.MR_AMAL) MR_AMAL.log("t6", 1); buzz(18); D.refresh(); },
-      reset: function () { if (!free) return; if (confirm("Reset the count to 0? (Total and history are kept.)")) { free = 0; store("mpFree", "0"); D.refresh(); } }
+      reset: function () { if (!free) return; if (confirm("গণনা শূন্য করবেন? (মোট ও ইতিহাস থাকবে)")) { free = 0; store("mpFree", "0"); D.refresh(); } }
     });
       /* একই শিরোনামের সব দোয়া এক শিরোনামের নিচে */
       function heads(g) {
@@ -381,7 +381,7 @@
                 (x.zb ? '<div class="tl-azb" dir="ltr" lang="bn" style="margin:10px 0;line-height:1.75;font-size:15px">' + nl(x.zb) + '</div>' : '') +
                 [["h", "الحديث"], ["v", "المفردات"], ["s", "الشرح"]].map(function (p) { return x[p[0]] ? '<details class="tl-hdt"><summary dir="rtl" lang="ar">' + p[1] + '</summary><div class="tl-hdb" dir="rtl" lang="ar">' + nl(x[p[0]]) + '</div></details>' : ''; }).join("") + '</div>';
             }).join("") +
-            '<p class="tl-azv" style="font-size:11.5px;opacity:.7">Bengali translation: not yet reviewed by a scholar.</p>';
+            '<p class="tl-azv" style="font-size:11.5px;opacity:.7">বাংলা অনুবাদ: আলেম এখনো যাচাই করেননি।</p>';
           body.querySelector("[data-back]").onclick = function () { S.h = null; save(); draw(); };
         }
         Array.prototype.forEach.call(body.querySelectorAll("[data-g]"), function (b) { b.onclick = function () { S.g = +b.getAttribute("data-g"); S.h = null; save(); draw(); }; });

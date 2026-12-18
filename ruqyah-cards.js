@@ -83,7 +83,7 @@ function qsurah(mode,n,ay){qidx(function(I){var S=I[n-1];if(!S)return go(mode);
      b+='<article class="rc-ay" id="rcay'+x[0]+'"><span class="rc-ayn">'+bn(x[0])+'</span><div class="rc-text rc-aya" dir="rtl" lang="ar">'+br(x[1])+'</div>'+(mode==="tafsir"?'<div class="rc-tf" dir="rtl" lang="ar">'+br(x[2])+'</div>':'<div class="rc-mws">'+qmeans(x[3])+'</div>')+'</article>'});
    if(!c)b='<p class="rc-err">এই সূরার আয়াতগুলোর শব্দার্থ মূল ডেটায় নেই।</p>';
    var jump='<div class="rc-qj"><label>আয়াত নম্বরে যান <select id="rcQs">'+opt+'</select></label></div>';
-   var nav='<nav class="rc-nav">'+(n>1?'<a href="#ruqcards/'+mode+'/'+(n-1)+'">→ আগের সূরা</a>':'<span></span>')+(n<114?'<a href="#ruqcards/'+mode+'/'+(n+1)+'">পরের সূরা ←</a>':'<span></span>')+'</nav>';
+   var nav='<nav class="rc-nav">'+(n>1?'<a href="#ruqcards/'+mode+'/'+(n-1)+'">→ Previous surah</a>':'<span></span>')+(n<114?'<a href="#ruqcards/'+mode+'/'+(n+1)+'">Next surah ←</a>':'<span></span>')+'</nav>';
    root.innerHTML=shell(S[1],QT[mode][1]+" · সূরা "+esc(S[2])+" · "+bn(S[3])+" আয়াত",jump+b+nav,"#ruqcards/"+mode);
    var sel=document.getElementById("rcQs");sel.onchange=function(){var e=document.getElementById("rcay"+sel.value);if(e)e.scrollIntoView({behavior:"smooth",block:"start"})};
    if(ay){var e=document.getElementById("rcay"+ay);if(e){sel.value=String(ay);setTimeout(function(){e.scrollIntoView()},60)}}

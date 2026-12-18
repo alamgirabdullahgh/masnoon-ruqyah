@@ -240,7 +240,7 @@
  function draw(){
   if(!box)return;
   box.innerHTML='<div class="mq-stage" id="mqStage"><div class="mq-sheet mq-cur"><div class="am-load">লোড হচ্ছে…</div></div></div><button type="button" class="mq-note" data-note="1" aria-label="নোট"><svg viewBox="0 0 24 24"><path d="M5 4h13v7M5 4v16h8M8 2v4M15 2v4M8 10h7M8 14h4M14 20l1-3 5-5 2 2-5 5z"/></svg></button><span class="mq-foot" id="mqFoot" hidden></span>'
-   +'<div class="mq-nbox" id="mqNote" hidden><textarea placeholder="এই পাতার নোট লিখুন"></textarea><button type="button" data-nsave="1">সেভ</button></div>';
+   +'<div class="mq-nbox" id="mqNote" hidden><textarea placeholder="এই পাতার নোট লিখুন"></textarea><button type="button" data-nsave="1">Save</button></div>';
   show(PG);
  }
  function init(){
