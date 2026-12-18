@@ -65,14 +65,14 @@ function gitem(key,i){get("data/ruqyah-hub.json?v=6","h",function(H){var s=SRC[k
   b+='</article><nav class="rc-nav">'+(+i>0?'<a href="#ruqcards/g/'+key+'/'+(+i-1)+'">→ Previous</a>':'<span></span>')+(+i<a.length-1?'<a href="#ruqcards/g/'+key+'/'+(+i+1)+'">Next ←</a>':'<span></span>')+'</nav>';
   root.innerHTML=shell(s.t,"",b,"#ruqcards/"+key);fab(function(){return (x.t||m.g)+"\n\n"+(m.x||"")})})}
 /* তাফসীর (التفسير الميسر) ও মা'আনী (শব্দার্থ) — সূরা বেছে আয়াত ধরে */
-var QI=null,QT={tafsir:["التفسير الميسر","Tafsir (Al-Muyassar)"],ma3any:["معاني الكلمات","Quran word meanings (Ma'ani)"]};
+var QI=null,QT={tafsir:["التفسير الميسر","তাফসীর (আল-মুয়াসসার)"],ma3any:["معاني الكلمات","কুরআনের শব্দার্থ (মা'আনী)"]};
 function qidx(cb){if(QI)return cb(QI);fetch("data/tafsir/index.json?v=1").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){QI=j;cb(j)}).catch(function(){root.innerHTML=shell("","",'<p class="rc-err">Could not load. Please try again.</p>')})}
 function qlist(mode){qidx(function(I){
-  root.innerHTML=shell(QT[mode][0],QT[mode][1],'<input class="rc-find" type="search" id="rcQf" placeholder="Search by surah name or number" autocomplete="off"><div class="rc-list" id="rcQl"></div>',"#ruqcards");
+  root.innerHTML=shell(QT[mode][0],QT[mode][1],'<input class="rc-find" type="search" id="rcQf" placeholder="সূরার নাম বা নম্বর লিখে খুঁজুন" autocomplete="off"><div class="rc-list" id="rcQl"></div>',"#ruqcards");
   var f=document.getElementById("rcQf"),L=document.getElementById("rcQl");
   function draw(){var q=f.value.trim().replace(/[০-৯]/g,function(d){return "০১২৩৪৫৬৭৮৯".indexOf(d)}),o="";
-    I.forEach(function(x){if(q&&!(String(x[0])===q||x[2].indexOf(q)>=0||x[1].indexOf(q)>=0))return;o+='<a class="rc-row" href="#ruqcards/'+mode+'/'+x[0]+'"><span class="rc-n">'+bn(x[0])+'</span>'+esc(x[2])+' <small>'+bn(x[3])+' verses</small><span class="rc-ar" dir="rtl" lang="ar">'+esc(x[1])+'</span></a>'});
-    L.innerHTML=o||'<p class="rc-err">No surah found</p>'}
+    I.forEach(function(x){if(q&&!(String(x[0])===q||x[2].indexOf(q)>=0||x[1].indexOf(q)>=0))return;o+='<a class="rc-row" href="#ruqcards/'+mode+'/'+x[0]+'"><span class="rc-n">'+bn(x[0])+'</span>'+esc(x[2])+' <small>'+bn(x[3])+' আয়াত</small><span class="rc-ar" dir="rtl" lang="ar">'+esc(x[1])+'</span></a>'});
+    L.innerHTML=o||'<p class="rc-err">কোনো সূরা পাওয়া যায়নি</p>'}
   f.oninput=draw;draw()})}
 function qmeans(m){var o="";m.split("\n").forEach(function(l){l=l.trim();if(!l)return;var k=l.search(/\s[:：]\s?/),a=k>0?l.slice(0,k).trim():"",b=k>0?l.slice(k).replace(/^\s[:：]\s?/,"").trim():l;o+='<div class="rc-mw"><b dir="rtl" lang="ar">'+esc(a)+'</b><span dir="rtl" lang="ar">'+esc(b)+'</span></div>'});return o}
 function qsurah(mode,n,ay){qidx(function(I){var S=I[n-1];if(!S)return go(mode);
@@ -81,10 +81,10 @@ function qsurah(mode,n,ay){qidx(function(I){var S=I[n-1];if(!S)return go(mode);
    A.forEach(function(x){opt+='<option value="'+x[0]+'">'+bn(x[0])+'</option>'});
    A.forEach(function(x){if(mode==="ma3any"&&!x[3])return;c++;
      b+='<article class="rc-ay" id="rcay'+x[0]+'"><span class="rc-ayn">'+bn(x[0])+'</span><div class="rc-text rc-aya" dir="rtl" lang="ar">'+br(x[1])+'</div>'+(mode==="tafsir"?'<div class="rc-tf" dir="rtl" lang="ar">'+br(x[2])+'</div>':'<div class="rc-mws">'+qmeans(x[3])+'</div>')+'</article>'});
-   if(!c)b='<p class="rc-err">Word meanings for this surah are not in the source data.</p>';
-   var jump='<div class="rc-qj"><label>Go to verse <select id="rcQs">'+opt+'</select></label></div>';
-   var nav='<nav class="rc-nav">'+(n>1?'<a href="#ruqcards/'+mode+'/'+(n-1)+'">→ Previous surah</a>':'<span></span>')+(n<114?'<a href="#ruqcards/'+mode+'/'+(n+1)+'">Next surah ←</a>':'<span></span>')+'</nav>';
-   root.innerHTML=shell(S[1],QT[mode][1]+" · Surah "+esc(S[2])+" · "+bn(S[3])+" verses",jump+b+nav,"#ruqcards/"+mode);
+   if(!c)b='<p class="rc-err">এই সূরার আয়াতগুলোর শব্দার্থ মূল ডেটায় নেই।</p>';
+   var jump='<div class="rc-qj"><label>আয়াত নম্বরে যান <select id="rcQs">'+opt+'</select></label></div>';
+   var nav='<nav class="rc-nav">'+(n>1?'<a href="#ruqcards/'+mode+'/'+(n-1)+'">→ আগের সূরা</a>':'<span></span>')+(n<114?'<a href="#ruqcards/'+mode+'/'+(n+1)+'">পরের সূরা ←</a>':'<span></span>')+'</nav>';
+   root.innerHTML=shell(S[1],QT[mode][1]+" · সূরা "+esc(S[2])+" · "+bn(S[3])+" আয়াত",jump+b+nav,"#ruqcards/"+mode);
    var sel=document.getElementById("rcQs");sel.onchange=function(){var e=document.getElementById("rcay"+sel.value);if(e)e.scrollIntoView({behavior:"smooth",block:"start"})};
    if(ay){var e=document.getElementById("rcay"+ay);if(e){sel.value=String(ay);setTimeout(function(){e.scrollIntoView()},60)}}
   }).catch(function(){root.innerHTML=shell("","",'<p class="rc-err">Could not load. Please try again.</p>')})})}
