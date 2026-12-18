@@ -394,7 +394,7 @@
 
   function tasbihPage(box) {
     var AS = autoSet();
-    var TABS = [["ct", "📿 Dhikr"], ["sb", "☀️ Morning"], ["ms", "🌙 Evening"], ["ot", "📖 Hisnul Muslim"], ["tr", "📊 Tracker"]];
+    var TABS = [["ct", "IMG Dhikr"], ["sb", "☀️ Morning"], ["ms", "🌙 Evening"], ["ot", "📖 Hisnul Muslim"], ["tr", "📊 Tracker"]];
     var mode = store("mpTbMode");
     if (mode === "az") mode = AS;
     if (!TABS.some(function (t) { return t[0] === mode; })) mode = "ct";
@@ -404,7 +404,8 @@
     function paint() {
       tabs.innerHTML = "";
       TABS.forEach(function (t) {
-        var b = el("button", "tl-chip" + (t[0] === mode ? " on" : ""), t[1] + (t[0] === AS ? " · now" : "")); b.type = "button";
+        var b = el("button", "tl-chip" + (t[0] === mode ? " on" : ""), ""); b.type = "button";
+        var lab = t[1] + (t[0] === AS ? " · now" : ""); if (lab.indexOf("IMG ") === 0) { b.innerHTML = '<img class="tl-ti" src="icons/tasbih-counter.png?v=1" alt="" draggable="false">'; b.appendChild(document.createTextNode(lab.slice(4))); } else b.textContent = lab;
         b.onclick = function () { mode = t[0]; store("mpTbMode", mode); paint(); try { window.scrollTo(0, 0); } catch (e) { } }; tabs.appendChild(b);
       });
       var on = tabs.querySelector(".on"); if (on && on.scrollIntoView) { try { on.scrollIntoView({ block: "nearest", inline: "center" }); } catch (e) { } }
